@@ -1,3 +1,4 @@
+import { useFeatures } from "@/lib/features";
 import YourBallotCard from "@/components/ballot/YourBallotCard";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -28,6 +29,7 @@ const card = "rounded-2xl border border-border bg-card p-5 md:p-6";
 
 export default function MyBallotPage() {
   const { data: profile, isLoading: pLoading } = useVoterProfile();
+  const practiceBallot = useFeatures().practice_ballot_enabled;
   const state = profile?.state_code || null;
   const { data: mine = [], districtUnknown: unknown, place, countySource, isLoading } = useMyFullBallot(state);
   const { data: authority } = useElectionAuthority(profile);
@@ -89,7 +91,7 @@ export default function MyBallotPage() {
               <p className="font-heading text-3xl text-foreground">{picked}<span className="text-muted-foreground text-lg"> of {mine.length}</span></p>
               <p className="text-xs text-muted-foreground mt-1">choices saved</p>
             </div>
-            <Link to="/app/my-ballot/export"><Button disabled={mine.length === 0}>Print or save <ArrowRight className="h-4 w-4 ml-1" /></Button></Link>
+            {practiceBallot && <Link to="/app/my-ballot/export"><Button disabled={mine.length === 0}>Print or save <ArrowRight className="h-4 w-4 ml-1" /></Button></Link>}
           </div>
 
           <CountyPicker state={state} county={place.county} source={countySource} />
@@ -127,7 +129,7 @@ export default function MyBallotPage() {
             UWAZI provides factual candidate info from official sources. We do not endorse any candidate, party or position. Always check your official sample ballot.
           </p>
 
-          {mine.length > 0 && (
+          {practiceBallot && mine.length > 0 && (
             <Link to="/app/my-ballot/export" className="block"><Button className="w-full">Review and print my ballot <ArrowRight className="h-4 w-4 ml-1" /></Button></Link>
           )}
         </>

@@ -1,3 +1,4 @@
+import { useFeatures } from "@/lib/features";
 import { ScopeTag, SourceNote } from "@/components/ballot/BallotScope";
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
@@ -22,6 +23,7 @@ export function CandidateRacesSection({
   state: string;
   partyPreference: string | null;
 }) {
+  const practiceBallot = useFeatures().practice_ballot_enabled;
   const party = (partyPreference as PartyKey) || null;
   const { data: allContests = [], isLoading } = useBallotContestsForState(state);
   const contests = useMemo(
@@ -90,11 +92,13 @@ export function CandidateRacesSection({
         })}
       </div>
 
-      <div className="mt-4">
-        <Link to="/app/my-ballot/review">
-          <Button variant="outline" size="sm">Review my ballot</Button>
-        </Link>
-      </div>
+      {practiceBallot && (
+        <div className="mt-4">
+          <Link to="/app/my-ballot/review">
+            <Button variant="outline" size="sm">Review my ballot</Button>
+          </Link>
+        </div>
+      )}
     </section>
   );
 }

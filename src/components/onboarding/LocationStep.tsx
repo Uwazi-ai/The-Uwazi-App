@@ -60,7 +60,7 @@ export default function LocationStep({ onSubmit, onSkip, loading }: LocationStep
         </div>
         <h2 className="text-2xl font-bold text-foreground">Let's find your civic home 🏡</h2>
         <p className="text-sm text-muted-foreground max-w-sm mx-auto leading-relaxed">
-          Your ZIP code helps us surface local elections, legislation, and civic opportunities relevant to your community.
+          Your ZIP code helps us surface local elections, representatives and civic opportunities relevant to your community.
         </p>
       </div>
 

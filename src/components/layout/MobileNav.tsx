@@ -1,10 +1,11 @@
 import { Car } from "lucide-react";
 import { ridesAreLive } from "@/lib/ridesLive";
 import { useState } from "react";
+import { useFeatures, type FeatureKey } from "@/lib/features";
 import { NavLink } from "react-router-dom";
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { Building2, ChevronRight, Compass, HelpCircle, LogIn, Menu, User } from "lucide-react";
+import { Building2, ChevronRight, Compass, HelpCircle, LogIn, Menu } from "lucide-react";
 import { useProfile } from "@/contexts/ProfileContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { useSubscription } from "@/hooks/useSubscription";
@@ -17,18 +18,18 @@ import {
 
 const navItems = [
   { to: "/app", icon: HomeIcon, label: "Home" },
-  { to: "/app/vote", icon: VotingHubIcon, label: "Voting hub" },
-  { get to() { return ridesAreLive() ? "/rides" : "/rides/waitlist"; }, icon: Car, label: "Free Rides" },
-  { to: "/app/ask", icon: AskUwaziIcon, label: "Ask Uwazi" },
-  { to: "/app/compass", icon: Compass, label: "Compass" },
-  { to: "/app/progress", icon: ProgressIcon, label: "Progress" },
+  { to: "/app/learn", icon: LearnIcon, label: "Learn" },
+  { to: "/app/vote", icon: VotingHubIcon, label: "Vote" },
+  { to: "/app/ask", icon: AskUwaziIcon, label: "Ask" },
 ];
 
-const drawerItems = [
-  { to: "/app/learn", icon: LearnIcon, label: "Learn" },
-  { to: "/app/watch", icon: WatchIcon, label: "Watch" },
-  { to: "/app/my-city", icon: Building2, label: "My City", premium: true },
-  { to: "/app/settings", icon: User, label: "You" },
+type DrawerItem = { to: string; icon: any; label: string; premium?: boolean; flag?: FeatureKey; rides?: boolean };
+const drawerItems: DrawerItem[] = [
+  { to: "/app/compass", icon: Compass, label: "Civic Compass" },
+  { to: "/app/progress", icon: ProgressIcon, label: "Progress" },
+  { to: "/app/my-city", icon: Building2, label: "My City", premium: true, flag: "my_city_nav_enabled" },
+  { to: "/app/watch", icon: WatchIcon, label: "Watch", flag: "watch_tab_enabled" },
+  { to: "/rides", icon: Car, label: "Free Rides", rides: true },
   { to: "/app/saved", icon: SavedIcon, label: "Saved" },
   { to: "/app/settings", icon: SettingsIcon, label: "Settings" },
   { to: "/app/help", icon: HelpCircle, label: "Help" },
@@ -40,6 +41,8 @@ export function MobileNav() {
   const { displayName, avatarUrl } = useProfile();
   const { isPremium } = useSubscription();
   const initial = (displayName?.[0] || "U").toUpperCase();
+  const features = useFeatures();
+  const visibleDrawer = drawerItems.filter((i) => (i.flag ? features[i.flag] : true) && (i.rides ? ridesAreLive() : true));
 
   return (
     <nav
@@ -52,7 +55,7 @@ export function MobileNav() {
         paddingBottom: "max(8px, env(safe-area-inset-bottom))",
       }}
     >
-      <div className="grid grid-cols-7 items-center px-2 h-16">
+      <div className="grid grid-cols-5 items-center px-2 h-16">
         {navItems.map((item) => (
           <NavLink
             key={item.to}
@@ -126,7 +129,7 @@ export function MobileNav() {
               )}
             </SheetHeader>
             <div className="flex flex-col gap-1">
-              {drawerItems.map((item) => (
+              {visibleDrawer.map((item) => (
                 <NavLink
                   key={item.label}
                   to={item.to}

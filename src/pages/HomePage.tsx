@@ -1,3 +1,4 @@
+import { useFeatures } from "@/lib/features";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, ChevronRight, MessageCircle, Flag, MapPin, Vote, Trophy, Wallet, Clock } from "lucide-react";
@@ -27,6 +28,7 @@ const money = (n: number) => new Intl.NumberFormat("en-US", { style: "currency",
 function ago(date: string) { const days = Math.max(0, Math.floor((Date.now() - new Date(date).getTime()) / 86400000)); return days === 0 ? "Today" : days === 1 ? "Yesterday" : `${days} days ago`; }
 function greeting() { const hour = new Date().getHours(); return hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening"; }
 export default function HomePage() {
+  const features = useFeatures();
   const { user } = useAuth();
   const { city, stateCode, zipCode, displayName } = useProfile();
   const navigate = useNavigate();
@@ -104,7 +106,7 @@ export default function HomePage() {
     <WelcomeHero video={welcome} seen={seen} onDismiss={dismiss} />
     <WatchAndLearn videos={videos} topIssues={topIssues} allowCellular={allowCellular} />
     <KnowYourVotingRights />
-    {step && journey && <section className={`${tile} border-primary bg-primary/10`} data-testid="home-next-step"><p className="eyebrow">Do this next</p><h2 className="mt-2 font-heading text-xl leading-snug text-foreground sm:text-2xl">{step.title}</h2><p className="mt-2 text-sm text-muted-foreground">{step.sub}</p><p className="mt-3 text-xs font-medium text-primary">{journey.stage}</p>{step.action === "civic" && <Input value={note} onChange={(e) => setNote(e.target.value.slice(0,200))} placeholder="Optional. What did you do?" aria-label="What did you do" className="mt-3 max-w-md" />}<Button onClick={step.action === "civic" ? act : () => step.to && navigate(step.to)} className="mt-4 h-auto min-h-11 whitespace-normal text-left">{step.action === "civic" ? <Flag /> : <ArrowRight />}{step.cta}</Button></section>}
+    {step && journey && <section className={`${tile} border-primary bg-primary/10`} data-testid="home-next-step"><p className="eyebrow">Do this next</p><h2 className="mt-2 font-heading text-xl leading-snug text-foreground sm:text-2xl">{step.title}</h2><p className="mt-2 text-sm text-muted-foreground">{step.sub}</p>{features.badges_levels_enabled && <p className="mt-3 text-xs font-medium text-primary">{journey.stage}</p>}{step.action === "civic" && <Input value={note} onChange={(e) => setNote(e.target.value.slice(0,200))} placeholder="Optional. What did you do?" aria-label="What did you do" className="mt-3 max-w-md" />}<Button onClick={step.action === "civic" ? act : () => step.to && navigate(step.to)} className="mt-4 h-auto min-h-11 whitespace-normal text-left">{step.action === "civic" ? <Flag /> : <ArrowRight />}{step.cta}</Button></section>}
     <div className="grid grid-cols-2 gap-[10px] lg:grid-cols-4" data-testid="home-bento">
       {covered && days !== null && <Link to="/app/vote" className={`${tile} col-span-2 city-tone-1 city-tone-tint`} data-testid="election-tile"><div className="flex items-start justify-between gap-3"><div><Vote className="city-tone-text h-5 w-5" /><h2 className="mt-3 font-heading text-lg">Your election</h2></div><ChevronRight className="h-5 w-5 text-muted-foreground" /></div><div className="mt-3 flex items-center gap-5"><div><p className="font-heading city-tone-text text-5xl leading-none">{days}</p><p className="text-xs text-muted-foreground">days to vote</p></div><div className="flex h-16 w-16 items-center justify-center rounded-full border-[5px] border-primary/40 bg-background font-heading text-lg text-primary" aria-label={`${planDoneCount(steps)} of 4 done`}>{planDoneCount(steps)}/4</div><p className="text-sm text-foreground">{planDoneCount(steps)} of 4 done</p></div></Link>}
       {live && <Link to="/app/progress" className={`${tile} city-tone-3 city-tone-tint`} data-testid="challenge-tile"><Trophy className="city-tone-text h-5 w-5" /><h2 className="mt-3 font-heading text-base">Live challenge</h2><p className="mt-2 font-heading city-tone-text text-2xl">{live.zip_shown && live.zip_rank ? `#${live.zip_rank}` : "Join in"}</p><p className="mt-1 text-xs text-muted-foreground">{live.zip_shown && live.zip_rank ? `ZIP ${live.my_zip ?? zipCode ?? ""} standing` : live.title}</p></Link>}

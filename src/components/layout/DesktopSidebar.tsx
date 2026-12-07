@@ -1,5 +1,6 @@
 import { Car } from "lucide-react";
 import { ridesAreLive } from "@/lib/ridesLive";
+import { useFeatures, type FeatureKey } from "@/lib/features";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useProfile } from "@/contexts/ProfileContext";
@@ -21,16 +22,17 @@ import { openMyCityUnlockModal } from "@/components/my-city/MyCityUnlockModal";
 
 import { Building2, Compass, HelpCircle, LogIn, Ticket, ShieldCheck, Trophy } from "lucide-react";
 
-const mainNav = [
+type MainNavItem = { to: string; icon: any; label: string; flag?: FeatureKey; rides?: boolean; divider?: boolean };
+const mainNav: MainNavItem[] = [
   { to: "/app", icon: HomeIcon, label: "Home" },
-  { to: "/app/ask", icon: AskUwaziIcon, label: "Ask Uwazi" },
   { to: "/app/learn", icon: LearnIcon, label: "Learn" },
-  { to: "/app/watch", icon: WatchIcon, label: "Watch" },
-  { to: "/app/vote", icon: VotingHubIcon, label: "Voting Hub" },
-  { to: "/app/compass", icon: Compass, label: "Civic Compass" },
-  { to: "/app/my-city", icon: Building2, label: "My City" },
-  { get to() { return ridesAreLive() ? "/rides" : "/rides/waitlist"; }, icon: Car, label: "Free Rides" },
+  { to: "/app/vote", icon: VotingHubIcon, label: "Vote" },
+  { to: "/app/ask", icon: AskUwaziIcon, label: "Ask Uwazi" },
+  { to: "/app/compass", icon: Compass, label: "Civic Compass", divider: true },
   { to: "/app/progress", icon: ProgressIcon, label: "Progress" },
+  { to: "/app/my-city", icon: Building2, label: "My City", flag: "my_city_nav_enabled" },
+  { to: "/app/watch", icon: WatchIcon, label: "Watch", flag: "watch_tab_enabled" },
+  { to: "/rides", icon: Car, label: "Free Rides", rides: true },
   { to: "/app/help", icon: HelpCircle, label: "Help" },
 ];
 
@@ -69,6 +71,7 @@ export function DesktopSidebar() {
   const { user, signOut } = useAuth();
   const { displayName, avatarUrl, isAdmin, isProgramAdmin, isReviewer } = useProfile();
   const { isPremium } = useSubscription();
+  const features = useFeatures();
   const { data: citiesWaiting } = useCitiesWaiting(!!(isAdmin || isReviewer));
   const navigate = useNavigate();
 
@@ -97,7 +100,9 @@ export function DesktopSidebar() {
       </div>
 
       <nav className="flex-1 flex flex-col py-2 gap-0 overflow-y-auto">
-        {mainNav.map((item) => (
+        {mainNav.filter((i) => (i.flag ? features[i.flag] : true) && (i.rides ? ridesAreLive() : true)).map((item) => (
+          <div key={item.to}>
+          {item.divider && <div className="mx-[22px] my-2 border-t border-border" aria-hidden="true" />}
           <NavLink
             key={item.to}
             to={item.to}
@@ -115,6 +120,7 @@ export function DesktopSidebar() {
             </div>
             {item.label}
           </NavLink>
+          </div>
         ))}
 
         {(isProgramAdmin || isReviewer) && (

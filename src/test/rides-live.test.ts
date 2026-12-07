@@ -19,3 +19,11 @@ describe("ride home ready", () => {
   });
   it("never includes the card token", () => expect(homeMessage([r({})])).not.toContain("SECRET"));
 });
+
+import { applyFeatureRows } from "@/lib/features";
+describe("rides close after Election Day", () => {
+  const after = Date.parse("2026-12-07T12:00:00-06:00");
+  it("off after Nov 4 when the flag is missing", () => { applyFeatureRows([]); expect(ridesAreLive({ allowTestFlag: false, now: after })).toBe(false); });
+  it("on after close when rides_enabled is true", () => { applyFeatureRows([{ key: "rides_enabled", value: true }]); expect(ridesAreLive({ allowTestFlag: false, now: after })).toBe(true); applyFeatureRows([]); });
+  it("still on Nov 3 at 11 PM Central", () => expect(ridesAreLive({ allowTestFlag: false, now: Date.parse("2026-11-03T23:00:00-06:00") })).toBe(true));
+});

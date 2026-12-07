@@ -1,3 +1,4 @@
+import { useFeatures } from "@/lib/features";
 import { useEffect, useRef, useState } from "react";
 import { Camera, Share2, Trash2, RotateCw } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -37,6 +38,8 @@ export function IdentityCard({ label, persona, streak, scores, stage, fallbackTi
   const [photo, setPhoto] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const badges = useMyBadges();
+  const features = useFeatures();
+  const showPhoto = features.compass_photo_enabled;
   const path = user ? `${user.id}/photo` : "";
 
   useEffect(() => {
@@ -127,10 +130,10 @@ export function IdentityCard({ label, persona, streak, scores, stage, fallbackTi
         <div className="rounded-[20px] p-5 space-y-4" style={{ background: bg }}>
           <div className="flex items-center justify-between gap-3">
             <p className="text-[11px] font-bold tracking-[0.2em] text-muted-foreground">YOUR CIVIC PERSONA</p>
-            {stage && <span className="text-[11px] font-bold px-2 py-0.5 rounded-full text-background" style={{ background: frame }}>{stage}</span>}
+            {stage && features.badges_levels_enabled && <span className="text-[11px] font-bold px-2 py-0.5 rounded-full text-background" style={{ background: frame }}>{stage}</span>}
           </div>
           <div className="flex items-center gap-4">
-            {photo && <img src={photo} alt="You" className="h-16 w-16 rounded-full object-cover border-2" style={{ borderColor: frame }} />}
+            {showPhoto && photo && <img src={photo} alt="You" className="h-16 w-16 rounded-full object-cover border-2" style={{ borderColor: frame }} />}
             {pp && <PersonaBadge slug={pp.slug} size="chip" label={`${pp.name} badge`} className="shrink-0" />}
             <div className="min-w-0">
               <h3 className="font-heading text-2xl leading-tight" data-testid="card-headline" style={{ color: pp ? resolve(`hsl(var(--persona-${pp.color}))`) : undefined }}>{pp?.name ?? label ?? fallbackTitle ?? "Civic Compass"}</h3>
@@ -146,23 +149,23 @@ export function IdentityCard({ label, persona, streak, scores, stage, fallbackTi
               </span>
             ))}
           </div>
-          {badges.length > 0 && (
+          {features.badges_levels_enabled && badges.length > 0 && (
             <div className="flex justify-center"><BadgeRow badges={badges.slice(0, 4)} compact /></div>
           )}
           {since && <p className="text-xs text-center text-muted-foreground">Member since {since}</p>}
         </div>
         )}
       </TiltCard>
-      <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) upload(f); e.target.value = ""; }} />
+      {showPhoto && <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) upload(f); e.target.value = ""; }} />}
       <div className="flex flex-wrap gap-2 justify-center">
-        <Button size="sm" variant="outline" disabled={busy} onClick={() => fileRef.current?.click()}>
+        {showPhoto && <Button size="sm" variant="outline" disabled={busy} onClick={() => fileRef.current?.click()}>
           <Camera className="h-4 w-4 mr-1" /> {photo ? "Change photo" : "Add a photo"}
-        </Button>
-        {photo && <Button size="sm" variant="ghost" disabled={busy} onClick={remove}><Trash2 className="h-4 w-4 mr-1" /> Remove photo</Button>}
+        </Button>}
+        {showPhoto && photo && <Button size="sm" variant="ghost" disabled={busy} onClick={remove}><Trash2 className="h-4 w-4 mr-1" /> Remove photo</Button>}
         {pp && <Button size="sm" variant="outline" onClick={() => setBack((b) => !b)} data-testid="flip-card"><RotateCw className="h-4 w-4 mr-1" /> {back ? "Show the front" : "Turn the card"}</Button>}
         <Button size="sm" disabled={busy} onClick={share}><Share2 className="h-4 w-4 mr-1" /> Share my card</Button>
       </div>
-      <p className="text-xs text-center text-muted-foreground">Your photo is private. It only leaves the app if you share your card.</p>
+      {showPhoto && <p className="text-xs text-center text-muted-foreground">Your photo is private. It only leaves the app if you share your card.</p>}
     </div>
   );
 }

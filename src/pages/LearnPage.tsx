@@ -11,6 +11,8 @@ import {
   CheckCircle, Lock, Play, Flame
 } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
+import { useFeatures } from "@/lib/features";
+import { LearnWatchSection } from "@/components/learn/LearnWatchSection";
 import { useLessonTracks } from "@/hooks/useLessonTracks";
 import LessonPlayer from "@/components/learn/LessonPlayer";
 import type { EnrichedLesson } from "@/hooks/useLessonTracks";
@@ -27,6 +29,7 @@ export default function LearnPage() {
   const [expandedTrack, setExpandedTrack] = useState<string | null>(null);
   const { path, reload: reloadPath } = useMyPath();
   const [params, setParams] = useSearchParams();
+  const features = useFeatures();
 
   const tracksStarted = tracks.filter(t => getTrackProgress(t.id).completed > 0).length;
   const literacyScore = lessons.length > 0 ? Math.round((completedCount / lessons.length) * 100) : 0;
@@ -80,6 +83,8 @@ export default function LearnPage() {
     >
       <YourPath path={path} onOpen={openLesson} onChanged={reloadPath} />
 
+      {!features.watch_tab_enabled && <LearnWatchSection />}
+
       {/* Hero */}
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
         <p className="text-[11px] sm:text-xs font-bold tracking-widest text-primary uppercase mb-2">Civic Education</p>
@@ -90,8 +95,8 @@ export default function LearnPage() {
           Nonpartisan lessons built for your community.
         </p>
 
-        <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-4 sm:mb-5">
-          <StatCard icon={<Zap className="h-4 w-4" />} value={`${totalXp}`} label="XP Earned" accent />
+        <div className={`grid ${features.badges_levels_enabled ? "grid-cols-3" : "grid-cols-2"} gap-2 sm:gap-3 mb-4 sm:mb-5`}>
+          {features.badges_levels_enabled && <StatCard icon={<Zap className="h-4 w-4" />} value={`${totalXp}`} label="XP Earned" accent />}
           <StatCard icon={<BookOpen className="h-4 w-4" />} value={`${completedCount}`} label="Lessons" />
           <StatCard icon={<Flame className="h-4 w-4" />} value={`${tracksStarted}`} label="Tracks Started" />
         </div>

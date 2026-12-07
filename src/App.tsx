@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { RidesClosedGate } from "@/components/rides/RidesClosedGate";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -130,11 +131,11 @@ const App = () => (
               <Route path="/impact" element={<ImpactPage />} />
               <Route path="/redeem" element={<PromoRedeemPage />} />
               <Route path="/backpack-rules" element={<BackpackRulesPage />} />
-              <Route path="/rides" element={<RidesPage />} />
+              <Route path="/rides" element={<RidesClosedGate><RidesPage /></RidesClosedGate>} />
               <Route path="/rides/map" element={<ElectionDayMapPage />} />
               <Route path="/rides/demo" element={<RideDemoPage />} />
               <Route path="/rides/demo/:stage" element={<RideDemoPage />} />
-              <Route path="/rides/waitlist" element={<RideWaitlistPage />} />
+              <Route path="/rides/waitlist" element={<RidesClosedGate><RideWaitlistPage /></RidesClosedGate>} />
               <Route path="/rides/card/:code" element={<RideCardPage />} />
               <Route path="/rides/track/:code" element={<RideTrackPage />} />
               <Route path="/rides/desk" element={<RideDeskShell />}>

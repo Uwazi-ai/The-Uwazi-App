@@ -1,3 +1,4 @@
+import { useFeatures } from "@/lib/features";
 import { Link, useNavigate } from "react-router-dom";
 import { ChevronRight, MessageCircle, Flag } from "lucide-react";
 import { toast } from "sonner";
@@ -93,6 +94,7 @@ function StageRing({ pct }: { pct: number }) {
 
 export default function ProgressPage() {
   const { user } = useAuth();
+  const features = useFeatures();
   const { journey, loading, reload } = useMyJourney();
   const { bySlug } = usePersonas();
   const pp = bySlug(journey?.persona);
@@ -210,7 +212,7 @@ export default function ProgressPage() {
               ) : (
                 <div className="flex-1 grid grid-cols-2 gap-4 items-end" data-testid="identity-plain">
                   <div><p className="text-xs text-muted-foreground">Points</p><p className="font-heading text-5xl text-primary">{points}</p></div>
-                  <div><p className="text-xs text-muted-foreground">Stage</p><p className="font-heading text-2xl city-tone-1 city-tone-text">{journey.stage}</p></div>
+                  {features.badges_levels_enabled && <div><p className="text-xs text-muted-foreground">Stage</p><p className="font-heading text-2xl city-tone-1 city-tone-text">{journey.stage}</p></div>}
                   <p className="col-span-2 text-sm text-muted-foreground">Turn on personalization in the Compass to see your civic persona here.</p>
                 </div>
               )}
@@ -243,6 +245,7 @@ export default function ProgressPage() {
         </div>
 
         {/* 3. Stage */}
+        {features.badges_levels_enabled && (
         <div className={`${tile} city-tone-1 city-tone-tint`} style={o()}>
           <div className="flex items-start justify-between"><p className="text-xs text-muted-foreground">Stage</p><StageRing pct={pct} /></div>
           <p className="font-heading text-[26px] leading-tight city-tone-text my-1" data-testid="stage-name">{journey.stage}</p>
@@ -250,6 +253,7 @@ export default function ProgressPage() {
             {journey.next_stage ? `${(journey.next_stage_points ?? 0) - journey.total_points} points to ${journey.next_stage}` : "Top stage. Keep going."}
           </p>
         </div>
+        )}
 
         {/* 4. Next step */}
         <div className={`${tile} col-span-2 border-primary space-y-3`} style={o()}>
@@ -320,11 +324,13 @@ export default function ProgressPage() {
         </div>
 
         {/* 7. Badges */}
+        {features.badges_levels_enabled && (
         <div className={`${tile} city-tone-4 city-tone-tint`} style={o()} data-testid="badges-tile">
           <p className="text-xs text-muted-foreground">Badges</p>
           <div className="flex flex-wrap gap-1 my-3 [&_svg]:h-8 [&_svg]:w-8 [&>span>span]:h-8 [&>span>span]:w-8">{chips.slice(0, 4).map((c) => <span key={c.key}>{c.node}</span>)}</div>
           <p className="text-xs text-foreground">{earnedCount} earned.{locked[0] ? ` Next: ${locked[0].name}.` : ""}</p>
         </div>
+        )}
 
         {/* 8. History */}
         <div className={`${tile} col-span-2 lg:col-span-3`} style={o()}>

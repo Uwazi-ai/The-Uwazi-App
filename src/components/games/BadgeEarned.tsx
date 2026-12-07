@@ -1,3 +1,4 @@
+import { useFeatures } from "@/lib/features";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
@@ -59,9 +60,10 @@ export function BadgeWatcher() {
   const location = useLocation();
   const [queue, setQueue] = useState<B[]>([]);
   const busy = useRef(false);
+  const { badges_levels_enabled } = useFeatures();
 
   const check = useCallback(async () => {
-    if (!user || busy.current) return;
+    if (!user || busy.current || !badges_levels_enabled) return;
     busy.current = true;
     try {
       const key = `uwazi-seen-badges-${user.id}`;
@@ -75,7 +77,7 @@ export function BadgeWatcher() {
       }
       localStorage.setItem(key, JSON.stringify(all.map((b) => b.id)));
     } finally { busy.current = false; }
-  }, [user]);
+  }, [user, badges_levels_enabled]);
 
   useEffect(() => { check(); }, [check, location.pathname]);
   useEffect(() => {
@@ -85,6 +87,6 @@ export function BadgeWatcher() {
     return () => { window.removeEventListener(BADGE_CHECK_EVENT, h); clearInterval(iv); };
   }, [check]);
 
-  if (!queue.length) return null;
+  if (!queue.length || !badges_levels_enabled) return null;
   return <BadgeEarned key={queue[0].id} badge={queue[0]} onClose={() => setQueue((q) => q.slice(1))} />;
 }

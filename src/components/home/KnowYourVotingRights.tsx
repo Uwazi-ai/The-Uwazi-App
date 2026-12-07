@@ -270,7 +270,7 @@ export function KnowYourVotingRights() {
       </div>
       <CountdownCard state={state} />
       <RightsGrid state={state} />
-      {state === "MO" && <PollRideTeaser state={state} />}
+      {state === "MO" && ridesAreLive() && <PollRideTeaser state={state} />}
       <Checklist state={state} />
     </section>
   );

@@ -1,3 +1,4 @@
+import { FEATURE_DEFAULTS, loadFeatures } from "@/lib/features";
 import { useState, useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -15,6 +16,15 @@ import { toast } from "sonner";
 import { OfficeReviewersCard } from "@/components/admin/OfficeReviewersCard";
 import { PlusRequestsAdmin } from "@/components/admin/PlusRequestsAdmin";
 import { OfficialDomainsCard } from "@/components/admin/OfficialDomainsCard";
+
+const offSeasonFlags = [
+  { key: "rides_enabled", label: "Rides to the polls", desc: "Open ride booking and show Free Rides in the menu" },
+  { key: "practice_ballot_enabled", label: "Practice ballot", desc: "Show practice ballot, review and print links" },
+  { key: "badges_levels_enabled", label: "Badges and levels", desc: "Show badge grids, badge pop-ups and levels. Streak and civic score always show" },
+  { key: "compass_photo_enabled", label: "Compass photo", desc: "Let users add a photo to their Compass card" },
+  { key: "my_city_nav_enabled", label: "My City in menu", desc: "Show My City in the sidebar and menu" },
+  { key: "watch_tab_enabled", label: "Watch tab", desc: "Show Watch in the menu. When off, videos show on Learn" },
+];
 
 const flags = [
   { key: "maintenance_mode", label: "Maintenance Mode", desc: "Shows a banner to all users" },
@@ -98,8 +108,12 @@ export default function AdminPlatformPage() {
   });
 
   const toggleFlag = async (key: string, current: boolean) => {
-    await supabase.from("platform_settings").update({ value: JSON.stringify(!current), updated_at: new Date().toISOString() }).eq("key", key);
+    const { error } = await supabase
+      .from("platform_settings")
+      .upsert({ key, value: !current as any, updated_at: new Date().toISOString() }, { onConflict: "key" });
+    if (error) { toast.error("Could not save setting"); return; }
     queryClient.invalidateQueries({ queryKey: ["admin-platform-settings"] });
+    loadFeatures(true);
     toast.success(`${key.replace(/_/g, " ")} ${!current ? "enabled" : "disabled"}`);
   };
 
@@ -182,13 +196,18 @@ export default function AdminPlatformPage() {
       {/* Feature Flags */}
       <Card className="bg-card border-border p-4 space-y-4">
         <h3 className="text-sm font-axis uppercase text-foreground">FEATURE FLAGS</h3>
-        {isLoading ? <Skeleton className="h-32" /> : flags.map(f => (
+        {isLoading ? <Skeleton className="h-32" /> : [{ title: null as string | null, items: flags }, { title: "Off-season", items: offSeasonFlags }].map(group => (
+          <div key={group.title ?? "main"} className="space-y-0">
+            {group.title && <p className="pt-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{group.title}</p>}
+            {group.items.map(f => (
           <div key={f.key} className="flex items-center justify-between py-2 border-b border-border last:border-0">
             <div>
               <p className="text-sm text-foreground">{f.label}</p>
               <p className="text-xs text-muted-foreground">{f.desc}</p>
             </div>
-            <Switch checked={settings?.[f.key] ?? false} onCheckedChange={() => toggleFlag(f.key, settings?.[f.key] ?? false)} />
+            <Switch checked={settings?.[f.key] ?? (FEATURE_DEFAULTS as Record<string, boolean>)[f.key] ?? false} onCheckedChange={() => toggleFlag(f.key, settings?.[f.key] ?? (FEATURE_DEFAULTS as Record<string, boolean>)[f.key] ?? false)} />
+          </div>
+            ))}
           </div>
         ))}
       </Card>
