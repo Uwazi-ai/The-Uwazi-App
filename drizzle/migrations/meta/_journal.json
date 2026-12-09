@@ -372,6 +372,13 @@
       "when": 1793757583261,
       "tag": "0052_fix_waitlist_profile_phone_join",
       "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1796840935660,
+      "tag": "0053_review_office_change_static_update",
+      "breakpoints": true
     }
   ]
 }
