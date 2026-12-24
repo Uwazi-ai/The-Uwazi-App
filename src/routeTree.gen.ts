@@ -47,6 +47,10 @@ import { Route as MainRidesIndexRouteImport } from './routes/_main/rides/index'
 import { Route as MainRidesDeskRouteRouteImport } from './routes/_main/rides/desk/route'
 import { Route as MainRidesMapRouteImport } from './routes/_main/rides/map'
 import { Route as MainRidesWaitlistRouteImport } from './routes/_main/rides/waitlist'
+import { Route as ApiPublicRightsCardsRouteImport } from './routes/api/public/rights-cards'
+import { Route as ApiPublicStateVoterLinksRouteImport } from './routes/api/public/state-voter-links'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicWebLinksRouteImport } from './routes/api/public/web-links'
 import { Route as CompassDemoEventSlugRouteImport } from './routes/compass/demo/$eventSlug'
 import { Route as CompassPersonaPersonaKeyRouteImport } from './routes/compass/persona/$personaKey'
 import { Route as MainDotlovableOauthConsentRouteImport } from './routes/_main/[.]lovable/oauth/consent'
@@ -283,6 +287,27 @@ const MainRidesWaitlistRoute = MainRidesWaitlistRouteImport.update({
   id: '/rides/waitlist',
   path: '/rides/waitlist',
   getParentRoute: () => MainRoute,
+} as any)
+const ApiPublicRightsCardsRoute = ApiPublicRightsCardsRouteImport.update({
+  id: '/api/public/rights-cards',
+  path: '/api/public/rights-cards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicStateVoterLinksRoute =
+  ApiPublicStateVoterLinksRouteImport.update({
+    id: '/api/public/state-voter-links',
+    path: '/api/public/state-voter-links',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicWebLinksRoute = ApiPublicWebLinksRouteImport.update({
+  id: '/api/public/web-links',
+  path: '/api/public/web-links',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const CompassDemoEventSlugRoute = CompassDemoEventSlugRouteImport.update({
   id: '/compass/demo/$eventSlug',
@@ -566,6 +591,10 @@ export interface FileRoutesByFullPath {
   '/app/watch': typeof MainAppWatchRoute
   '/rides/map': typeof MainRidesMapRoute
   '/rides/waitlist': typeof MainRidesWaitlistRoute
+  '/api/public/rights-cards': typeof ApiPublicRightsCardsRoute
+  '/api/public/state-voter-links': typeof ApiPublicStateVoterLinksRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/web-links': typeof ApiPublicWebLinksRoute
   '/compass/demo/$eventSlug': typeof CompassDemoEventSlugRoute
   '/compass/persona/$personaKey': typeof CompassPersonaPersonaKeyRoute
   '/app/': typeof MainAppIndexRoute
@@ -650,6 +679,10 @@ export interface FileRoutesByTo {
   '/app/watch': typeof MainAppWatchRoute
   '/rides/map': typeof MainRidesMapRoute
   '/rides/waitlist': typeof MainRidesWaitlistRoute
+  '/api/public/rights-cards': typeof ApiPublicRightsCardsRoute
+  '/api/public/state-voter-links': typeof ApiPublicStateVoterLinksRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/web-links': typeof ApiPublicWebLinksRoute
   '/compass/demo/$eventSlug': typeof CompassDemoEventSlugRoute
   '/compass/persona/$personaKey': typeof CompassPersonaPersonaKeyRoute
   '/app': typeof MainAppIndexRoute
@@ -738,6 +771,10 @@ export interface FileRoutesById {
   '/_main/app/watch': typeof MainAppWatchRoute
   '/_main/rides/map': typeof MainRidesMapRoute
   '/_main/rides/waitlist': typeof MainRidesWaitlistRoute
+  '/api/public/rights-cards': typeof ApiPublicRightsCardsRoute
+  '/api/public/state-voter-links': typeof ApiPublicStateVoterLinksRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/web-links': typeof ApiPublicWebLinksRoute
   '/compass/demo/$eventSlug': typeof CompassDemoEventSlugRoute
   '/compass/persona/$personaKey': typeof CompassPersonaPersonaKeyRoute
   '/_main/app/': typeof MainAppIndexRoute
@@ -826,6 +863,10 @@ export interface FileRouteTypes {
     | '/app/watch'
     | '/rides/map'
     | '/rides/waitlist'
+    | '/api/public/rights-cards'
+    | '/api/public/state-voter-links'
+    | '/api/public/version'
+    | '/api/public/web-links'
     | '/compass/demo/$eventSlug'
     | '/compass/persona/$personaKey'
     | '/app/'
@@ -910,6 +951,10 @@ export interface FileRouteTypes {
     | '/app/watch'
     | '/rides/map'
     | '/rides/waitlist'
+    | '/api/public/rights-cards'
+    | '/api/public/state-voter-links'
+    | '/api/public/version'
+    | '/api/public/web-links'
     | '/compass/demo/$eventSlug'
     | '/compass/persona/$personaKey'
     | '/app'
@@ -997,6 +1042,10 @@ export interface FileRouteTypes {
     | '/_main/app/watch'
     | '/_main/rides/map'
     | '/_main/rides/waitlist'
+    | '/api/public/rights-cards'
+    | '/api/public/state-voter-links'
+    | '/api/public/version'
+    | '/api/public/web-links'
     | '/compass/demo/$eventSlug'
     | '/compass/persona/$personaKey'
     | '/_main/app/'
@@ -1051,6 +1100,10 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   MainRoute: typeof MainRouteWithChildren
   DriveTokenRoute: typeof DriveTokenRoute
+  ApiPublicRightsCardsRoute: typeof ApiPublicRightsCardsRoute
+  ApiPublicStateVoterLinksRoute: typeof ApiPublicStateVoterLinksRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicWebLinksRoute: typeof ApiPublicWebLinksRoute
   CompassDemoEventSlugRoute: typeof CompassDemoEventSlugRoute
   CompassPersonaPersonaKeyRoute: typeof CompassPersonaPersonaKeyRoute
 }
@@ -1322,6 +1375,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/rides/waitlist'
       preLoaderRoute: typeof MainRidesWaitlistRouteImport
       parentRoute: typeof MainRoute
+    }
+    '/api/public/rights-cards': {
+      id: '/api/public/rights-cards'
+      path: '/api/public/rights-cards'
+      fullPath: '/api/public/rights-cards'
+      preLoaderRoute: typeof ApiPublicRightsCardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/state-voter-links': {
+      id: '/api/public/state-voter-links'
+      path: '/api/public/state-voter-links'
+      fullPath: '/api/public/state-voter-links'
+      preLoaderRoute: typeof ApiPublicStateVoterLinksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/web-links': {
+      id: '/api/public/web-links'
+      path: '/api/public/web-links'
+      fullPath: '/api/public/web-links'
+      preLoaderRoute: typeof ApiPublicWebLinksRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/compass/demo/$eventSlug': {
       id: '/compass/demo/$eventSlug'
@@ -1847,6 +1928,10 @@ const MainRouteWithChildren = MainRoute._addFileChildren(MainRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   MainRoute: MainRouteWithChildren,
   DriveTokenRoute: DriveTokenRoute,
+  ApiPublicRightsCardsRoute: ApiPublicRightsCardsRoute,
+  ApiPublicStateVoterLinksRoute: ApiPublicStateVoterLinksRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicWebLinksRoute: ApiPublicWebLinksRoute,
   CompassDemoEventSlugRoute: CompassDemoEventSlugRoute,
   CompassPersonaPersonaKeyRoute: CompassPersonaPersonaKeyRoute,
 }

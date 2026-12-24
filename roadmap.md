@@ -134,3 +134,9 @@
 - [x] Add admin connection panel and coordinator trip controls without changing manual texts or rider screens.
 - [x] Run 21 focused tests and a mocked browser quote, held group booking, status and cancellation flow. Verify authorized desktop/phone desk and zero saved test rows.
 - [ ] Verify provider response shapes and one held booking/cancellation. Blocked: AUTOCAB_KEY and account/capability selections; the public API definition requires portal sign-in.
+
+## Phone app (iPhone and Android)
+- [x] Native app with Rights, Vote and More tabs on public reviewed content.
+- [ ] Sign-in with the shared UWAZI account in the phone app (waits on the phone account connection, which is created at the start of the next message).
+- [ ] Signed-in screens in the phone app: Home, My Ballot, Learn, Ask, Free Rides.
+- [ ] In-app account deletion and store listing before App Store and Google Play submission.

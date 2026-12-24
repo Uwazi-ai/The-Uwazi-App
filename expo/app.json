@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "The Uwazi App",
+    "name": "UWAZI",
     "slug": "pf95162a1a53e4cec85191a8d83421a63",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
     "scheme": "pf95162a1a53e4cec85191a8d83421a63",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -24,7 +28,8 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      "expo-secure-store"
     ],
     "android": {
       "package": "app.theuwaziapp.d5dgdm"

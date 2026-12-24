@@ -2,6 +2,7 @@
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
 import Constants from "expo-constants";
+import { useFonts } from "expo-font";
 import { Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { colorScheme } from "nativewind";
@@ -9,6 +10,7 @@ import { useLayoutEffect } from "react";
 import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { LovableApiGate } from "../components/lovable-api-gate";
 import { LovablePreviewErrorReporter } from "../components/lovable-preview-error-reporter";
 import { isEmbeddedWeb, LovablePreviewSafeArea } from "../components/lovable-preview-safe-area";
 import { LovablePreviewTextSelection } from "../components/lovable-preview-text-selection";
@@ -17,7 +19,7 @@ import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
-import { navigationThemes, useAppColorScheme } from "../lib/theme";
+import { navigationThemes, useAppColorScheme, useThemeColors } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
@@ -48,6 +50,17 @@ function findHomeRoute(routeFiles: string[]): string | undefined {
   return routeFiles.some((file) => file.startsWith(`./${group}/_layout.`)) ? group : `${group}/index`;
 }
 
+function detailHeader(background: string, foreground: string) {
+  return {
+    headerShown: true,
+    title: "",
+    headerBackTitle: "Back",
+    headerShadowVisible: false,
+    headerTintColor: foreground,
+    headerStyle: { backgroundColor: background },
+  };
+}
+
 export const unstable_settings = {
   get anchor() {
     return homeRoutes ? findHomeRoute(homeRoutes.keys()) : undefined;
@@ -57,6 +70,14 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
+  const colors = useThemeColors();
+  const [fontsReady, fontsFailed] = useFonts({
+    "Axis-Extrabold": require("../assets/fonts/Axis-Extrabold.otf"),
+    "Inter-400": require("../assets/fonts/Inter-400.ttf"),
+    "Inter-500": require("../assets/fonts/Inter-500.ttf"),
+    "Inter-600": require("../assets/fonts/Inter-600.ttf"),
+    "Inter-700": require("../assets/fonts/Inter-700.ttf"),
+  });
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
@@ -71,7 +92,7 @@ export default function RootLayout() {
   }, [scheme]);
 
   // A few milliseconds on Android and web, while storage answers which screens have had their entrance.
-  if (!entranceReady) return null;
+  if (!entranceReady || (!fontsReady && !fontsFailed)) return null;
 
   return (
     // Native gesture components need this root, and Expo Router does not provide it.
@@ -86,12 +107,23 @@ export default function RootLayout() {
                 <OSBridge />
                 <StatusBar style="auto" />
                 <ExpandHost>
-                  <Stack
-                    screenOptions={{
-                      headerShown: false,
-                      ...platformStackOptions,
-                    }}
-                  />
+                  <LovableApiGate>
+                    <Stack
+                      screenOptions={{
+                        headerShown: false,
+                        ...platformStackOptions,
+                        contentStyle: { backgroundColor: colors.background },
+                      }}
+                    >
+                      <Stack.Screen name="(tabs)" />
+                      <Stack.Screen name="right/[key]" options={detailHeader(colors.background, colors.foreground)} />
+                      <Stack.Screen name="state/[code]" options={detailHeader(colors.background, colors.foreground)} />
+                      <Stack.Screen
+                        name="choose-state"
+                        options={{ ...detailHeader(colors.background, colors.foreground), title: "Your state" }}
+                      />
+                    </Stack>
+                  </LovableApiGate>
                 </ExpandHost>
                 <ToastHost />
               </ThemeProvider>

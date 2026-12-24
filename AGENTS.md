@@ -9,6 +9,7 @@
 - Addresses, student IDs, and research answers are never stored raw or shown by name. Why: privacy.
 - Admin overview keeps summary analytics above URL-selected tool tabs and mounts only the selected tool, with editors reporting unsaved changes to the overview. Why: keeps navigation short, defers secondary requests, and protects drafts.
 - Rider live containers and the public demo share display-only components with injected actions; demo imports no ride client or live hooks. Why: one visual source of truth cannot let marketing actions mutate rider data.
+- The iPhone and Android app is the Expo app under expo/; it reads and writes data only through zod-declared operations under src/routes/api/public via the generated expo/lib/api.gen.ts, and public operations return only reviewed, non-personal content. Why: installed builds depend on a stable contract and must never reach rider or user data without sign-in.
 
 <!-- LOVABLE:BEGIN -->
 - AppLayout keeps the content column as the vertical scroll container and avoids overflow-x-hidden on main. Why: main's overflow traps long pages on phones and hides actions.

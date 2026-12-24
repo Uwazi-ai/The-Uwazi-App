@@ -1,0 +1,201 @@
+{
+  "apiVersion": 1,
+  "unknownEnumValue": "__unknown__",
+  "operations": [
+    {
+      "name": "getWebLinks",
+      "method": "GET",
+      "path": "/api/public/web-links",
+      "file": "src/routes/api/public/web-links.ts",
+      "summary": "Links to UWAZI pages a person opens in the browser.",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "rides": {
+            "type": "string"
+          },
+          "ask": {
+            "type": "string"
+          },
+          "learn": {
+            "type": "string"
+          },
+          "ballot": {
+            "type": "string"
+          },
+          "signIn": {
+            "type": "string"
+          },
+          "privacy": {
+            "type": "string"
+          },
+          "terms": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "rides",
+          "ask",
+          "learn",
+          "ballot",
+          "signIn",
+          "privacy",
+          "terms"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listRightsCards",
+      "method": "GET",
+      "path": "/api/public/rights-cards",
+      "file": "src/routes/api/public/rights-cards.ts",
+      "summary": "Reviewed voter rights cards. Public, no rider or user data.",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "cards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "stateCode": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "sortOrder": {
+                  "type": "number"
+                },
+                "large": {
+                  "type": "boolean"
+                },
+                "color": {
+                  "type": "string"
+                },
+                "tag": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "blurb": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "stateCode",
+                "sortOrder",
+                "large",
+                "color",
+                "tag",
+                "title",
+                "blurb",
+                "detail",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "cards"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listStateVoterLinks",
+      "method": "GET",
+      "path": "/api/public/state-voter-links",
+      "file": "src/routes/api/public/state-voter-links.ts",
+      "summary": "Official state election office links. Public.",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "states": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "websiteUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "checkUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "sampleBallotUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "phone": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "code",
+                "name",
+                "websiteUrl",
+                "checkUrl",
+                "sampleBallotUrl",
+                "phone"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "states"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "sources": {
+    "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
+    "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
+    "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/routes/api/public/rights-cards.ts": "sha256:c6d935ba1dbb03a409b2ac9576fa4a7460d137f9ba3ceafa6004795c67861753",
+    "src/routes/api/public/state-voter-links.ts": "sha256:d806e1e266bf7df17b7ec1a59fce3462fff669d9ed4a660673eebcf821ceccbc",
+    "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",
+    "src/routes/api/public/web-links.ts": "sha256:f158bc07790f391337007212bc8869bbab1453c68eb3be784fb83db523ccee74"
+  }
+}
