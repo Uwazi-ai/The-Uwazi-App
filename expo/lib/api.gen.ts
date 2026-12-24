@@ -6,12 +6,23 @@ export { ApiError } from "./lovable-api";
 
 setTokenProvider(getAccessToken);
 
+export interface GetMeOutput {
+  displayName: string | null;
+  stateCode: string | null;
+}
+/** The signed-in person's display name and state. No address or contact details. */
+export function getMe(): Promise<GetMeOutput> {
+  return api.get<GetMeOutput>(`/api/public/me`);
+}
+
 export interface GetWebLinksOutput {
   rides: string;
   ask: string;
   learn: string;
   ballot: string;
   signIn: string;
+  signUp: string;
+  forgotPassword: string;
   privacy: string;
   terms: string;
 }

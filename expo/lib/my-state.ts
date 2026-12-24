@@ -17,6 +17,11 @@ export function setMyState(code: string | null): void {
   else void AsyncStorage.removeItem(KEY);
 }
 
+/** The chosen state as last read; null before the first read or when none is chosen. */
+export function getMyState(): string | null {
+  return current;
+}
+
 /** The state this person chose, kept on this phone only. */
 export function useMyState(): string | null {
   const [code, setCode] = useState(current);

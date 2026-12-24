@@ -137,6 +137,7 @@
 
 ## Phone app (iPhone and Android)
 - [x] Native app with Rights, Vote and More tabs on public reviewed content.
-- [ ] Sign-in with the shared UWAZI account in the phone app (waits on the phone account connection, which is created at the start of the next message).
+- [x] Sign-in with the shared UWAZI account in the phone app (email and password).
+- [ ] Google and Apple sign-in in the phone app.
 - [ ] Signed-in screens in the phone app: Home, My Ballot, Learn, Ask, Free Rides.
 - [ ] In-app account deletion and store listing before App Store and Google Play submission.

@@ -119,6 +119,10 @@ export default function RootLayout() {
                       <Stack.Screen name="right/[key]" options={detailHeader(colors.background, colors.foreground)} />
                       <Stack.Screen name="state/[code]" options={detailHeader(colors.background, colors.foreground)} />
                       <Stack.Screen
+                        name="sign-in"
+                        options={{ ...detailHeader(colors.background, colors.foreground), title: "Sign in" }}
+                      />
+                      <Stack.Screen
                         name="choose-state"
                         options={{ ...detailHeader(colors.background, colors.foreground), title: "Your state" }}
                       />

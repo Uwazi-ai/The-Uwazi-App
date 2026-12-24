@@ -47,6 +47,7 @@ import { Route as MainRidesIndexRouteImport } from './routes/_main/rides/index'
 import { Route as MainRidesDeskRouteRouteImport } from './routes/_main/rides/desk/route'
 import { Route as MainRidesMapRouteImport } from './routes/_main/rides/map'
 import { Route as MainRidesWaitlistRouteImport } from './routes/_main/rides/waitlist'
+import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
 import { Route as ApiPublicRightsCardsRouteImport } from './routes/api/public/rights-cards'
 import { Route as ApiPublicStateVoterLinksRouteImport } from './routes/api/public/state-voter-links'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
@@ -287,6 +288,11 @@ const MainRidesWaitlistRoute = MainRidesWaitlistRouteImport.update({
   id: '/rides/waitlist',
   path: '/rides/waitlist',
   getParentRoute: () => MainRoute,
+} as any)
+const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
+  id: '/api/public/me',
+  path: '/api/public/me',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicRightsCardsRoute = ApiPublicRightsCardsRouteImport.update({
   id: '/api/public/rights-cards',
@@ -591,6 +597,7 @@ export interface FileRoutesByFullPath {
   '/app/watch': typeof MainAppWatchRoute
   '/rides/map': typeof MainRidesMapRoute
   '/rides/waitlist': typeof MainRidesWaitlistRoute
+  '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/rights-cards': typeof ApiPublicRightsCardsRoute
   '/api/public/state-voter-links': typeof ApiPublicStateVoterLinksRoute
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -679,6 +686,7 @@ export interface FileRoutesByTo {
   '/app/watch': typeof MainAppWatchRoute
   '/rides/map': typeof MainRidesMapRoute
   '/rides/waitlist': typeof MainRidesWaitlistRoute
+  '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/rights-cards': typeof ApiPublicRightsCardsRoute
   '/api/public/state-voter-links': typeof ApiPublicStateVoterLinksRoute
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -771,6 +779,7 @@ export interface FileRoutesById {
   '/_main/app/watch': typeof MainAppWatchRoute
   '/_main/rides/map': typeof MainRidesMapRoute
   '/_main/rides/waitlist': typeof MainRidesWaitlistRoute
+  '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/rights-cards': typeof ApiPublicRightsCardsRoute
   '/api/public/state-voter-links': typeof ApiPublicStateVoterLinksRoute
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -863,6 +872,7 @@ export interface FileRouteTypes {
     | '/app/watch'
     | '/rides/map'
     | '/rides/waitlist'
+    | '/api/public/me'
     | '/api/public/rights-cards'
     | '/api/public/state-voter-links'
     | '/api/public/version'
@@ -951,6 +961,7 @@ export interface FileRouteTypes {
     | '/app/watch'
     | '/rides/map'
     | '/rides/waitlist'
+    | '/api/public/me'
     | '/api/public/rights-cards'
     | '/api/public/state-voter-links'
     | '/api/public/version'
@@ -1042,6 +1053,7 @@ export interface FileRouteTypes {
     | '/_main/app/watch'
     | '/_main/rides/map'
     | '/_main/rides/waitlist'
+    | '/api/public/me'
     | '/api/public/rights-cards'
     | '/api/public/state-voter-links'
     | '/api/public/version'
@@ -1100,6 +1112,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   MainRoute: typeof MainRouteWithChildren
   DriveTokenRoute: typeof DriveTokenRoute
+  ApiPublicMeRoute: typeof ApiPublicMeRoute
   ApiPublicRightsCardsRoute: typeof ApiPublicRightsCardsRoute
   ApiPublicStateVoterLinksRoute: typeof ApiPublicStateVoterLinksRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
@@ -1375,6 +1388,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/rides/waitlist'
       preLoaderRoute: typeof MainRidesWaitlistRouteImport
       parentRoute: typeof MainRoute
+    }
+    '/api/public/me': {
+      id: '/api/public/me'
+      path: '/api/public/me'
+      fullPath: '/api/public/me'
+      preLoaderRoute: typeof ApiPublicMeRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/rights-cards': {
       id: '/api/public/rights-cards'
@@ -1928,6 +1948,7 @@ const MainRouteWithChildren = MainRoute._addFileChildren(MainRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   MainRoute: MainRouteWithChildren,
   DriveTokenRoute: DriveTokenRoute,
+  ApiPublicMeRoute: ApiPublicMeRoute,
   ApiPublicRightsCardsRoute: ApiPublicRightsCardsRoute,
   ApiPublicStateVoterLinksRoute: ApiPublicStateVoterLinksRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,

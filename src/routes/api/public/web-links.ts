@@ -16,6 +16,8 @@ export const Route = createFileRoute("/api/public/web-links")({
           learn: z.string(),
           ballot: z.string(),
           signIn: z.string(),
+          signUp: z.string(),
+          forgotPassword: z.string(),
           privacy: z.string(),
           terms: z.string(),
         }),
@@ -27,6 +29,8 @@ export const Route = createFileRoute("/api/public/web-links")({
             learn: `${site}/app/learn`,
             ballot: `${site}/app/my-ballot`,
             signIn: `${site}/login`,
+            signUp: `${site}/signup`,
+            forgotPassword: `${site}/forgot-password`,
             privacy: `${site}/privacy`,
             terms: `${site}/terms`,
           };
