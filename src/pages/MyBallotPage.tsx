@@ -1,7 +1,7 @@
 import { useFeatures } from "@/lib/features";
 import YourBallotCard from "@/components/ballot/YourBallotCard";
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Helmet } from "react-helmet-async";
 import { ArrowRight, Check, ExternalLink, HelpCircle, MapPin } from "lucide-react";
 import { toast } from "sonner";
@@ -138,12 +138,12 @@ export default function MyBallotPage() {
   );
 }
 
-function ContestCard({ contest, candidates, selection }: { contest: BallotContest & { office_name?: string | null; vote_for?: number }; candidates: BallotCandidate[]; selection?: BallotSelection }) {
+function ContestCard({ contest, candidates, selection }: { contest: BallotContest & { office_name?: string | null | undefined; vote_for?: number | undefined }; candidates: BallotCandidate[]; selection?: BallotSelection | undefined }) {
   const save = useSaveSelection();
   const [open, setOpen] = useState(false);
   const isMeasure = contest.contest_type === "ballot_measure";
 
-  const pick = async (args: { candidate_id?: string | null; measure_vote?: "yes" | "no" | "undecided" | null }) => {
+  const pick = async (args: { candidate_id?: string | null | undefined; measure_vote?: "yes" | "no" | "undecided" | null | undefined }) => {
     try {
       await save.mutateAsync({ contest_id: contest.id, candidate_id: args.candidate_id ?? null, measure_vote: args.measure_vote ?? null, party_snapshot: null });
     } catch {

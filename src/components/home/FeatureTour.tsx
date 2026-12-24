@@ -9,7 +9,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 
 interface FeatureTourProps {
   open: boolean;
@@ -119,7 +119,7 @@ export default function FeatureTour({ open, onClose }: FeatureTourProps) {
   }, [open, currentStep]);
 
   const step = STEPS[currentStep];
-  const Icon = step.icon;
+  const Icon = step!.icon;
   const isFirst = currentStep === 0;
   const isLast = currentStep === STEPS.length - 1;
 
@@ -160,13 +160,13 @@ export default function FeatureTour({ open, onClose }: FeatureTourProps) {
             {/* Visual banner */}
             <div
               className="h-48 relative flex items-center justify-center overflow-hidden"
-              style={{ backgroundColor: step.bg }}
+              style={{ backgroundColor: step!.bg }}
             >
               {/* Radial glow */}
               <div
                 className="absolute inset-0"
                 style={{
-                  background: `radial-gradient(circle at center, ${step.color}30 0%, transparent 70%)`,
+                  background: `radial-gradient(circle at center, ${step!.color}30 0%, transparent 70%)`,
                 }}
               />
 
@@ -179,7 +179,7 @@ export default function FeatureTour({ open, onClose }: FeatureTourProps) {
                     style={{
                       width: `${20 + i * 12}px`,
                       height: `${20 + i * 12}px`,
-                      backgroundColor: `${step.color}20`,
+                      backgroundColor: `${step!.color}20`,
                       top: `${15 + i * 14}%`,
                       left: `${10 + i * 18}%`,
                     }}
@@ -207,11 +207,11 @@ export default function FeatureTour({ open, onClose }: FeatureTourProps) {
                 })}
                 className="relative w-20 h-20 rounded-2xl flex items-center justify-center backdrop-blur-sm"
                 style={{
-                  backgroundColor: `${step.color}25`,
-                  border: `1px solid ${step.color}50`,
+                  backgroundColor: `${step!.color}25`,
+                  border: `1px solid ${step!.color}50`,
                 }}
               >
-                <Icon size={36} style={{ color: step.color }} />
+                <Icon size={36} style={{ color: step!.color }} />
               </motion.div>
             </div>
 
@@ -227,15 +227,15 @@ export default function FeatureTour({ open, onClose }: FeatureTourProps) {
                 >
                   <p
                     className="text-[10px] tracking-[3px] uppercase mb-1.5 font-bold"
-                    style={{ color: step.color }}
+                    style={{ color: step!.color }}
                   >
-                    {step.step}
+                    {step!.step}
                   </p>
                   <h3 className="font-heading text-[26px] text-foreground leading-tight">
-                    {step.name}
+                    {step!.name}
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed mt-2 mb-6">
-                    {step.desc}
+                    {step!.desc}
                   </p>
                 </motion.div>
               </AnimatePresence>
@@ -283,7 +283,7 @@ export default function FeatureTour({ open, onClose }: FeatureTourProps) {
                   onClick={() => {
                     if (isLast) {
                       handleClose();
-                      navigate(step.route);
+                      navigate(step!.route);
                     } else {
                       advance(1);
                     }

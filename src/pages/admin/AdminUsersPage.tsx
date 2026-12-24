@@ -81,14 +81,14 @@ export default function AdminUsersPage() {
     }
     toast.success(current ? "Super Admin removed, they must refresh to see changes" : "Super Admin granted, they must refresh to see changes");
     invalidateAll(userId);
-  };
+   return undefined; };
 
   const toggleSuspend = async (userId: string, current: boolean) => {
     const { error } = await supabase.from("profiles").update({ is_suspended: !current }).eq("user_id", userId);
     if (error) return toast.error(error.message);
     toast.success(current ? "User unsuspended" : "User suspended");
     invalidateAll(userId);
-  };
+   return undefined; };
 
   const toggleProgramAdmin = async (userId: string, hasRole: boolean) => {
     if (hasRole) {
@@ -107,7 +107,7 @@ export default function AdminUsersPage() {
       toast.success("Program Admin granted, they must refresh to see changes");
     }
     invalidateAll(userId);
-  };
+   return undefined; };
 
   const togglePremium = async (userId: string, hasComp: boolean) => {
     setGrantingPremium(userId);
@@ -301,7 +301,7 @@ export default function AdminUsersPage() {
   );
 }
 
-function Row({ label, value }: { label: string; value?: string | null }) {
+function Row({ label, value }: { label: string; value?: string | null | undefined }) {
   return (
     <div className="flex justify-between py-1.5 border-b border-border">
       <span className="text-muted-foreground">{label}</span>

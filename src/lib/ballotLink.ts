@@ -1,6 +1,6 @@
 // Same rule lives in supabase/functions/ballot-lookup/index.ts. Keep both in sync.
 export type BallotLinkKind = "sample_ballot" | "voter_lookup";
-export type StateLinkFields = { sample_ballot_url?: string | null; check_url?: string | null; website_url?: string | null; phone?: string | null; phone_verified?: boolean | null } | null | undefined;
+export type StateLinkFields = { sample_ballot_url?: string | null | undefined; check_url?: string | null | undefined; website_url?: string | null | undefined; phone?: string | null | undefined; phone_verified?: boolean | null | undefined } | null | undefined;
 
 export function pickBallotLink(googleBallotUrl: string | null | undefined, l: StateLinkFields): { url: string | null; kind: BallotLinkKind | null } {
   if (googleBallotUrl) return { url: googleBallotUrl, kind: "sample_ballot" };

@@ -18,11 +18,11 @@ const BUCKET = "identity-photos";
 
 interface Props {
   label: string | null;
-  persona?: string | null;
-  streak?: string | null;
+  persona?: string | null | undefined;
+  streak?: string | null | undefined;
   scores: Record<string, number>;
   stage: string | null;
-  fallbackTitle?: string;
+  fallbackTitle?: string | undefined;
 }
 
 export function IdentityCard({ label, persona, streak, scores, stage, fallbackTitle }: Props) {
@@ -58,7 +58,7 @@ export function IdentityCard({ label, persona, streak, scores, stage, fallbackTi
   // Resolve theme colors to plain values so the shared picture matches the screen.
   const resolve = (c: string, alpha = 1) => {
     const m = c.match(/var\((--[\w-]+)\)/);
-    const v = m ? getComputedStyle(document.documentElement).getPropertyValue(m[1]).trim() : "";
+    const v = m ? getComputedStyle(document.documentElement).getPropertyValue(m[1]!).trim() : "";
     return v ? `hsl(${v} / ${alpha})` : c;
   };
   const frame = resolve(stageColor(stage));
@@ -68,7 +68,7 @@ export function IdentityCard({ label, persona, streak, scores, stage, fallbackTi
   const bg = pColor
     ? `linear-gradient(${pColor}, ${pColor}), ${card}`
     : tops.length
-    ? `linear-gradient(145deg, ${resolve(tops[0].color, 0.3)}, ${card} 55%, ${resolve((tops[1] ?? tops[0]).color, 0.22)})`
+    ? `linear-gradient(145deg, ${resolve(tops[0]!.color, 0.3)}, ${card} 55%, ${resolve((tops[1] ?? tops[0])!.color, 0.22)})`
     : card;
 
   const upload = async (f: File) => {
@@ -80,7 +80,7 @@ export function IdentityCard({ label, persona, streak, scores, stage, fallbackTi
     if (error) return toast.error("We could not add your photo. Try again.");
     setPhoto(URL.createObjectURL(f));
     toast.success("Photo added. Only you can see it.");
-  };
+   return undefined; };
 
   const remove = async () => {
     setBusy(true);
@@ -89,7 +89,7 @@ export function IdentityCard({ label, persona, streak, scores, stage, fallbackTi
     if (error) return toast.error("We could not remove your photo. Try again.");
     setPhoto(null);
     toast.success("Photo removed.");
-  };
+   return undefined; };
 
   const share = async () => {
     if (!cardRef.current) return;
@@ -141,11 +141,11 @@ export function IdentityCard({ label, persona, streak, scores, stage, fallbackTi
               {city && <p className="text-sm text-muted-foreground">{city}</p>}
             </div>
           </div>
-          <div className="flex justify-center"><CompassRose scores={scores} size={200} highlight={tops.map((t) => t.slug)} /></div>
+          <div className="flex justify-center"><CompassRose scores={scores} size={200} highlight={tops.map((t) => t!.slug)} /></div>
           <div className="flex flex-wrap gap-2 justify-center">
             {tops.map((t) => (
-              <span key={t.slug} className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-background/60 text-foreground">
-                <t.Icon className="h-3.5 w-3.5" style={{ color: t.color }} /> {t.short}
+              <span key={t!.slug} className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-background/60 text-foreground">
+                <t.Icon className="h-3.5 w-3.5" style={{ color: t!.color }} /> {t!.short}
               </span>
             ))}
           </div>

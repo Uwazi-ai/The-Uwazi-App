@@ -27,9 +27,9 @@ export async function resolveAvatarUrl(stored: string | null | undefined): Promi
     const idx = stored.indexOf(publicMarker);
     if (idx === -1) return stored; // external avatar (OAuth provider)
     // Extract storage object path, strip query string
-    path = stored.slice(idx + publicMarker.length).split("?")[0];
+    path = stored.slice(idx + publicMarker.length).split("?")[0]!;
   } else {
-    path = stored.replace(/^\/+/, "").split("?")[0];
+    path = stored.replace(/^\/+/, "").split("?")[0]!;
   }
 
   if (!path) return null;

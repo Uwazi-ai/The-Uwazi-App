@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { toast } from "sonner";
 import { Flag, MessageCircle, Lock, ExternalLink } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -47,7 +47,7 @@ async function loadBudgetShares(): Promise<Record<string, number>> {
   return out;
 }
 
-export function CompassOfficesReport({ sessionId }: { sessionId?: string | null }) {
+export function CompassOfficesReport({ sessionId }: { sessionId?: string | null | undefined }) {
   const [state, setState] = useState<"locked" | "loading" | "ready" | "error">("locked");
   const [matches, setMatches] = useState<Match[]>([]);
   const [shares, setShares] = useState<Record<string, number>>({});
@@ -104,7 +104,7 @@ export function CompassOfficesReport({ sessionId }: { sessionId?: string | null 
     if (error) return toast.error(`We could not send that. ${error.message}`);
     toast.success("Thanks. Our team will check it.");
     setTarget(null); setValue(""); setNote("");
-  };
+   return undefined; };
 
   if (state === "locked" || state === "error") {
     return (
@@ -158,8 +158,8 @@ export function CompassOfficesReport({ sessionId }: { sessionId?: string | null 
                   ))}
                 </div>
               )}
-              {shares[m.office_id] > 0 && (
-                <p className="text-xs text-muted-foreground">This office shapes about ${Math.round(shares[m.office_id])} of every $100 the city spends.</p>
+              {shares[m.office_id]! > 0 && (
+                <p className="text-xs text-muted-foreground">This office shapes about ${Math.round(shares[m.office_id]!)} of every $100 the city spends.</p>
               )}
               <div className="text-xs text-muted-foreground flex flex-wrap gap-x-3 gap-y-1">
                 {m.office?.source_url && (

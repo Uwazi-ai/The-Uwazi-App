@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { Play, X, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -87,7 +87,7 @@ export function WatchAndLearn({ videos, topIssues, allowCellular }: { videos: Ho
     if (id) navigate(`/app/learn?lesson=${id}`); else setSelected(clip);
   };
   useEffect(() => {
-    const connection = (navigator as Navigator & { connection?: { type?: string; effectiveType?: string; addEventListener?: (type: string, fn: () => void) => void; removeEventListener?: (type: string, fn: () => void) => void } }).connection;
+    const connection = (navigator as Navigator & { connection?: { type?: string | undefined; effectiveType?: string | undefined; addEventListener?: ((type: string, fn: () => void) => void) | undefined; removeEventListener?: ((type: string, fn: () => void) => void) | undefined } | undefined }).connection;
     const check = () => setWifi(navigator.onLine && connection?.type === "wifi");
     check(); connection?.addEventListener?.("change", check);
     return () => connection?.removeEventListener?.("change", check);
@@ -100,7 +100,7 @@ export function WatchAndLearn({ videos, topIssues, allowCellular }: { videos: Ho
   useEffect(() => {
     if (!scroller.current || !videos.length) return;
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => { const id = (entry.target as HTMLElement).dataset.clipId; if (id) ratios.current[id] = entry.intersectionRatio; });
+      entries.forEach((entry) => { const id = (entry.target as HTMLElement).dataset["clipId"]; if (id) ratios.current[id] = entry.intersectionRatio; });
       const first = Object.entries(ratios.current).sort((a, b) => b[1] - a[1])[0];
       setMostVisible(first && first[1] >= 0.5 ? first[0] : null);
     }, { root: scroller.current, threshold: [0, .25, .5, .75, 1] });

@@ -35,8 +35,8 @@ export default function ElectionPrecinctMap({ selected, onSelect }: { selected: 
     instance.fitBounds(geo.getBounds(), { padding: [12, 12] });
     const observer = new ResizeObserver(() => instance.invalidateSize());
     observer.observe(host);
-    host.dataset.normal = normal;
-    host.dataset.active = active;
+    host.dataset["normal"] = normal;
+    host.dataset["active"] = active;
     return () => { observer.disconnect(); instance.remove(); map.current = null; layers.current = null; };
   }, []);
 
@@ -48,7 +48,7 @@ export default function ElectionPrecinctMap({ selected, onSelect }: { selected: 
     geo.eachLayer(layer => {
       if (!(layer instanceof L.Polygon)) return;
       const chosen = layer.feature?.properties?.precinct_key === selected;
-      layer.setStyle({ color: chosen ? host.dataset.active : host.dataset.normal, weight: chosen ? 3 : 1, fillOpacity: chosen ? 0.4 : 0.12 });
+      layer.setStyle({ color: chosen ? host.dataset["active"] : host.dataset["normal"], weight: chosen ? 3 : 1, fillOpacity: chosen ? 0.4 : 0.12 });
       if (chosen) bounds.extend(layer.getBounds());
     });
     if (bounds.isValid()) map.current.fitBounds(bounds, { padding: [40, 40], maxZoom: 15, animate: false });

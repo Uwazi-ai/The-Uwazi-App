@@ -3,13 +3,13 @@ import { motion } from "framer-motion";
 import { ChevronDown, ChevronUp, ExternalLink, Users, FileText, Landmark } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent } from "@/components/ui/sheet";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import type { RaceWithCandidates } from "@/hooks/useBallotpediaData";
 import type { Tables } from "@/integrations/supabase/types";
 
 type Measure = Tables<"ballotpedia_ballot_measures">;
 type Candidate = RaceWithCandidates["candidates"][number];
-type SelectedCandidate = Candidate & { _office?: string; _stateName?: string; _district?: number | null };
+type SelectedCandidate = Candidate & { _office?: string | undefined; _stateName?: string | undefined; _district?: number | null | undefined };
 
 const STATE_NAMES: Record<string, string> = {
   MO: "Missouri", CA: "California", TX: "Texas", NY: "New York", FL: "Florida",
@@ -440,7 +440,7 @@ function RaceCard({
 function ordinalSuffix(n: number): string {
   const s = ["th", "st", "nd", "rd"];
   const v = n % 100;
-  return s[(v - 20) % 10] || s[v] || s[0];
+  return s[(v - 20) % 10] || s[v] || s[0]!;
 }
 
 /* ─── Measure Card ─── */

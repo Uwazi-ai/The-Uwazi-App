@@ -11,7 +11,7 @@ import {useDriverTracking} from './useDriverTracking';
 import {DriverMap} from './DriverMap';
 import type {DriverSession,MapCar} from './types';
 export function trackingCars(sessions:DriverSession[],autocab:Record<string,AutocabStatus>,now:number):MapCar[]{return [...sessions.filter(s=>s.latest&&!s.revoked_at&&!s.stopped_at&&Date.parse(s.expires_at)>now).map(s=>({id:s.id,label:s.label,source:'share' as const,lat:s.latest?.lat??0,lng:s.latest?.lng??0,updatedAt:s.latest?.received_at??s.last_seen_at??s.created_at,trail:s.trail})),...Object.entries(autocab).flatMap(([id,s])=>s.position&&Number.isFinite(s.position.lat)&&Number.isFinite(s.position.lon)&&s.updatedAt?[{id:`autocab-${id}`,label:'Autocab',source:'autocab' as const,lat:s.position.lat,lng:s.position.lon,updatedAt:s.updatedAt,trail:[]}]:[])];}
-export function DriverTrackingPanel({phone,autocab={},rideId}:{phone?:string|null;autocab?:Record<string,AutocabStatus>;rideId?:string}){
+export function DriverTrackingPanel({phone,autocab={},rideId}:{phone?:string|null | undefined;autocab?:Record<string,AutocabStatus> | undefined;rideId?:string | undefined}){
  const {sessions,pins,error,now,refresh}=useDriverTracking(rideId);const [link,setLink]=useState<string|null>(null),[busy,setBusy]=useState(false),[message,setMessage]=useState<string|null>(null),[label,setLabel]=useState('zTrip car');
  const cars=useMemo(()=>trackingCars(sessions,autocab,now),[sessions,autocab,now]);
  const create=async()=>{setBusy(true);setMessage(null);try{const {data,error}=await supabase.functions.invoke('driver-session-create',{body:{label}});if(error||!data?.link)setMessage('The link was not created.');else{setLink(data.link);await refresh();}}catch{setMessage('The link was not created.');}finally{setBusy(false);}};

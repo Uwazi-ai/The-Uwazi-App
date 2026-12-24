@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "@/lib/router-compat";
 import { useQueryClient } from "@tanstack/react-query";
 import { MessageCircle } from "lucide-react";
 import { toast } from "sonner";
@@ -79,7 +79,7 @@ export default function ResearchSurveyPage() {
     qc.invalidateQueries({ queryKey: ["my-research-surveys"] });
     qc.invalidateQueries({ queryKey: ["my-journey"] });
     setDone(pts ?? 0);
-  };
+   return undefined; };
 
   const answered = Object.keys(answers).length;
   return (

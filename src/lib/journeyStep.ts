@@ -1,5 +1,5 @@
 import type { MyJourney } from "@/hooks/useJourney";
-export function stepInfo(step: MyJourney["next_step"]): { title: string; sub: string; to: string | null; action?: "civic"; cta: string } {
+export function stepInfo(step: MyJourney["next_step"]): { title: string; sub: string; to: string | null; action?: "civic" | undefined; cta: string } {
   if (!step) return { title: "Explore My City", sub: "See what is happening near you.", to: "/app/my-city", cta: "Explore My City" };
   switch (step.type) {
     case "compass": return { title: "Take the Civic Compass quiz", sub: "It takes about 3 minutes. You earn 50 points.", to: "/app/compass", cta: "Take the quiz, +50 points" };

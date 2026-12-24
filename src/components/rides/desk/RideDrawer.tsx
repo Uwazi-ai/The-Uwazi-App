@@ -1,3 +1,4 @@
+import type { TablesUpdate } from "@/integrations/supabase/types";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -8,7 +9,7 @@ import { ZtripEmailed } from './ZtripEmailed';
 import { homeMessage, singleMessage, updateMessage, zState } from "./ztripText";
 import { NEED_LABELS, type Ride, type RideEvent, type Settings, stageLabel } from "./deskLib";
 
-type Option = { id: string; name: string; address: string; extra?: string };
+type Option = { id: string; name: string; address: string; extra?: string | undefined };
 
 const btn = "w-full rounded-xl py-3 font-semibold disabled:opacity-40";
 const green = `${btn} bg-[hsl(var(--rides-green))] text-[hsl(var(--rides-bg))]`;
@@ -83,7 +84,7 @@ export function RideDrawer({ ride, settings, fundedBooked, onClose }: { ride: Ri
   }, [ride.id, ride.needs_destination, ride.destination_site_id, isElection, search, hour, ride.ride_day, settings.election_day]);
 
   const log = (event_type: string, note: string) =>
-    supabase.from("ride_events").insert({ request_id: ride.id, event_type, note, actor: user?.id });
+    supabase.from("ride_events").insert({ request_id: ride.id, event_type, note, ...(user?.id ? { actor: user.id } : {}) });
 
   const run = async (fn: () => PromiseLike<{ error: unknown } | void>) => {
     setBusy(true);
@@ -93,7 +94,7 @@ export function RideDrawer({ ride, settings, fundedBooked, onClose }: { ride: Ri
     if (r && r.error) setErr("That did not save. Please try again.");
   };
 
-  const update = (patch: Partial<Ride>) => supabase.from("ride_requests").update(patch).eq("id", ride.id);
+  const update = (patch: Partial<Ride>) => supabase.from("ride_requests").update(patch as TablesUpdate<"ride_requests">).eq("id", ride.id);
   const text = (kind: string) => supabase.functions.invoke("send-ride-text", { body: { ride_id: ride.id, kind } });
 
   const assign = () =>
@@ -265,7 +266,7 @@ export function RideDrawer({ ride, settings, fundedBooked, onClose }: { ride: Ri
             <li key={e.id}>
               <span className="text-[hsl(var(--rides-ink)/0.55)]">{new Date(e.created_at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}. </span>
               {e.event_type === "texted" ? <>Text sent: {TEXT_NAMES[e.note ?? ""] ?? e.note} <span className="text-[hsl(var(--rides-green))]">✓</span></>
-                : e.event_type === "texted_failed" ? <>{TEXT_NAMES[(e.note ?? "").split(".")[0]] ?? "Text"}. <span className="rounded bg-destructive px-1.5 py-0.5 text-xs font-semibold text-destructive-foreground">Text failed</span> <span className="text-[hsl(var(--rides-ink)/0.55)]">{(e.note ?? "").split(". ").slice(1).join(". ")}</span></>
+                : e.event_type === "texted_failed" ? <>{TEXT_NAMES[(e.note ?? "").split(".")[0]!] ?? "Text"}. <span className="rounded bg-destructive px-1.5 py-0.5 text-xs font-semibold text-destructive-foreground">Text failed</span> <span className="text-[hsl(var(--rides-ink)/0.55)]">{(e.note ?? "").split(". ").slice(1).join(". ")}</span></>
                 : e.event_type === "text_skipped" ? "Text not sent. Rider opted out"
                 : e.event_type === "status_change" ? `Status ${e.from_status} to ${e.to_status}` : e.note ?? e.event_type}
             </li>

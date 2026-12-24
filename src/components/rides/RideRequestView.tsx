@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { ArrowLeft, Car, CalendarDays, ShieldCheck, Users, Check, MapPin, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { RidesShell, fmtDay, fmtHour, telHref } from './RidesUI';
 import logo from '@/assets/uwazi-ride-wordmark.png';
-export type RideDay = { day:string; dow:number; kind:'early'|'election_day'; open:boolean; status?:'open'|'full'|'no_driver'|'closed' };
+export type RideDay = { day:string; dow:number; kind:'early'|'election_day'; open:boolean; status?:'open'|'full'|'no_driver'|'closed' | undefined };
 export type RideSite = { id:string; name:string; address:string; open:string; close:string; distance_mi:number|null };
-export type RideHour = { hour:string; seats_left:number; bookable:boolean; too_soon:boolean; paused?:boolean };
+export type RideHour = { hour:string; seats_left:number; bookable:boolean; too_soon:boolean; paused?:boolean | undefined };
 export type StandbyWindow = 'asap'|'morning'|'midday'|'afternoon'|'evening';
-export type StandbyProps = { open:boolean; onOpen:()=>void; name:string; phone:string; window:StandbyWindow|''; onName:(v:string)=>void; onPhone:(v:string)=>void; onWindow:(v:StandbyWindow)=>void; onJoin:()=>void; message?:string|null; done?:boolean; sending?:boolean; forced?:boolean };
+export type StandbyProps = { open:boolean; onOpen:()=>void; name:string; phone:string; window:StandbyWindow|''; onName:(v:string)=>void; onPhone:(v:string)=>void; onWindow:(v:StandbyWindow)=>void; onJoin:()=>void; message?:string|null | undefined; done?:boolean | undefined; sending?:boolean | undefined; forced?:boolean | undefined };
 const WINDOWS:[StandbyWindow,string][]=[['asap','As soon as possible'],['morning','Morning'],['midday','Midday'],['afternoon','Afternoon'],['evening','Evening']];
 export const sameDayBanner=(n:number)=>`Election Day ride requests are open. Pick a pickup time at least ${n} minutes from now.`;
 export const standbyValid=(s:StandbyProps)=>/^[A-Za-z][A-Za-z'\- ]{0,40} [A-Za-z]\.?$/.test(s.name.trim())&&/^\+1[2-9]\d{9}$/.test(s.phone.replace(/[\s().-]/g,''))&&!!s.window;
@@ -17,16 +17,16 @@ function StandbyPanel({s,call}:{s:StandbyProps;call:React.ReactNode}){
  return <div className="rider-panel space-y-3" aria-labelledby="standby-heading"><b id="standby-heading">Join standby</b><p className="rider-muted text-sm">This does not book a ride. We will call you if a seat opens.</p>{!s.done&&<><RequestField label="First name, last initial"><input className="rider-input" value={s.name} onChange={e=>s.onName(e.target.value)} placeholder="Jordan P."/></RequestField><RequestField label="Mobile number"><input className="rider-input" value={s.phone} inputMode="tel" autoComplete="tel" placeholder="+18165551234" onChange={e=>s.onPhone(e.target.value)}/></RequestField><p className="text-sm font-semibold">Preferred time</p><div className="flex flex-wrap gap-2">{WINDOWS.map(([k,v])=><Button key={k} aria-pressed={s.window===k} className={`rider-pill text-xs ${s.window===k?'rider-selected':''}`} onClick={()=>s.onWindow(k)}>{v}</Button>)}</div><Button className="rider-primary w-full" disabled={!standbyValid(s)||s.sending} onClick={s.onJoin}>{s.sending?'Saving':'Join standby'}</Button></>}<p role="status" className="text-sm">{s.message}</p>{call}</div>;
 }
 export type RequestViewProps = {
- email?:string; onEmail?:(v:string)=>void;
- smsLive?:boolean; step:number; address:string; zip:string; name:string; phone:string; needs:string[]; textsOk:boolean; roundTrip:boolean;
+ email?:string | undefined; onEmail?:((v:string)=>void) | undefined;
+ smsLive?:boolean | undefined; step:number; address:string; zip:string; name:string; phone:string; needs:string[]; textsOk:boolean; roundTrip:boolean;
  kind:'early'|'election_day'|null; day:string|null; hour:string|null; siteId:string|null; days:RideDay[]; sites:RideSite[]; hours:RideHour[]|null;
- pollingPlace?:{name:string;address:string}|null; precinct?:string|null; eligible?:boolean; error?:string|null; checking?:boolean; sending?:boolean; canNext:boolean;
+ pollingPlace?:{name:string;address:string}|null | undefined; precinct?:string|null | undefined; eligible?:boolean | undefined; error?:string|null | undefined; checking?:boolean | undefined; sending?:boolean | undefined; canNext:boolean;
  onStep:(n:number)=>void; onAddress:(v:string)=>void; onZip:(v:string)=>void; onName:(v:string)=>void; onPhone:(v:string)=>void; onNeeds:(v:string[])=>void; onTexts:(v:boolean)=>void; onRoundTrip:(v:boolean)=>void;
- onKind:(k:'early'|'election_day')=>void; onDay:(d:RideDay)=>void; onSite:(id:string)=>void; onHour:(h:string)=>void; onContinue:()=>void; onSend:()=>void; onCall?:()=>void;
- sameDayMinutes?:number|null; pausedMessage?:string|null; onRideNow?:()=>void; rideNowEmpty?:boolean; standby?:StandbyProps|null;
- listDay?:RideDay|null; listPhone?:string; listMessage?:string|null; listDone?:boolean; onListPhone?:(v:string)=>void; onJoinList?:()=>void;
+ onKind:(k:'early'|'election_day')=>void; onDay:(d:RideDay)=>void; onSite:(id:string)=>void; onHour:(h:string)=>void; onContinue:()=>void; onSend:()=>void; onCall?:(()=>void) | undefined;
+ sameDayMinutes?:number|null | undefined; pausedMessage?:string|null | undefined; onRideNow?:(()=>void) | undefined; rideNowEmpty?:boolean | undefined; standby?:StandbyProps|null | undefined;
+ listDay?:RideDay|null | undefined; listPhone?:string | undefined; listMessage?:string|null | undefined; listDone?:boolean | undefined; onListPhone?:((v:string)=>void) | undefined; onJoinList?:(()=>void) | undefined;
 };
-const needsList=[['wheelchair','Wheelchair'],['walker','Walker'],['service_animal','Service animal'],['child_seat','Child seat'],['extra_time','Extra time'],['language_help','Language help'],['other','Other']];
+const needsList:[string,string][]=[['wheelchair','Wheelchair'],['walker','Walker'],['service_animal','Service animal'],['child_seat','Child seat'],['extra_time','Extra time'],['language_help','Language help'],['other','Other']];
 export function RideRequestView(p:RequestViewProps) {
  const [allSites,setAllSites]=useState(false); const selected=p.sites.find(s=>s.id===p.siteId); const step=p.step===3?4:p.step;
  const call=p.onCall?<Button className="rider-secondary w-full" onClick={p.onCall}><Phone className="mr-2 size-4"/>Call a ride coordinator</Button>:<Button asChild className="rider-secondary w-full"><a href={telHref('8163796885')}><Phone className="mr-2 size-4"/>Call a ride coordinator</a></Button>;

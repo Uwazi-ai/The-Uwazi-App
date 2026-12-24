@@ -1,3 +1,4 @@
+import type { TablesUpdate } from "@/integrations/supabase/types";
 import { lateNote, todayPrefix } from "../../../../supabase/functions/_shared/ride-cutoff";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -13,7 +14,7 @@ const ELECTION_DAY = "2026-11-03";
 const EVENT_TYPES = ["late_called", "no_show", "confirmed_by_call", "call_no_answer", "place_confirmed", "cancelled", "ztrip_texted", "ride_home_texted", "rider_ready_for_return", "trip_stage", "rider_email_sent", "ztrip_emailed"];
 type Ev = ZEvent;
 type Wait = { id: string; requested_date: string; reason: string | null; phone: string };
-type Item = { key: string; ride?: Ride; wait?: Wait; reason: string; script?: string; ztrip?: { rides: Ride[]; message: string; update: boolean; eventType?: string }; actions: [string, () => Promise<unknown> | void][] };
+type Item = { key: string; ride?: Ride | undefined; wait?: Wait | undefined; reason: string; script?: string | undefined; ztrip?: { rides: Ride[]; message: string; update: boolean; eventType?: string | undefined } | undefined; actions: [string, () => Promise<unknown> | void][] };
 
 function chicago(ms: number) {
   const d = (n: number) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(n));
@@ -41,8 +42,8 @@ export function TodaysCalls({ rides, now, ztripPhone, onOpen, onChanged }: { rid
   useEffect(() => { const t = setInterval(() => { load(); onChanged(); }, 20000); return () => clearInterval(t); }, [load, onChanged]);
 
   const log = async (ride: Ride, event_type: string, patch?: Partial<Ride>) => {
-    if (patch) { const r = await supabase.from("ride_requests").update(patch).eq("id", ride.id); if (r.error) return; }
-    await supabase.from("ride_events").insert({ request_id: ride.id, event_type, actor: user?.id, ...(patch?.status ? { from_status: ride.status, to_status: patch.status } : {}) });
+    if (patch) { const r = await supabase.from("ride_requests").update(patch as TablesUpdate<"ride_requests">).eq("id", ride.id); if (r.error) return; }
+    await supabase.from("ride_events").insert({ request_id: ride.id, event_type, ...(user?.id ? { actor: user.id } : {}), ...(patch?.status ? { from_status: ride.status, to_status: patch.status } : {}) });
     await load(); onChanged();
   };
 
@@ -56,7 +57,7 @@ export function TodaysCalls({ rides, now, ztripPhone, onOpen, onChanged }: { rid
     const fresh = batches(rides.filter((r) => soon(r) && zState(r, events) === "new"));
     const changed = rides.filter((r) => r.ride_day >= c.today && zState(r, events) === "update");
     const groups: [string, Item[]][] = [
-      ["Ride home ready", homeBatches(rides, events).map((b) => ({ key: "home" + b.key, ride: b.rides.length === 1 ? b.rides[0] : undefined, reason: b.rides.length > 1 ? `${b.rides.length} riders ready at ${b.rides[0].site?.name ?? "the voting place"}: ${b.rides.map((r) => r.ride_code).join(", ")}.` : "Ready for the ride home now.", ztrip: { rides: b.rides, message: homeMessage(b.rides), update: false, eventType: "ride_home_texted" }, actions: [] as Item["actions"] }))],
+      ["Ride home ready", homeBatches(rides, events).map((b) => ({ key: "home" + b.key, ride: b.rides.length === 1 ? b.rides[0] : undefined, reason: b.rides.length > 1 ? `${b.rides.length} riders ready at ${b.rides[0]!.site?.name ?? "the voting place"}: ${b.rides.map((r) => r.ride_code).join(", ")}.` : "Ready for the ride home now.", ztrip: { rides: b.rides, message: homeMessage(b.rides), update: false, eventType: "ride_home_texted" }, actions: [] as Item["actions"] }))],
       ["Tell zTrip", [
         ...changed.map((r) => ({ key: "zu" + r.id, ride: r, reason: r.status === "cancelled" ? "Cancelled after zTrip was told." : "Changed after zTrip was told.", ztrip: { rides: [r], message: updateMessage(r), update: true }, actions: [] as Item["actions"] })),
         ...fresh.map((b) => ({ key: "zn" + b.key, ride: b.rides.length === 1 ? b.rides[0] : undefined, reason: b.rides.length > 1 ? `Group trip. ${b.rides.length} riders: ${b.rides.map((r) => r.ride_code).join(", ")}.` : "New trip for zTrip to watch.", ztrip: { rides: b.rides, message: groupMessage(b.rides), update: false }, actions: [] as Item["actions"] })),
@@ -64,7 +65,7 @@ export function TodaysCalls({ rides, now, ztripPhone, onOpen, onChanged }: { rid
       ["Late or no-show watch", live.filter((r) => {
         if (r.ride_day !== c.today || r.picked_up_at || (r.trip_stage ?? 0) >= 3 || !r.pickup_time) return false;
         const [h, m] = r.pickup_time.split(":").map(Number);
-        return c.minutes - (h * 60 + m) >= 15 && !has(r.id, "late_called") && !has(r.id, "no_show");
+        return c.minutes - (h! * 60 + m!) >= 15 && !has(r.id, "late_called") && !has(r.id, "no_show");
       }).map((r) => ({ key: "late" + r.id, ride: r, reason: `Pickup was ${fmtHour(r.pickup_time)}. Not picked up yet.`, actions: [["Called", () => log(r, "late_called")], ["Mark no-show", () => log(r, "no_show")], ["Open ride", () => onOpen(r.id)]] }))],
       ["Needs voting place", live.filter((r) => r.needs_destination).map((r) => ({ key: "dest" + r.id, ride: r, reason: "No voting place yet.", actions: [["Assign voting place", () => onOpen(r.id)]] }))],
       ["Confirm tomorrow's rides", live.filter((r) => ["booked", "requested"].includes(r.status) && r.ride_day === c.tomorrow && !has(r.id, "confirmed_by_call") && !((x) => x && now - Date.parse(x.created_at) < 2 * 3600000)(last(r.id, "call_no_answer"))).map((r) => ({
@@ -84,7 +85,7 @@ export function TodaysCalls({ rides, now, ztripPhone, onOpen, onChanged }: { rid
   }, [rides, events, waits, now]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const count = items.reduce((n, [, l]) => n + l.length, 0);
-  useEffect(() => { if (document.documentElement.dataset.edayTitle) return; document.title = count ? `(${count}) Ride desk` : "Ride desk"; }, [count]);
+  useEffect(() => { if (document.documentElement.dataset["edayTitle"]) return; document.title = count ? `(${count}) Ride desk` : "Ride desk"; }, [count]);
   const btn = "min-h-[44px] rounded-xl px-3 text-sm font-semibold disabled:opacity-40";
   return (
     <section aria-labelledby="todays-calls" className="mb-6 rounded-2xl border border-[hsl(var(--rides-ink)/0.15)] p-4">

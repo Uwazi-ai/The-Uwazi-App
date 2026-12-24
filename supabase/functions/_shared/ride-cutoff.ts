@@ -36,7 +36,7 @@ function offsetMinutes(utcMs: number): number {
 export function centralToUtcMs(day: string, time: string): number {
   const [h, m] = time.slice(0, 5).split(":").map(Number);
   const [y, mo, d] = day.split("-").map(Number);
-  const wall = Date.UTC(y, mo - 1, d, h, m);
+  const wall = Date.UTC(y!, mo! - 1, d, h, m);
   let t = wall - offsetMinutes(wall) * 60000;
   t = wall - offsetMinutes(t) * 60000;
   return t;

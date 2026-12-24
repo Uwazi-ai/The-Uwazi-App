@@ -1,3 +1,4 @@
+import type { TablesUpdate } from "@/integrations/supabase/types";
 import { ReminderSettings } from "@/components/notifications/ReminderSettings";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -9,7 +10,7 @@ import {
 import { useAuth } from "@/contexts/AuthContext";
 import { useProfile } from "@/contexts/ProfileContext";
 import { useSubscription } from "@/hooks/useSubscription";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { RefreshCw } from "lucide-react";
 import { PlusLogo } from "@/components/plus/PlusLogo";
 import { Crown, Sparkles, ChevronRight } from "lucide-react";
@@ -292,7 +293,7 @@ export default function SettingsPage() {
 
   const handleToggle = useCallback(async (key: string, value: boolean) => {
     if (!user) return;
-    await supabase.from("profiles").update({ [key]: value }).eq("user_id", user.id);
+    await supabase.from("profiles").update({ [key]: value } as TablesUpdate<"profiles">).eq("user_id", user.id);
     setSavedToggle(key);
     setTimeout(() => setSavedToggle(null), 1500);
   }, [user]);

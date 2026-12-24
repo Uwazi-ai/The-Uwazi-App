@@ -9,44 +9,44 @@ export interface VoterElection {
   electionDay: string;
   status: "active" | "expected";
   registrationDeadlines?: {
-    online?: string | null;
-    byMail?: string | null;
-    inPerson?: string | null;
-  };
+    online?: string | null | undefined;
+    byMail?: string | null | undefined;
+    inPerson?: string | null | undefined;
+  } | undefined;
   votingMethods?: {
-    byMail?: boolean;
-    earlyVoting?: { start?: string; end?: string } | null;
-    inPerson?: boolean;
-  };
-  checkRegistrationUrl?: string;
-  registrationUrl?: string;
-  pollingLocationUrl?: string;
-  contests?: VoterContest[];
-  ballotMeasures?: BallotMeasure[];
+    byMail?: boolean | undefined;
+    earlyVoting?: { start?: string | undefined; end?: string | undefined } | null | undefined;
+    inPerson?: boolean | undefined;
+  } | undefined;
+  checkRegistrationUrl?: string | undefined;
+  registrationUrl?: string | undefined;
+  pollingLocationUrl?: string | undefined;
+  contests?: VoterContest[] | undefined;
+  ballotMeasures?: BallotMeasure[] | undefined;
 }
 
 export interface VoterContest {
-  id?: string;
+  id?: string | undefined;
   name: string;
-  level?: "federal" | "state" | "local";
+  level?: "federal" | "state" | "local" | undefined;
   candidates?: {
     name: string;
-    party?: string;
-    incumbent?: boolean;
-  }[];
+    party?: string | undefined;
+    incumbent?: boolean | undefined;
+  }[] | undefined;
 }
 
 export interface BallotMeasure {
-  id?: string;
+  id?: string | undefined;
   name: string;
-  summary?: string;
+  summary?: string | undefined;
 }
 
 export interface VoterElectionsData {
   elections: VoterElection[];
-  source?: string;
-  state?: string;
-  zip?: string;
+  source?: string | undefined;
+  state?: string | undefined;
+  zip?: string | undefined;
 }
 
 const CACHE_DURATION_MS = 24 * 60 * 60 * 1000; // 24 hours

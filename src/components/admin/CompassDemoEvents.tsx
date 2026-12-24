@@ -36,7 +36,7 @@ function EventRow({ event, results, refresh, onDirty }: { event: Event; results:
   </article>;
 }
 
-export function CompassDemoEvents({ onDirtyChange }: { onDirtyChange?: (value: boolean) => void }) {
+export function CompassDemoEvents({ onDirtyChange }: { onDirtyChange?: ((value: boolean) => void) | undefined }) {
   const { user } = useAuth();
   const [allowed, setAllowed] = useState(false);
   const [events, setEvents] = useState<Event[]>([]);

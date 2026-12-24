@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { MapPin, Loader2, Pencil, ExternalLink, Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -12,13 +12,13 @@ import PrecinctFromAddress, { PRECINCT_SOURCE_LINE } from "@/components/voting/P
  * Shows the voter's Nov 3 polling place + ballot districts from their saved
  * ward/precinct, and lets them set it. Used in Settings and the Voting Hub.
  */
-export default function PollingPlaceCard({ compact = false }: { compact?: boolean }) {
+export default function PollingPlaceCard({ compact = false }: { compact?: boolean | undefined }) {
   const { data: profile } = useVoterProfile();
   const { data: districts } = useMyDistricts();
   const save = useSavePrecinct();
   const saved = (profile as any)?.precinct_id as string | null | undefined;
   // If they have not saved a ward and precinct, try the voting district we resolved from their address.
-  const fromDistricts = districts?.resolved?.voting_district ?? null;
+  const fromDistricts = districts?.resolved?.["voting_district"] ?? null;
   const info = lookupPrecinct(saved) ?? lookupPrecinct(fromDistricts);
   const [editing, setEditing] = useState(false);
   const [ward, setWard] = useState("");

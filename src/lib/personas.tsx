@@ -5,8 +5,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import { PersonaBadge } from "@/components/compass/PersonaBadge";
 
 export interface Persona {
-  suggested_prompts?: string[];
-  archetype_intro?: string | null; archetype_examples?: string | null;
+  suggested_prompts?: string[] | undefined;
+  archetype_intro?: string | null | undefined; archetype_examples?: string | null | undefined;
   slug: string; name: string; top_dimension_slug: string | null; one_line: string; strength: string;
   blind_spot: string; color: string; icon_key: string; next_step_lean: string; sort_order: number;
 }
@@ -50,7 +50,7 @@ export function usePersonas() {
 export interface PersonaState { persona: string | null; streak: string | null; evidence: string | null }
 
 /** Name, streak, one line, evidence. Used on the Compass results. */
-export function PersonaHeadline({ state, size = "lg" }: { state: PersonaState; size?: "lg" | "md" }) {
+export function PersonaHeadline({ state, size = "lg" }: { state: PersonaState; size?: "lg" | "md" | undefined }) {
   const { bySlug } = usePersonas();
   const reduce = useReducedMotion();
   const p = bySlug(state.persona);

@@ -4,7 +4,7 @@ import { AutocabBooking } from '@/components/rides/desk/AutocabTools';
 import type { Ride } from '@/components/rides/desk/deskLib';
 const { call } = vi.hoisted(()=>({call:vi.fn()}));
 vi.mock('@/components/rides/desk/autocabClient',()=>({autocabCall:call}));
-const rides=[{id:'one',ride_code:'UZ-1001',provider:'ztrip',status:'requested',destination_site_id:'site',needs_destination:false,needs:[],pickup_time:'11:00:00',pickup_address:'Test St',phone:'8165550101'} as Ride];
+const rides=[{id:'one',ride_code:'UZ-1001',provider:'ztrip',status:'requested',destination_site_id:'site',needs_destination:false,needs:[],pickup_time:'11:00:00',pickup_address:'Test St',phone:'8165550101'} as unknown as Ride];
 describe('Autocab confirmed manual controls',()=>{
   beforeEach(()=>call.mockReset());
   it('quotes first and creates only after explicit confirmation',async()=>{
@@ -21,7 +21,7 @@ describe('Autocab confirmed manual controls',()=>{
     await waitFor(()=>expect(changed).toHaveBeenCalledOnce());
   });
   it('does not retry an ambiguous pending booking',()=>{
-    render(<AutocabBooking rides={[{...rides[0],autocab_operation_id:'pending'}]} live={false} onChanged={()=>{}}/>);
+    render(<AutocabBooking rides={[{...rides[0]!,autocab_operation_id:'pending'}]} live={false} onChanged={()=>{}}/>);
     expect(screen.getByRole('status')).toHaveTextContent('Ask zTrip before retrying');
     expect(screen.queryByRole('button',{name:'Send to zTrip (API)'})).not.toBeInTheDocument();
     expect(call).not.toHaveBeenCalled();

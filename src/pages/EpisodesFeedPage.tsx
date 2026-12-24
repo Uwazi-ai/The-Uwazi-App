@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "@/lib/router-compat";
 import { toast } from "sonner";
 import { Lock, Volume2, VolumeX, Share2, Info, X, Plus, Check, Heart, Play, Bug } from "lucide-react";
 import {
@@ -287,7 +287,7 @@ function VideoCard({ episode, index, total, muted, setMuted, onShare, infoOpen, 
   const [debugOpen, setDebugOpen] = useState(false);
   const [lastError, setLastError] = useState<string | null>(null);
   const [autoplayReason, setAutoplayReason] = useState<string | null>(null);
-  const [netProbe, setNetProbe] = useState<{ status?: number; statusText?: string; cors?: string; contentType?: string | null; error?: string } | null>(null);
+  const [netProbe, setNetProbe] = useState<{ status?: number | undefined; statusText?: string | undefined; cors?: string | undefined; contentType?: string | null | undefined; error?: string | undefined } | null>(null);
 
   const probeNetwork = async (url: string) => {
     try {
@@ -333,7 +333,7 @@ function VideoCard({ episode, index, total, muted, setMuted, onShare, infoOpen, 
     const video = videoRef.current;
     if (!el || !video) return;
     const obs = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !locked && episode.video_url) {
+      if (entry!.isIntersecting && !locked && episode.video_url) {
         tryPlay();
       } else {
         video.pause();

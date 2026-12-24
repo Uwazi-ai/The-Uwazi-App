@@ -19,7 +19,7 @@ export function dayMapPins(d: Pick<DayMap, "pickups" | "places">): MapPin[] {
 }
 
 /** Live Election Day map for coordinators. Refreshes when the desk's live ride list changes, and cars every 10 seconds. */
-export function EdayMap({ rideKey, autocab = {} }: { rideKey: string; autocab?: Record<string, AutocabStatus> }) {
+export function EdayMap({ rideKey, autocab = {} }: { rideKey: string; autocab?: Record<string, AutocabStatus> | undefined }) {
   const [data, setData] = useState<DayMap | null>(null);
   const [sessions, setSessions] = useState<DriverSession[]>([]);
   const [error, setError] = useState(false);

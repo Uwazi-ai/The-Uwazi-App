@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { MessageCircle, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useMyOffices, useMyDistricts, ADD_ADDRESS_LINE, groupOffices } from "@/hooks/useMyOffices";

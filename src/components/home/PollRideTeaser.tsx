@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Car } from "lucide-react";
 import { ridesAreLive } from "@/lib/ridesLive";
 import { toast } from "sonner";
@@ -9,9 +9,9 @@ import { useJoinRideWaitlist, type VoterState } from "@/hooks/useVotingRights";
 
 const TEAL = "#34d3b4";
 
-const btn = "flex w-full min-h-[48px] items-center justify-center rounded-[10px] text-[15px] font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-80";
+const btn = "flex w-full min-h-[48px] items-center justify-center rounded-[10px] text-[15px] font-bold focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-80";
 
-export function PollRideTeaser({ state, startWithPhone = false }: { state: VoterState; startWithPhone?: boolean }) {
+export function PollRideTeaser({ state, startWithPhone = false }: { state: VoterState; startWithPhone?: boolean | undefined }) {
   const { user } = useAuth();
   const POLL_RIDES_LIVE = ridesAreLive();
   const { join, status } = useJoinRideWaitlist();
@@ -92,10 +92,10 @@ export function PollRideTeaser({ state, startWithPhone = false }: { state: Voter
               <p className="text-[13px] text-muted-foreground">For voters who live in Kansas City, in Jackson County.</p>
               <label htmlFor="ride-waitlist-address" className="text-[13px] font-semibold text-foreground">Home street address</label>
               <input id="ride-waitlist-address" autoComplete="street-address" value={address} maxLength={200}
-                onChange={(e) => { setAddress(e.target.value); setErr(null); }} placeholder="123 Main St" className="min-h-[48px] min-w-0 flex-1 rounded-[10px] border border-border bg-background px-3 text-[15px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+                onChange={(e) => { setAddress(e.target.value); setErr(null); }} placeholder="123 Main St" className="min-h-[48px] min-w-0 flex-1 rounded-[10px] border border-border bg-background px-3 text-[15px] text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring" />
               <label htmlFor="ride-waitlist-zip" className="text-[13px] font-semibold text-foreground">ZIP code</label>
               <input id="ride-waitlist-zip" inputMode="numeric" autoComplete="postal-code" value={zip} maxLength={5}
-                onChange={(e) => { setZip(e.target.value.replace(/\D/g, "").slice(0, 5)); setErr(null); }} placeholder="64106" className="min-h-[48px] min-w-0 flex-1 rounded-[10px] border border-border bg-background px-3 text-[15px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+                onChange={(e) => { setZip(e.target.value.replace(/\D/g, "").slice(0, 5)); setErr(null); }} placeholder="64106" className="min-h-[48px] min-w-0 flex-1 rounded-[10px] border border-border bg-background px-3 text-[15px] text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring" />
               {!user && <label htmlFor="ride-waitlist-phone" className="text-[13px] font-semibold text-foreground">Mobile number</label>}
               <div className="flex gap-2">
                 {!user && <input
@@ -103,9 +103,9 @@ export function PollRideTeaser({ state, startWithPhone = false }: { state: Voter
                   onChange={(e) => { setPhone(e.target.value); setErr(null); }}
                   aria-invalid={!!err} aria-describedby={err ? "ride-waitlist-err" : undefined}
                   placeholder="(816) 555-0123" maxLength={20}
-                  className="min-h-[48px] min-w-0 flex-1 rounded-[10px] border border-border bg-background px-3 text-[15px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="min-h-[48px] min-w-0 flex-1 rounded-[10px] border border-border bg-background px-3 text-[15px] text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                 />}
-                <button type="submit" disabled={saving} className="min-h-[48px] rounded-[10px] px-4 text-[15px] font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" style={{ background: TEAL, color: "#0a0a0a" }}>
+                <button type="submit" disabled={saving} className="min-h-[48px] rounded-[10px] px-4 text-[15px] font-bold focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring" style={{ background: TEAL, color: "#0a0a0a" }}>
                   Notify me
                 </button>
               </div>

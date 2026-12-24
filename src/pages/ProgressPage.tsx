@@ -1,5 +1,5 @@
 import { useFeatures } from "@/lib/features";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { ChevronRight, MessageCircle, Flag } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -51,7 +51,7 @@ function useCountUp(value: number, ms = 1100) {
 
 const ordinal = (n: number) => {
   const s = ["th", "st", "nd", "rd"], v = n % 100;
-  return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  return n + (s[(v - 20) % 10] || s[v] || s[0])!;
 };
 const fmtDate = (d: string) => new Date(d).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
 
@@ -101,7 +101,7 @@ export default function ProgressPage() {
   const ps = bySlug(journey?.streak);
   const { challenge } = useMyChallenge();
   const badges = useMyBadges();
-  const [allBadges, setAllBadges] = useState<{ id: string; name: string; description: string | null; art_key: string | null; art_tone?: string | null }[]>([]);
+  const [allBadges, setAllBadges] = useState<{ id: string; name: string; description: string | null; art_key: string | null; art_tone?: string | null | undefined }[]>([]);
   const [profile, setProfile] = useState<{ city: string | null; since: string | null; zip: string | null }>({ city: null, since: null, zip: null });
   const [photo, setPhoto] = useState<string | null>(null);
   const [flipped, setFlipped] = useState(false);
@@ -142,8 +142,8 @@ export default function ProgressPage() {
   const frame = stageColor(journey.stage);
   const conf = (journey.confidence ?? []).slice(-5);
   const confAll = journey.confidence ?? [];
-  const latestConf = confAll.length ? Math.round(Number(confAll[confAll.length - 1].score) * 100) : 0;
-  const firstConf = confAll.length ? Math.round(Number(confAll[0].score) * 100) : 0;
+  const latestConf = confAll.length ? Math.round(Number(confAll[confAll.length - 1]!.score) * 100) : 0;
+  const firstConf = confAll.length ? Math.round(Number(confAll[0]!.score) * 100) : 0;
   const confDelta = latestConf - firstConf;
   const history = allHistory ? journey.history : journey.history.slice(0, 10);
   const earnedOther = personal ? badges.filter((b) => b.art_key !== pp!.slug || !!(b as any).art_tone) : badges;
@@ -160,10 +160,10 @@ export default function ProgressPage() {
     toast.success("+30 points. Thank you for showing up.");
     setNote("");
     reload();
-  };
+   return undefined; };
 
   // Badge chips: persona first, then earned, then locked. Up to four.
-  const chips: { key: string; node: JSX.Element }[] = [];
+  const chips: { key: string; node: React.JSX.Element }[] = [];
   if (personal) chips.push({ key: "p", node: <PersonaBadge slug={pp!.slug} size="chip" label={`${pp!.name} badge`} /> });
   earnedOther.forEach((b) => chips.push({ key: b.id, node: PERSONA_PATHS[b.art_key ?? ""]
     ? <PersonaBadge slug={b.art_key!} tone={(b as any).art_tone} size="chip" label={`${b.name} badge`} />
@@ -222,10 +222,10 @@ export default function ProgressPage() {
                 <p className={`${eyebrow} text-primary`}>Your top issues</p>
                 <div className="flex-1 space-y-3">
                   {tops.map((t) => (
-                    <div key={t.slug} className="flex items-center gap-3">
-                      <t.Icon className="h-5 w-5" style={{ color: t.color }} />
-                      <span className="flex-1 text-foreground">{t.short}</span>
-                      <span className="font-heading text-2xl" style={{ color: t.color }}>{Math.round(Number(scores[t.slug]) * 100)}</span>
+                    <div key={t!.slug} className="flex items-center gap-3">
+                      <t.Icon className="h-5 w-5" style={{ color: t!.color }} />
+                      <span className="flex-1 text-foreground">{t!.short}</span>
+                      <span className="font-heading text-2xl" style={{ color: t!.color }}>{Math.round(Number(scores[t!.slug]) * 100)}</span>
                       <span className="text-xs text-muted-foreground">of 100</span>
                     </div>
                   ))}

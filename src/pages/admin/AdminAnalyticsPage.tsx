@@ -172,10 +172,10 @@ export default function AdminAnalyticsPage() {
       qs.forEach(q => {
         if (!q.zip_code) return;
         if (!byZip[q.zip_code]) byZip[q.zip_code] = { count: 0, topics: {}, noLesson: 0 };
-        byZip[q.zip_code].count++;
+        byZip[q.zip_code]!.count++;
         const t = q.topic_category || "other";
-        byZip[q.zip_code].topics[t] = (byZip[q.zip_code].topics[t] || 0) + 1;
-        if (!q.has_matching_lesson) byZip[q.zip_code].noLesson++;
+        byZip[q.zip_code]!.topics[t] = (byZip[q.zip_code]!.topics[t] || 0) + 1;
+        if (!q.has_matching_lesson) byZip[q.zip_code]!.noLesson++;
       });
       const topZips = Object.entries(byZip)
         .sort((a, b) => b[1].count - a[1].count)

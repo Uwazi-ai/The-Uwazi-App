@@ -1,4 +1,4 @@
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from '@/lib/router-compat';
 import { useRiderExperience } from '@/hooks/useRiderExperience';
 import { RideCardView } from '@/components/rides/rider/RideCardView';
 import { RiderSheets } from '@/components/rides/rider/RideTrackerView';

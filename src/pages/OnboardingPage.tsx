@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "@/lib/router-compat";
 import { useQuery } from "@tanstack/react-query";
 import { motion, useReducedMotion } from "framer-motion";
 import { Compass, ExternalLink, Loader2 } from "lucide-react";
@@ -46,7 +46,7 @@ export default function OnboardingPage() {
     try {
       const org = getStoredOrgSlug();
       const update: Record<string, any> = { onboarding_complete: true };
-      if (org) update.referred_by_org = org;
+      if (org) update["referred_by_org"] = org;
       await db.from("profiles").update(update).eq("user_id", user.id);
       if (org) {
         const { data: row } = await db.from("partner_orgs").select("id").eq("slug", org).maybeSingle();
@@ -127,7 +127,7 @@ function Welcome({ reduce, onNext }: { reduce: boolean; onNext: () => void }) {
 }
 
 /* ── Screen 2 ── */
-function AddressScreen({ onDone }: { onDone: () => void; onSkip?: () => void; saving?: boolean }) {
+function AddressScreen({ onDone }: { onDone: () => void; onSkip?: (() => void) | undefined; saving?: boolean | undefined }) {
   const { user } = useAuth();
   const [email, setEmail] = useState(user?.email ?? "");
   const [street, setStreet] = useState("");

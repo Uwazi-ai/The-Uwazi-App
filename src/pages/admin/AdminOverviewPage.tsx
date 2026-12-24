@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "@/lib/router-compat";
 import { useQueryClient } from "@tanstack/react-query";
 import { Activity, ArrowUpRight, BookOpen, FlaskConical, RefreshCw, Shield, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -24,8 +24,8 @@ const groups = [
 
 export function resolveOverviewSelection(params: URLSearchParams) {
   const group = groups.find((item) => item.id === params.get("tab")) ?? groups[0];
-  const tool = group.tools.find((item) => item.id === params.get("tool")) ?? group.tools[0];
-  return { tab: group.id, tool: tool.id };
+  const tool = group!.tools.find((item) => item.id === params.get("tool")) ?? group!.tools[0];
+  return { tab: group!.id, tool: tool!.id };
 }
 
 export default function AdminOverviewPage() {
@@ -62,9 +62,9 @@ export default function AdminOverviewPage() {
   const choose = (tab: string, tool?: string) => {
     const group = groups.find((item) => item.id === tab) ?? groups[0];
     const next = new URLSearchParams(params);
-    next.set("tab", group.id);
-    next.set("tool", tool ?? group.tools[0].id);
-    setParams(next, { preventScrollReset: true });
+    next.set("tab", group!.id);
+    next.set("tool", tool ?? group!.tools[0]!.id);
+    setParams(next);
   };
   const refresh = async () => {
     setRefreshing(true);
@@ -104,7 +104,7 @@ export default function AdminOverviewPage() {
           </TabsList>
           {groups.map((group) => <TabsContent key={group.id} value={group.id} className="mt-4 space-y-4">
             {selection.tab === group.id && <>
-              <div className="flex flex-wrap gap-2" role="group" aria-label={`${currentGroup.label} tools`}>
+              <div className="flex flex-wrap gap-2" role="group" aria-label={`${currentGroup!.label} tools`}>
                 {group.tools.map((tool) => <Button key={tool.id} variant={selection.tool === tool.id ? "secondary" : "ghost"} size="sm" aria-pressed={selection.tool === tool.id} onClick={() => choose(group.id, tool.id)} className={selection.tool === tool.id ? "text-primary" : "text-muted-foreground"}>{tool.label}</Button>)}
               </div>
               <div key={selection.tool} data-testid="overview-tool">

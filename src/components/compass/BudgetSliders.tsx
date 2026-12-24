@@ -26,7 +26,7 @@ export function rebalance(b: Budget, key: keyof Budget, value: number): Budget {
     if (!pool.length) break;
     // take from the largest, or give to the smallest
     pool.sort((a, c) => (diff > 0 ? next[c] - next[a] : next[a] - next[c]));
-    next[pool[0]] += diff > 0 ? -1 : 1;
+    next[pool[0]!]! += diff > 0 ? -1 : 1;
     diff += diff > 0 ? -1 : 1;
   }
   return next;
@@ -48,7 +48,7 @@ export function BudgetSliders({ value, onChange, onDone, onBack }: { value: Budg
               <span className="text-primary font-bold" data-testid={`budget-${k.key}`}>${value[k.key]}</span>
             </div>
             <Slider aria-label={k.label} value={[value[k.key]]} min={0} max={100} step={1}
-              onValueChange={([n]) => onChange(rebalance(value, k.key, n))} />
+              onValueChange={([n]) => onChange(rebalance(value, k.key, n!))} />
           </div>
         ))}
         <p className="text-sm text-center text-muted-foreground">Total: <span className="font-bold text-foreground" data-testid="budget-total">${total}</span></p>

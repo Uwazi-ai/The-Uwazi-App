@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { RideRequestView } from "@/components/rides/RideRequestView";
@@ -10,24 +10,24 @@ import type { StandbyWindow } from "@/components/rides/RideRequestView";
 import { centralDate } from "../../supabase/functions/_shared/ride-cutoff";
 
 
-type Day = { day: string; dow: number; kind: "early" | "election_day"; open: boolean; status?: "open" | "full" | "no_driver" | "closed"; note?: string | null };
-type Hour = { hour: string; seats_left: number; too_soon: boolean; bookable: boolean; paused?: boolean };
+type Day = { day: string; dow: number; kind: "early" | "election_day"; open: boolean; status?: "open" | "full" | "no_driver" | "closed" | undefined; note?: string | null | undefined };
+type Hour = { hour: string; seats_left: number; too_soon: boolean; bookable: boolean; paused?: boolean | undefined };
 type Site = { id: string; name: string; address: string; open: string; close: string; distance_mi: number | null };
 type Avail = {
   sms_live: boolean;
   days: Day[];
-  sites?: Site[];
-  hours?: Hour[];
+  sites?: Site[] | undefined;
+  hours?: Hour[] | undefined;
   earliest_bookable: { day: string; hour: string } | null;
-  seats_left?: number;
+  seats_left?: number | undefined;
   ride_line_phone: string | null;
   early_start: string;
   early_end: string;
   election_day: string;
-  paused?: boolean;
-  pause_message?: string | null;
-  same_day_dates?: string[];
-  same_day_lead_minutes?: number;
+  paused?: boolean | undefined;
+  pause_message?: string | null | undefined;
+  same_day_dates?: string[] | undefined;
+  same_day_lead_minutes?: number | undefined;
 };
 
 const FIELD_LABELS: Record<string, string> = {
@@ -92,7 +92,7 @@ export default function RidesPage() {
         const list = a.sites ?? [];
         setSites(list);
         if (list.length && (!siteId || !list.some((x) => x.id === siteId))) {
-          setSiteId(list[0].id);
+          setSiteId(list[0]!.id);
           return;
         }
         setHours(a.hours ?? []);
@@ -207,7 +207,7 @@ export default function RidesPage() {
       texts_ok: avail?.sms_live === true && textsOk,
       source: "web",
     };
-    if (kind === "early" && siteId) body.destination_site_id = siteId;
+    if (kind === "early" && siteId) body["destination_site_id"] = siteId;
     const { data, error } = await supabase.functions.invoke("create-ride-request", { body });
     setSending(false);
     if (error) {
@@ -228,7 +228,7 @@ export default function RidesPage() {
     nav(`/rides/card/${data.ride_code}?t=${encodeURIComponent(data.card_token)}`);
   };
 
-  const data = avail as (Avail & { election_day_place?: { name:string;address:string }; precinct_key?:string }) | null;
+  const data = avail as (Avail & { election_day_place?: { name:string;address:string } | undefined; precinct_key?:string | undefined }) | null;
   return <RidesAppShell><RideRequestView smsLive={avail?.sms_live === true} step={step} address={address} zip={zip} name={name} phone={phone} needs={needs} textsOk={textsOk} roundTrip={roundTrip} kind={kind} day={day} hour={hour} siteId={siteId} days={avail?.days??[]} sites={sites??[]} hours={hours} pollingPlace={data?.election_day_place} precinct={data?.precinct_key} eligible={areaEligible} checking={checking} sending={sending} error={areaError??formError??Object.values(errors)[0]} canNext={canNext}
     email={email} onEmail={setEmail} onStep={setStep} onAddress={v=>{setAddress(v);setAreaEligible(false);setAreaError(null);}} onZip={v=>{setZip(v);setAreaEligible(false);setAreaError(null);}} onName={setName} onPhone={setPhone} onNeeds={setNeeds} onTexts={setTextsOk} onRoundTrip={setRoundTrip}
     onKind={k=>{setKind(k);setListDay(null);setDay(k==='election_day'?avail?.election_day??null:null);setHour(null);}} onDay={d=>{setListMsg(null);setHour(null);if(d.open){setListDay(null);setDay(d.day);}else{setDay(null);setListDay(d);}}} onSite={id=>{setSiteId(id);setHour(null);}} onHour={setHour}

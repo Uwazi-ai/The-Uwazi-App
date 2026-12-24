@@ -1,0 +1,30 @@
+{
+  "files": [
+    "autocab-builder.test.ts",
+    "autocab-controls.test.tsx",
+    "autocab-live-guard.test.tsx",
+    "ballot-link.test.ts",
+    "ballot-scope.test.ts",
+    "compass-demo.test.ts",
+    "compass-kiosk-idle.test.tsx",
+    "compass-offline-flow.test.tsx",
+    "compass-offline.test.ts",
+    "coordinator-reminder-action.test.tsx",
+    "coordinator-reminder.test.ts",
+    "driver-tracking.test.ts",
+    "eday-desk.test.ts",
+    "election-day-labels.test.ts",
+    "election-day-map.test.ts",
+    "example.test.ts",
+    "ride-alert-send.test.ts",
+    "ride-alerts.test.ts",
+    "ride-cutoff.test.ts",
+    "ride-referred.test.ts",
+    "rider-emails.test.ts",
+    "rider-experience.test.tsx",
+    "rides-live.test.ts",
+    "setup.ts",
+    "ztrip-dispatch-email.test.ts",
+    "ztrip-text.test.ts"
+  ]
+}

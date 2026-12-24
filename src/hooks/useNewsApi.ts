@@ -43,7 +43,7 @@ const filterQueries: Record<string, string> = {
 };
 
 export function useCivicNews(filter: string, page = 1, sortBy = "publishedAt") {
-  const q = filterQueries[filter] || filterQueries.All;
+  const q = filterQueries[filter] || filterQueries["All"]!;
   return useQuery({
     queryKey: ["news", filter, page, sortBy],
     queryFn: () => fetchNews({ q, sortBy, pageSize: "20", page: String(page) }),

@@ -17,7 +17,7 @@ export function AppTour() {
 
   useEffect(() => {
     if (user && !tourDone(user.id)) { const t = setTimeout(() => setOpen(true), 1200); return () => clearTimeout(t); }
-  }, [user]);
+   return undefined; }, [user]);
   useEffect(() => {
     const replay = () => { setI(0); setOpen(true); };
     window.addEventListener(REPLAY_EVENT, replay);
@@ -27,7 +27,7 @@ export function AppTour() {
   const step = TOUR_STEPS[i];
   useLayoutEffect(() => {
     if (!open) return;
-    const update = () => setRect(findTarget(step.href)?.getBoundingClientRect() ?? null);
+    const update = () => setRect(findTarget(step!.href)?.getBoundingClientRect() ?? null);
     update();
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
@@ -52,8 +52,8 @@ export function AppTour() {
       ) : <div className="absolute inset-0 bg-background/75" />}
       <div className="absolute w-[320px] max-w-[calc(100vw-24px)] rounded-2xl border border-border bg-card p-5 shadow-xl" style={card}>
         <p className="text-xs font-semibold text-primary">Step {i + 1} of {TOUR_STEPS.length}</p>
-        <h2 id="tour-title" className="mt-1 font-heading text-xl text-foreground">{step.title}</h2>
-        <p className="mt-2 text-sm text-muted-foreground">{step.body}</p>
+        <h2 id="tour-title" className="mt-1 font-heading text-xl text-foreground">{step!.title}</h2>
+        <p className="mt-2 text-sm text-muted-foreground">{step!.body}</p>
         <div className="mt-4 flex items-center justify-between gap-2">
           <Button variant="ghost" className="min-h-11" onClick={close}>{last ? "Close" : "Skip tour"}</Button>
           <div className="flex gap-2">

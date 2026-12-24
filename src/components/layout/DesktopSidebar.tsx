@@ -1,7 +1,7 @@
 import { Car } from "lucide-react";
 import { ridesAreLive } from "@/lib/ridesLive";
 import { useFeatures, type FeatureKey } from "@/lib/features";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "@/lib/router-compat";
 import { useAuth } from "@/contexts/AuthContext";
 import { useProfile } from "@/contexts/ProfileContext";
 import { toast } from "sonner";
@@ -22,7 +22,7 @@ import { openMyCityUnlockModal } from "@/components/my-city/MyCityUnlockModal";
 
 import { Building2, Compass, HelpCircle, LogIn, Ticket, ShieldCheck, Trophy } from "lucide-react";
 
-type MainNavItem = { to: string; icon: any; label: string; flag?: FeatureKey; rides?: boolean; divider?: boolean };
+type MainNavItem = { to: string; icon: any; label: string; flag?: FeatureKey | undefined; rides?: boolean | undefined; divider?: boolean | undefined };
 const mainNav: MainNavItem[] = [
   { to: "/app", icon: HomeIcon, label: "Home" },
   { to: "/app/learn", icon: LearnIcon, label: "Learn" },
@@ -36,7 +36,7 @@ const mainNav: MainNavItem[] = [
   { to: "/app/help", icon: HelpCircle, label: "Help" },
 ];
 
-type AdminNavItem = { to: string; icon: any; label: string; programAdmin?: boolean; reviewer?: boolean };
+type AdminNavItem = { to: string; icon: any; label: string; programAdmin?: boolean | undefined; reviewer?: boolean | undefined };
 
 const adminNav: AdminNavItem[] = [
   { to: "/app/admin", icon: AdminOverviewIcon, label: "Admin Overview", programAdmin: true },

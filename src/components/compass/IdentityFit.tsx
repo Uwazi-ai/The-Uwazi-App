@@ -29,7 +29,7 @@ export function IdentityFit({ sessionId, onChange }: { sessionId: string | null;
     if (error) return toast.error("We could not save that. Try again.");
     onChange({ label: data.label, persona: data.persona ?? null, streak: data.streak ?? null, evidence: data.evidence ?? null });
     setMode("done");
-  };
+   return undefined; };
 
   if (mode === "done") return <p className="text-sm text-muted-foreground" data-testid="fit-done">Thanks. Your persona now fits you better.</p>;
   if (mode === "pick") return (
@@ -39,7 +39,7 @@ export function IdentityFit({ sessionId, onChange }: { sessionId: string | null;
         {top.map((s) => {
           const p = byDim(s);
           if (!p) return null;
-          const Icon = PERSONA_ICONS[p.icon_key] ?? PERSONA_ICONS.compass;
+          const Icon = PERSONA_ICONS[p.icon_key] ?? PERSONA_ICONS["compass"]!;
           return (
             <Button key={s} size="sm" variant="outline" disabled={busy} onClick={() => pick(s)}>
               <Icon className="h-4 w-4 mr-1" style={{ color: personaColor(p.color) }} /> {p.name}

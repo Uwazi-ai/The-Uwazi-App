@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { Helmet } from "react-helmet-async";
 import { ArrowRight, MapPin, ChevronRight, ChevronDown } from "lucide-react";
 import { toast } from "sonner";
@@ -143,8 +143,8 @@ function PartyPicker({
   options: { key: PartyKey; label: string }[];
   saving: PartyKey | null;
   onPick: (p: PartyKey) => void;
-  footer?: React.ReactNode;
-  unaffiliatedNote?: boolean;
+  footer?: React.ReactNode | undefined;
+  unaffiliatedNote?: boolean | undefined;
 }) {
   return (
     <div

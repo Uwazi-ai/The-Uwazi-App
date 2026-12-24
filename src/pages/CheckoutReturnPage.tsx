@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useSearchParams, useNavigate, Link } from "react-router-dom";
+import { useSearchParams, useNavigate, Link } from "@/lib/router-compat";
 import { CheckCircle2 } from "lucide-react";
 import { useSubscription } from "@/hooks/useSubscription";
 

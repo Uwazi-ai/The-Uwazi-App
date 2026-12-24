@@ -123,10 +123,10 @@ export default function AdminPlatformPage() {
     // Since we can't query auth.users, we search profiles
     const { data } = await supabase.from("profiles").select("user_id, display_name").ilike("display_name", `%${addEmail}%`).limit(1);
     if (!data?.length) { toast.error("User not found"); return; }
-    await supabase.from("profiles").update({ is_admin: true }).eq("user_id", data[0].user_id);
+    await supabase.from("profiles").update({ is_admin: true }).eq("user_id", data[0]!.user_id);
     setAddEmail("");
     queryClient.invalidateQueries({ queryKey: ["admin-list"] });
-    toast.success(`${data[0].display_name} is now an admin`);
+    toast.success(`${data[0]!.display_name} is now an admin`);
   };
 
   const removeAdmin = async (userId: string) => {

@@ -59,7 +59,7 @@ const GROUPS = [
 ] as const;
 
 /** Splits offices into city, county, and school district groups, keeping their order. Empty groups are left out. */
-export function groupOffices<T extends { jurisdiction_level?: string | null; match_level?: string | null }>(items: T[]) {
+export function groupOffices<T extends { jurisdiction_level?: string | null | undefined; match_level?: string | null | undefined }>(items: T[]) {
   const keyOf = (o: T) => {
     const l = o.match_level === "county" || o.jurisdiction_level === "county" ? "county"
       : o.match_level === "school" || o.jurisdiction_level === "school" ? "school" : "city";

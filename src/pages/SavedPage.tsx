@@ -34,7 +34,7 @@ type SavedItem = {
   type: "Chat" | "Article" | "Legislation";
   title: string;
   date: string;
-  url?: string | null;
+  url?: string | null | undefined;
 };
 
 export default function SavedPage() {

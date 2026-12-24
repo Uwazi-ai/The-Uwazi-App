@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from '@/lib/router-compat'
 import { Helmet } from 'react-helmet-async'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
@@ -144,12 +144,12 @@ export default function Welcome() {
         >
           {/* Animated background gradient */}
           <motion.div
-            key={`bg-${slide.id}`}
+            key={`bg-${slide!.id}`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.6 }}
             className="absolute inset-0"
-            style={{ background: slide.bg }}
+            style={{ background: slide!.bg }}
           />
 
           {/* Scrolling grid overlay */}
@@ -173,7 +173,7 @@ export default function Welcome() {
           <div className="relative z-10 h-full flex flex-col justify-center px-8 sm:px-12 lg:px-20 py-16 lg:py-0">
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
-                key={slide.id}
+                key={slide!.id}
                 custom={direction}
                 variants={{
                   enter: (d: number) => ({ opacity: 0, y: d > 0 ? 24 : -24 }),
@@ -188,30 +188,30 @@ export default function Welcome() {
               >
                 <div
                   className="text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] mb-6"
-                  style={{ color: slide.accent }}
+                  style={{ color: slide!.accent }}
                 >
-                  {slide.eyebrow}
+                  {slide!.eyebrow}
                 </div>
 
-                <div className="text-5xl sm:text-6xl mb-6">{slide.icon}</div>
+                <div className="text-5xl sm:text-6xl mb-6">{slide!.icon}</div>
 
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[0.95] tracking-tight whitespace-pre-line mb-6">
-                  {slide.headline}
+                  {slide!.headline}
                 </h1>
 
                 <p className="text-base sm:text-lg text-white/60 leading-relaxed max-w-xl mb-10">
-                  {slide.sub}
+                  {slide!.sub}
                 </p>
 
                 <div
                   className="inline-flex items-center gap-4 py-4 px-5 rounded-2xl border bg-white/[0.03] mb-6"
-                  style={{ borderColor: `${slide.accent}33` }}
+                  style={{ borderColor: `${slide!.accent}33` }}
                 >
-                  <div className="text-3xl sm:text-4xl font-black" style={{ color: slide.accent }}>
-                    {slide.statNum}
+                  <div className="text-3xl sm:text-4xl font-black" style={{ color: slide!.accent }}>
+                    {slide!.statNum}
                   </div>
                   <div className="text-xs sm:text-sm text-white/60 max-w-[200px] leading-snug">
-                    {slide.statLabel}
+                    {slide!.statLabel}
                   </div>
                 </div>
 

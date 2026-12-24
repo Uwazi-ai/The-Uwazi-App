@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { motion, useReducedMotion } from "framer-motion";
 import { Compass, Share2 } from "lucide-react";
 import { toast } from "sonner";
@@ -68,7 +68,7 @@ export function PackOpening({ persona, streak, scores, points, onDone }: Props) 
   useEffect(() => {
     if (phase === "opening") { const t = setTimeout(() => setPhase("landed"), 1800); return () => clearTimeout(t); }
     if (phase === "landed") { const t = setTimeout(() => setPhase("badge"), 3500); return () => clearTimeout(t); }
-  }, [phase]);
+   return undefined; }, [phase]);
 
   if (!pp) return null;
   const color = personaColor(pp.color);

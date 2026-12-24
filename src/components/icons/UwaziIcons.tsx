@@ -1,8 +1,8 @@
 import React from "react";
 
 interface IconProps {
-  size?: number;
-  className?: string;
+  size?: number | undefined;
+  className?: string | undefined;
 }
 
 const IconBase = ({
@@ -11,8 +11,8 @@ const IconBase = ({
   className = "",
 }: {
   children: React.ReactNode;
-  size?: number;
-  className?: string;
+  size?: number | undefined;
+  className?: string | undefined;
 }) => (
   <svg
     width={size}

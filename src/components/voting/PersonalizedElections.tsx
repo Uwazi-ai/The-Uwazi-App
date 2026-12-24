@@ -206,7 +206,7 @@ function ElectionCard({ election }: { election: VoterElection }) {
 }
 
 /* ─── Deadline Chip ─── */
-function DeadlineChip({ label, date }: { label: string; date?: string | null }) {
+function DeadlineChip({ label, date }: { label: string; date?: string | null | undefined }) {
   if (!date) return null;
   const isPassed = new Date(date) < new Date();
   const formatted = (() => {

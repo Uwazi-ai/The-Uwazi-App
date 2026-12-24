@@ -19,8 +19,8 @@ export const LOOKUP_SOURCE_LINE = "Source: Voting Information Project via Google
 
 type Site = { name: string | null; address: string | null; hours: string | null };
 type Lookup = {
-  status: string; state: string | null; officialBallotUrl: string | null; officialBallotKind?: "sample_ballot" | "voter_lookup" | null;
-  office: { name: string | null; phone: string | null; url: string | null; phoneFrom?: string | null };
+  status: string; state: string | null; officialBallotUrl: string | null; officialBallotKind?: "sample_ballot" | "voter_lookup" | null | undefined;
+  office: { name: string | null; phone: string | null; url: string | null; phoneFrom?: string | null | undefined };
   pollingLocations: Site[]; pollingTotal: number; earlyVoteSites: Site[]; earlyTotal: number; dropOffLocations: Site[]; dropOffTotal: number;
   contests: { type: string | null; office: string | null; district: string | null; candidates: { name: string | null; party: string | null }[]; referendumTitle: string | null; referendumSubtitle: string | null; referendumText: string | null; referendumUrl: string | null }[];
   stateLinks: { state_name: string; website_url: string | null; check_url: string | null; sample_ballot_url: string | null; phone: string | null } | null;
@@ -63,7 +63,7 @@ function SiteList({ title, sites, total }: { title: string; sites: Site[]; total
 }
 
 /** "Your ballot" card for places where UWAZI has no verified contests. Nothing typed here is saved. */
-export default function YourBallotCard({ state, zip, force = false }: { state: string | null | undefined; zip?: string | null; force?: boolean }) {
+export default function YourBallotCard({ state, zip, force = false }: { state: string | null | undefined; zip?: string | null | undefined; force?: boolean | undefined }) {
   const { data: hasVerified, isLoading } = useStateHasVerified(state);
   const { place } = useVoterPlace();
   // Illinois: UWAZI has statewide races only, so the county lookup always shows.

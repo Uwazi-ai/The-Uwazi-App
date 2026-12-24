@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import pinwheel from "@/assets/uwazi-pinwheel.png";
 
-export function LoadingScreen({ fullScreen = true, label = "Loading your space" }: { fullScreen?: boolean; label?: string }) {
+export function LoadingScreen({ fullScreen = true, label = "Loading your space" }: { fullScreen?: boolean | undefined; label?: string | undefined }) {
   return (
     <motion.div
       initial={{ opacity: 1 }}

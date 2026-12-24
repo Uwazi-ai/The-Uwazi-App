@@ -1,0 +1,388 @@
+{
+ "functions": [
+  {
+   "name": "ask-uwazi",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: keeps its current address so the planned phone app can call it",
+   "outcome": "left"
+  },
+  {
+   "name": "auth-email-hook",
+   "classification": "webhook receiver",
+   "signal": "verifies the email hook signature",
+   "outcome": "left"
+  },
+  {
+   "name": "autocab-book",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: shares _shared modules (autocab...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "autocab-poll",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: shares _shared modules (autocab...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "ballot-crawler",
+   "classification": "cron target",
+   "signal": "scheduled job (system-auth caller), also admin page",
+   "outcome": "left"
+  },
+  {
+   "name": "ballot-help-request",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: shares _shared modules (public-rate...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "ballot-lookup",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: shares _shared modules (public-rate...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "ballotpedia-scraper",
+   "classification": "cron target",
+   "signal": "scheduled scraper job, public endpoint without JWT check",
+   "outcome": "left"
+  },
+  {
+   "name": "bird-email-test",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: also called by other backend functions",
+   "outcome": "left"
+  },
+  {
+   "name": "bird-inbound",
+   "classification": "webhook receiver",
+   "signal": "inbound text webhook with signature check",
+   "outcome": "left"
+  },
+  {
+   "name": "cancel-subscription",
+   "classification": "Deno-only dependency",
+   "signal": "imports deno.land/jsr specifiers via shared stripe module",
+   "outcome": "left"
+  },
+  {
+   "name": "check-ask-limit",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: also called by other backend functions",
+   "outcome": "left"
+  },
+  {
+   "name": "city-discovery",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: shares _shared modules (transactional-email-templates...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "compass-match",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: also called by other backend functions",
+   "outcome": "left"
+  },
+  {
+   "name": "coordinator-email-reminder",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: shares _shared modules (ride-reminder-policy...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "create-checkout",
+   "classification": "Deno-only dependency",
+   "signal": "imports deno.land/jsr specifiers via shared stripe module",
+   "outcome": "left"
+  },
+  {
+   "name": "create-phone-ride",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: shares _shared modules (kceb-precincts...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "create-ride-request",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: shares _shared modules (kceb-precincts...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "delete-account",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: keeps its current address so the planned phone app can call it",
+   "outcome": "left"
+  },
+  {
+   "name": "district-import",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: keeps its current address so the planned phone app can call it",
+   "outcome": "left"
+  },
+  {
+   "name": "driver-location-ping",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: shares _shared modules (driver-tracking-handler...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "driver-locations",
+   "classification": "internal-only",
+   "signal": "called from 2 src/ file(s); left: shares _shared modules (driver-tracking-handler...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "driver-session-create",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: shares _shared modules (driver-tracking-handler...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "driver-session-revoke",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: shares _shared modules (driver-tracking-handler...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "driver-session-stop",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: shares _shared modules (driver-tracking-handler...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "election-day-map",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: keeps its current address so the planned phone app can call it",
+   "outcome": "left"
+  },
+  {
+   "name": "fetch-investment-data",
+   "classification": "Deno-only dependency",
+   "signal": "imports deno.land/jsr specifiers",
+   "outcome": "left"
+  },
+  {
+   "name": "find-my-precinct",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: shares _shared modules (kceb-precincts...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "get-intelligence-metrics",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: keeps its current address so the planned phone app can call it",
+   "outcome": "left"
+  },
+  {
+   "name": "get-ride-availability",
+   "classification": "internal-only",
+   "signal": "called from 5 src/ file(s); left: shares _shared modules (kceb-precincts...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "get-ride-card",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: shares _shared modules (ride-token...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "get-stripe-price",
+   "classification": "Deno-only dependency",
+   "signal": "imports deno.land/jsr specifiers via shared stripe module",
+   "outcome": "left"
+  },
+  {
+   "name": "get-voter-elections",
+   "classification": "Deno-only dependency",
+   "signal": "imports deno.land/jsr specifiers",
+   "outcome": "left"
+  },
+  {
+   "name": "google-civic",
+   "classification": "Deno-only dependency",
+   "signal": "imports deno.land/jsr specifiers",
+   "outcome": "left"
+  },
+  {
+   "name": "grant-premium",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: keeps its current address so the planned phone app can call it",
+   "outcome": "left"
+  },
+  {
+   "name": "handle-email-events",
+   "classification": "webhook receiver",
+   "signal": "email provider event webhook with signature check",
+   "outcome": "left"
+  },
+  {
+   "name": "health-check",
+   "classification": "cron target",
+   "signal": "scheduled job (system-auth caller)",
+   "outcome": "left"
+  },
+  {
+   "name": "join-ride-waitlist",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: shares _shared modules (ride-alerts...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "kceb-precinct-refresh",
+   "classification": "cron target",
+   "signal": "refresh job sharing precinct module with ride functions",
+   "outcome": "left"
+  },
+  {
+   "name": "lookup-precinct",
+   "classification": "unknown",
+   "signal": "no call sites under src/",
+   "outcome": "left"
+  },
+  {
+   "name": "mcp",
+   "classification": "MCP server",
+   "signal": "JSON-RPC MCP endpoint with a fixed URL",
+   "outcome": "left"
+  },
+  {
+   "name": "news-proxy",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: keeps its current address so the planned phone app can call it",
+   "outcome": "left"
+  },
+  {
+   "name": "nightly-backup",
+   "classification": "cron target",
+   "signal": "scheduled job (system-auth caller)",
+   "outcome": "left"
+  },
+  {
+   "name": "notify-security-incident",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: shares _shared modules (transactional-email-templates...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "office-monitor",
+   "classification": "cron target",
+   "signal": "scheduled monitor, also called by other backend functions",
+   "outcome": "left"
+  },
+  {
+   "name": "payments-webhook",
+   "classification": "webhook receiver",
+   "signal": "verifies the payment provider signature",
+   "outcome": "left"
+  },
+  {
+   "name": "preview-transactional-email",
+   "classification": "unknown",
+   "signal": "no call sites under src/",
+   "outcome": "left"
+  },
+  {
+   "name": "redeem-promo",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: keeps its current address so the planned phone app can call it",
+   "outcome": "left"
+  },
+  {
+   "name": "resolve-address",
+   "classification": "Deno-only dependency",
+   "signal": "imports deno.land/jsr specifiers",
+   "outcome": "left"
+  },
+  {
+   "name": "resolve-episode-video",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: also called by other backend functions",
+   "outcome": "left"
+  },
+  {
+   "name": "ride-request-alert",
+   "classification": "cron target",
+   "signal": "called from a database trigger in SQL migrations",
+   "outcome": "left"
+  },
+  {
+   "name": "rider-email-reminder-test",
+   "classification": "unknown",
+   "signal": "no call sites under src/",
+   "outcome": "left"
+  },
+  {
+   "name": "rider-email-rights",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: shares _shared modules (ride-token...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "rider-finish-quiz",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: shares _shared modules (ride-token...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "rider-rate-ride",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: shares _shared modules (ride-token...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "rider-text-rights-card",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: shares _shared modules (ride-sms...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "rider-update-stage",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: shares _shared modules (ride-token...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "send-ride-reminders",
+   "classification": "cron target",
+   "signal": "scheduled job (system-auth caller)",
+   "outcome": "left"
+  },
+  {
+   "name": "send-ride-text",
+   "classification": "internal-only",
+   "signal": "called from 2 src/ file(s); left: shares _shared modules (ride-sms...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "seo-status",
+   "classification": "internal-only",
+   "signal": "called from src/pages/admin/AdminSEOPage.tsx only; no auth, no shared modules",
+   "outcome": "migrated"
+  },
+  {
+   "name": "state-links-refresh",
+   "classification": "cron target",
+   "signal": "scheduled job (system-auth caller)",
+   "outcome": "left"
+  },
+  {
+   "name": "student-verify",
+   "classification": "internal-only",
+   "signal": "called from 2 src/ file(s); left: shares _shared modules (transactional-email-templates...) with functions that must stay; also called by other backend functions",
+   "outcome": "left"
+  },
+  {
+   "name": "text-waitlist",
+   "classification": "internal-only",
+   "signal": "called from 1 src/ file(s); left: shares _shared modules (ride-sms...) with functions that must stay",
+   "outcome": "left"
+  },
+  {
+   "name": "ztrip-dispatch-email",
+   "classification": "cron target",
+   "signal": "called from a database trigger in SQL migrations",
+   "outcome": "left"
+  }
+ ]
+}

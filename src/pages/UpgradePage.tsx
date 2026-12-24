@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { ArrowLeft, Compass, Wallet, Landmark, Flag, ShieldCheck, MessageCircle, ArrowRight, Sparkles } from "lucide-react";
 import { StudentPath } from "@/components/plus/StudentPath";
 import { PlusLogo } from "@/components/plus/PlusLogo";

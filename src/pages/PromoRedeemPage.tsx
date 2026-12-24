@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "@/lib/router-compat";
 import { Helmet } from "react-helmet-async";
 import { AlertTriangle, CheckCircle2, Gift, Loader2, RefreshCw } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -12,7 +12,7 @@ type ResultState =
   | { kind: "success"; grantedUntil: string }
   | { kind: "not_found" }
   | { kind: "already_redeemed" }
-  | { kind: "expired"; redeemBy?: string }
+  | { kind: "expired"; redeemBy?: string | undefined }
   | { kind: "already_claimed_by_user" }
   | { kind: "unknown" };
 
@@ -59,7 +59,7 @@ export default function PromoRedeemPage() {
         body: { code: trimmed, campaign },
       });
       if (error && !data) throw error;
-      const res = data as { ok: boolean; error?: string; granted_until?: string; redeem_by?: string };
+      const res = data as { ok: boolean; error?: string | undefined; granted_until?: string | undefined; redeem_by?: string | undefined };
       if (res?.ok && res.granted_until) {
         clearPendingPromo();
         setResult({ kind: "success", grantedUntil: res.granted_until });
@@ -130,7 +130,7 @@ export default function PromoRedeemPage() {
                   autoCorrect="off"
                   spellCheck={false}
                   disabled={busy || result?.kind === "expired" || result?.kind === "already_redeemed"}
-                  className="w-full px-4 py-3 rounded-xl bg-muted text-center text-lg font-bold tracking-widest border border-border focus:outline-none focus:border-primary disabled:opacity-60"
+                  className="w-full px-4 py-3 rounded-xl bg-muted text-center text-lg font-bold tracking-widest border border-border focus:outline-hidden focus:border-primary disabled:opacity-60"
                 />
               </div>
 

@@ -50,7 +50,7 @@ export function useBallotpediaData(stateCode?: string, city?: string) {
       const candidatesByRace: Record<string, typeof candidates> = {};
       (candidates || []).forEach((c) => {
         if (!candidatesByRace[c.race_id]) candidatesByRace[c.race_id] = [];
-        candidatesByRace[c.race_id].push(c);
+        candidatesByRace[c.race_id]!.push(c);
       });
 
       // 4. Build combined result

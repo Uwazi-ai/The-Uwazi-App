@@ -11,7 +11,7 @@ function storagePath(value: string) {
   const marker = `/${LOGO_BUCKET}/`;
   const index = value.indexOf(marker);
   if (index < 0) return null;
-  return decodeURIComponent(value.slice(index + marker.length).split("?")[0]);
+  return decodeURIComponent(value.slice(index + marker.length).split("?")[0]!);
 }
 
 async function displayUrl(value: string) {
@@ -38,7 +38,7 @@ export function PlusLogo({
   className,
 }: {
   on_dark: boolean;
-  className?: string;
+  className?: string | undefined;
 }) {
   const { data } = useQuery({
     queryKey: ["plus-brand-logos"],

@@ -12,7 +12,7 @@ export const PRECINCT_SOURCE_LINE = "Precinct from the Kansas City Election Boar
  * Street address to ward, precinct and polling place, using the Election Board map.
  * Only the precinct is saved. The address is never stored.
  */
-export default function PrecinctFromAddress({ onDone }: { onDone?: () => void }) {
+export default function PrecinctFromAddress({ onDone }: { onDone?: (() => void) | undefined }) {
   const { user } = useAuth();
   const qc = useQueryClient();
   const [address, setAddress] = useState("");

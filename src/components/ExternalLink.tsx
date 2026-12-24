@@ -4,7 +4,7 @@ import { useInAppBrowser } from "@/contexts/InAppBrowserContext";
 interface ExternalLinkProps {
   href: string;
   children: ReactNode;
-  className?: string;
+  className?: string | undefined;
 }
 
 export function ExternalLink({ href, children, className }: ExternalLinkProps) {

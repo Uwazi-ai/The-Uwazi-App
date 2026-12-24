@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Film, ImageUp, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -19,7 +19,7 @@ const empty: Draft = { title: "", description: "", tag: "", length_seconds: 60, 
 const filePath = (url: string) => {
   const marker = `/home-video-media/`;
   const index = url.indexOf(marker);
-  return index < 0 ? null : decodeURIComponent(url.slice(index + marker.length).split("?")[0]);
+  return index < 0 ? null : decodeURIComponent(url.slice(index + marker.length).split("?")[0]!);
 };
 
 type LogoSlot = "dark" | "light";
@@ -89,7 +89,7 @@ export default function AdminVideoLibraryPage() {
     } finally {
       setLogoSaving(null);
     }
-  };
+   return undefined; };
   const reset = () => { setDraft(empty); setEditing(null); setVideoFile(null); setPosterFile(null); };
   const upload = async (file: File, kind: "video" | "poster", id: string) => {
     if (kind === "video" && file.size > 200 * 1024 * 1024) throw new Error("Video files must be 200 MB or less.");
@@ -126,7 +126,7 @@ export default function AdminVideoLibraryPage() {
       if (uploaded.length) await supabase.storage.from(VIDEO_BUCKET).remove(uploaded);
       toast.error(error instanceof Error ? error.message : "Could not save video.");
     } finally { setSaving(false); }
-  };
+   return undefined; };
   const change = async (video: LibraryVideo, patch: Partial<LibraryVideo>) => {
     const { error } = await db.from("videos").update(patch).eq("id", video.id);
     if (error) toast.error("Could not update video."); else await load();
@@ -139,7 +139,7 @@ export default function AdminVideoLibraryPage() {
     if (paths.length) await supabase.storage.from(VIDEO_BUCKET).remove(paths);
     if (editing === video.id) reset();
     await load(); toast.success("Video removed.");
-  };
+   return undefined; };
   return <div className="mx-auto max-w-5xl space-y-7 px-4 py-7 pb-28 md:px-8">
     <header><p className="eyebrow">CONTENT</p><h1 className="font-heading text-3xl text-foreground">Video library</h1><Link to="/app/admin/episodes" className="text-sm text-primary">Episode content</Link></header>
     <section className="space-y-4 border-t border-border pt-5" aria-label="Plus brand logos">

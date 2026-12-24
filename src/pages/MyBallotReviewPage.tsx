@@ -1,6 +1,6 @@
 import { groupByScope, ilAuthority } from "@/lib/ballotScope";
 import { useMemo } from "react";
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate } from "@/lib/router-compat";
 import { Helmet } from "react-helmet-async";
 import { AlertCircle, Camera, Mail, Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";

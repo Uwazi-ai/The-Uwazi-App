@@ -22,7 +22,7 @@ export function AccessRequest() {
     setSaving(false);
     if (error) return toast.error("Your request was not sent. Try again.");
     setStatus("pending"); toast.success("Your request was sent.");
-  };
+   return undefined; };
   return <section id="access-request" className="city-tile scroll-mt-24 rounded-[20px] border border-border bg-card p-5"><h2 className="font-heading text-lg">Request free Plus</h2><p className="mt-2 text-sm text-muted-foreground">For students and people with low income. We review each request. Eligibility rules and a review timeline are not set yet. Sending a request does not turn on Plus.</p>
     {status === "pending" ? <p className="mt-4 text-sm font-semibold text-primary">Your request is waiting for review.</p> : status === "approved" ? <p className="mt-4 text-sm font-semibold text-primary">Your request was approved. Contact support if you do not have access yet.</p> : <div className="mt-4 space-y-3"><div><Label htmlFor="plus-reason">Why are you asking?</Label><Select value={reason} onValueChange={setReason}><SelectTrigger id="plus-reason"><SelectValue placeholder="Choose one" /></SelectTrigger><SelectContent><SelectItem value="student">I am a student</SelectItem><SelectItem value="low_income">I have low income</SelectItem></SelectContent></Select></div><div><Label htmlFor="plus-note">Anything we should know? Optional</Label><Textarea id="plus-note" value={note} maxLength={500} onChange={(e) => setNote(e.target.value)} /></div><Button disabled={!reason || saving} onClick={submit}>Send my request</Button>{status === "declined" && <p className="text-xs text-muted-foreground">Your last request was declined. You can send a new one.</p>}</div>}
   </section>;

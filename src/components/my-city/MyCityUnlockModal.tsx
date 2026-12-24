@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 import { useEffect, useState, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { useSubscription } from "@/hooks/useSubscription";
 
 const SESSION_KEY = "my_city_modal_shown";
@@ -16,8 +16,8 @@ interface Slide {
   eyebrow: string;
   title: string;
   body: string;
-  features?: string[];
-  isCta?: boolean;
+  features?: string[] | undefined;
+  isCta?: boolean | undefined;
 }
 
 const SLIDES: Slide[] = [
@@ -165,11 +165,11 @@ export function MyCityUnlockModal() {
                 style={{
                   fontSize: 52,
                   lineHeight: 1,
-                  color: slide.isCta ? LIME : undefined,
-                  textShadow: slide.isCta ? `0 0 30px ${LIME}80` : undefined,
+                  color: slide!.isCta ? LIME : undefined,
+                  textShadow: slide!.isCta ? `0 0 30px ${LIME}80` : undefined,
                 }}
               >
-                {slide.emoji}
+                {slide!.emoji}
               </motion.div>
             </div>
 
@@ -201,18 +201,18 @@ export function MyCityUnlockModal() {
                     className="text-[10px] tracking-[3px] uppercase mb-1.5 font-bold"
                     style={{ color: LIME }}
                   >
-                    {slide.eyebrow}
+                    {slide!.eyebrow}
                   </p>
                   <h3 className="font-heading text-[26px] text-foreground leading-tight">
-                    {slide.title}
+                    {slide!.title}
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed mt-2 mb-5">
-                    {slide.body}
+                    {slide!.body}
                   </p>
 
-                  {slide.features && (
+                  {slide!.features && (
                     <ul className="space-y-2 mb-2">
-                      {slide.features.map((f) => (
+                      {slide!.features.map((f) => (
                         <li key={f} className="flex items-center gap-3">
                           <span
                             className="shrink-0 rounded-full"
@@ -224,7 +224,7 @@ export function MyCityUnlockModal() {
                     </ul>
                   )}
 
-                  {slide.isCta && (
+                  {slide!.isCta && (
                     <div className="flex items-baseline justify-between flex-wrap gap-2 mt-1 mb-2">
                       <div className="flex items-baseline gap-1">
                         <span

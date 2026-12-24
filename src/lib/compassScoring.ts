@@ -10,8 +10,8 @@ export function scoreAnswers(questions: CompassQuestion[], dims: CompassDimensio
     const v = q.reverse_scored ? 6 - raw : raw;
     const w = Number(q.weight) || 1;
     acc[q.dimension_id] ??= { sum: 0, w: 0 };
-    acc[q.dimension_id].sum += v * w;
-    acc[q.dimension_id].w += w;
+    acc[q.dimension_id]!.sum += v * w;
+    acc[q.dimension_id]!.w += w;
   }
   const scores: Record<string, number> = {};
   for (const d of dims) {

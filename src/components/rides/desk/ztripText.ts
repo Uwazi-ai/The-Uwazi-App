@@ -28,11 +28,11 @@ function baseMessage(r: Ride) {
 }
 
 export function groupMessage(rides: Ride[]) {
-  if (rides.length === 1) return singleMessage(rides[0]);
+  if (rides.length === 1) return singleMessage(rides[0]!);
   const r0 = rides[0];
   const list = rides.map((r, i) => `${i + 1}) ${r.first_name_last_initial}, ${fmtPhone(r.phone)}, ${r.pickup_address}, needs ${needs(r)}.`).join(" ");
   const t = rides.find((r) => today(r));
-  return `${t ? "TODAY: " : ""}UWAZI group trip ${fmtDay(r0.ride_day)} ${fmtHour(r0.pickup_time)} to ${dest(r0)}. ${list}${t ? late(rides.reduce((a, b) => (a.created_at > b.created_at ? a : b))) : ""}`;
+  return `${t ? "TODAY: " : ""}UWAZI group trip ${fmtDay(r0!.ride_day)} ${fmtHour(r0!.pickup_time)} to ${dest(r0!)}. ${list}${t ? late(rides.reduce((a, b) => (a.created_at > b.created_at ? a : b))) : ""}`;
 }
 
 export function updateMessage(r: Ride) {
@@ -82,7 +82,7 @@ export function homeBatches(rides: Ride[], events: ZEvent[]) {
 
 export function homeMessage(rides: Ride[]) {
   const r0 = rides[0];
-  if (rides.length === 1) return `UWAZI ride home ${r0.ride_code}: ${r0.first_name_last_initial}, ${fmtPhone(r0.phone)}, is ready now at ${dest(r0)}. Take to ${r0.pickup_address}. Needs: ${needs(r0)}.`;
+  if (rides.length === 1) return `UWAZI ride home ${r0!.ride_code}: ${r0!.first_name_last_initial}, ${fmtPhone(r0!.phone)}, is ready now at ${dest(r0!)}. Take to ${r0!.pickup_address}. Needs: ${needs(r0!)}.`;
   const list = rides.map((r, i) => `${i + 1}) ${r.first_name_last_initial}, ${fmtPhone(r.phone)}, take to ${r.pickup_address}, needs ${needs(r)}.`).join(" ");
-  return `UWAZI ride home, ready now at ${dest(r0)}. ${list}`;
+  return `UWAZI ride home, ready now at ${dest(r0!)}. ${list}`;
 }

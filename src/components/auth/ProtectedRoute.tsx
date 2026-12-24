@@ -1,5 +1,5 @@
 import { useAuth } from "@/contexts/AuthContext";
-import { Navigate, useLocation } from "react-router-dom";
+import { Navigate, useLocation } from "@/lib/router-compat";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { LoadingScreen } from "@/components/LoadingScreen";
@@ -47,7 +47,8 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const isLoading = loading || checking;
 
   if (!isLoading && !user) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
+    // No router state here: nothing reads it, and a fresh state object on each render re-triggers the redirect.
+    return <Navigate to="/login" replace />;
   }
 
   if (!isLoading && needsOnboarding && location.pathname !== "/onboarding") {

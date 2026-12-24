@@ -2,7 +2,7 @@ const KEY = "uwazi.pendingPromo";
 
 export interface PendingPromo {
   code: string;
-  campaign?: string;
+  campaign?: string | undefined;
 }
 
 /** Persist a promo code across the sign-up / sign-in hop. */

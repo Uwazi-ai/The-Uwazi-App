@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "@/lib/router-compat";
 import { Helmet } from "react-helmet-async";
 import { Camera, Printer } from "lucide-react";
 import { toast } from "sonner";
@@ -131,7 +131,7 @@ export default function MyBallotExportPage() {
         const filename = `uwazi-ballot-${Date.now()}.png`;
         await Filesystem.writeFile({
           path: filename,
-          data: base64,
+          data: base64!,
           directory: Directory.Documents,
         });
         toast.success("Saved to your device");
@@ -154,7 +154,7 @@ export default function MyBallotExportPage() {
       return () => clearTimeout(t);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [wantSave, active]);
+   return undefined; }, [wantSave, active]);
 
   if (!active && profile !== undefined && !contestsLoading) {
     return (

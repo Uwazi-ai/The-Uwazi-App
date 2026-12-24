@@ -3,7 +3,7 @@ import { MessageSquarePlus, X, Send, Check } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "@/lib/router-compat";
 
 const CATEGORIES = [
   { id: "bug", label: "🐞 Bug" },
@@ -124,7 +124,7 @@ export function FeedbackButton() {
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="What's working? What's broken? What would you love to see?"
                     rows={5}
-                    className="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#9bd34b]/50 resize-none"
+                    className="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white placeholder:text-white/30 focus:outline-hidden focus:border-[#9bd34b]/50 resize-none"
                   />
 
                   {!user && (
@@ -133,7 +133,7 @@ export function FeedbackButton() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Email (optional, for follow-up)"
-                      className="w-full mt-2 px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#9bd34b]/50"
+                      className="w-full mt-2 px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white placeholder:text-white/30 focus:outline-hidden focus:border-[#9bd34b]/50"
                     />
                   )}
 

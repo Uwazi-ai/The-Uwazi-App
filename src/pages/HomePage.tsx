@@ -1,6 +1,6 @@
 import { useFeatures } from "@/lib/features";
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { ArrowRight, ChevronRight, MessageCircle, Flag, MapPin, Vote, Trophy, Wallet, Clock } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -65,7 +65,7 @@ export default function HomePage() {
       const [{ data: plus }, { data: freeIds }] = await Promise.all([db.rpc("is_plus", { _user_id: user.id }), db.rpc("free_episode_ids")]);
       if (cancelled) return;
       const freeSet = new Set<string>(((freeIds ?? []) as any[]).map((r) => (typeof r === "string" ? r : r?.id ?? r?.free_episode_ids)));
-      const episodes = ((shows.data ?? []) as (EpisodeRow & { playable?: boolean })[])
+      const episodes = ((shows.data ?? []) as (EpisodeRow & { playable?: boolean | undefined })[])
         .filter((e) => e.video_url && (e.playable || plus === true || e.is_free || freeSet.has(e.id)))
         .map(episodeToVideo);
       const hero = asset.data ?? episodes[0] ?? null;
@@ -91,13 +91,13 @@ export default function HomePage() {
     if (error) return toast.error("We could not save that. Try again.");
     if (!data?.ok) return toast.message("You already logged an action this week. Come back next week.");
     setNote(""); reload(); toast.success("+30 points. Thank you for showing up.");
-  };
+   return undefined; };
   if (loading) return <LoadingScreen fullScreen={false} label="Loading Home" />;
   const persona = journey?.personalization ? bySlug(journey.persona) : null;
   const name = (displayName && displayName !== "User" ? displayName.trim().split(/\s+/)[0] : "") || "there";
   const topIssues = journey?.personalization && journey.dimension_scores ? Object.entries(journey.dimension_scores).sort((a,b) => b[1]-a[1]).slice(0,3).map(([slug]) => slug) : [];
   const step = journey ? stepInfo(journey.next_step) : null;
-  const covered = !!districts?.resolved?.place && !!election && ["MO", "KS"].includes(stateCode ?? "");
+  const covered = !!districts?.resolved?.["place"] && !!election && ["MO", "KS"].includes(stateCode ?? "");
   const days = election ? Math.max(0, Math.ceil((new Date(`${election.election_date}T12:00:00`).getTime() - Date.now()) / 86400000)) : null;
   const prompt = persona?.suggested_prompts?.find((q) => !/ballot|polling place/i.test(q)) ?? (persona ? `How can I help with ${PERSONA_TOPIC[persona.slug] ?? "my city"} in my area?` : "Who represents me and what can I do next?");
   const live = challenge?.active && !challenge.ended_at && new Date(challenge.ends_at) > new Date() ? challenge : null;

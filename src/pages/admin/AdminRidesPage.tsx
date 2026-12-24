@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -20,7 +20,7 @@ function fmtDay(d?: string) {
 function fmtTime(t?: string) {
   if (!t) return "No time";
   const [h, m] = t.split(":").map(Number);
-  return `${h % 12 || 12}${m ? ":" + String(m).padStart(2, "0") : ""} ${h < 12 ? "AM" : "PM"}`;
+  return `${h! % 12 || 12}${m ? ":" + String(m).padStart(2, "0") : ""} ${h! < 12 ? "AM" : "PM"}`;
 }
 
 export default function AdminRidesPage() {
@@ -129,7 +129,7 @@ function TextWaitlist() {
     setBusy(false); setConfirm(false);
     if (error || !data) return toast.error("The texts did not send. Try again.");
     toast.success(`Sent ${data.sent}. Failed ${data.failed}. Opted out ${data.skipped}. No phone ${data.no_phone}.`);
-  };
+   return undefined; };
   if (!confirm) return <Button variant="outline" onClick={() => setConfirm(true)}>Text the waitlist</Button>;
   return (
     <div className="flex items-center gap-2 rounded-lg border border-border p-2 text-sm">

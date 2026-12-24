@@ -4,7 +4,7 @@ import { PersonaBadge, PERSONA_PATHS } from "@/components/compass/PersonaBadge";
 
 const ART: Record<string, typeof Award> = { trophy: Trophy, flag: Flag };
 
-export function BadgeRow({ badges, compact }: { badges: EarnedBadge[]; compact?: boolean }) {
+export function BadgeRow({ badges, compact }: { badges: EarnedBadge[]; compact?: boolean | undefined }) {
   if (!badges.length) return null;
   return (
     <div className="flex flex-wrap gap-2" data-testid="badge-row">

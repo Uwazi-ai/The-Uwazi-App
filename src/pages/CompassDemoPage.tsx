@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useParams, useSearchParams } from "react-router-dom";
+import { useParams, useSearchParams } from "@/lib/router-compat";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { MotionConfig } from "framer-motion";
@@ -32,7 +32,7 @@ export default function CompassDemoPage() {
     demo.setRun(previous => previous.stage !== "quiz" || catalog?.questions[previous.index]?.id !== question.id ? previous : ({ ...previous, answers: { ...previous.answers, [question.id]: value }, index: Math.min(previous.index + 1, catalog.questions.length - 1), stage: previous.index === catalog.questions.length - 1 ? "budget" : "quiz" }));
   };
   return <MotionConfig reducedMotion="user"><CompassKiosk exitTo={exitTo}>
-    <div ref={heading} tabIndex={-1} className="flex flex-1 flex-col outline-none">
+    <div ref={heading} tabIndex={-1} className="flex flex-1 flex-col outline-hidden">
       {demo.status === "loading" && <p role="status">Loading Civic Compass.</p>}
       {demo.status === "inactive" && <p>This demo is not running right now.</p>}
       {demo.status === "error" && <div className="space-y-5"><p role="alert">We could not load the demo. Please try again.</p><Button className="h-14" onClick={() => window.location.reload()}>Try again</Button></div>}

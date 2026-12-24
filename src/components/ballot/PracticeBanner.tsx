@@ -1,4 +1,4 @@
-export function PracticeBanner({ className = "" }: { className?: string }) {
+export function PracticeBanner({ className = "" }: { className?: string | undefined }) {
   return (
     <div
       className={`rounded-lg border-2 border-amber-500/50 bg-amber-500/10 px-4 py-2.5 text-center ${className}`}

@@ -6,7 +6,7 @@ import { canSendCoordinatorReminder } from '@/lib/coordinatorReminder';
 
 export interface ReminderRide { id: string; ride_day: string; status: string; hasEmail: boolean }
 export function EmailReminderAction({ ride, now = Date.now(), sent = false, onChanged }: {
-  ride: ReminderRide; now?: number; sent?: boolean; onChanged?: () => void;
+  ride: ReminderRide; now?: number | undefined; sent?: boolean | undefined; onChanged?: (() => void) | undefined;
 }) {
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<string | null>(null);

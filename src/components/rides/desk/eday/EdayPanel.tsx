@@ -162,14 +162,14 @@ export function EdayPanel({ rides, loaded, settings, onSettings, svcDays, onOpen
   useEffect(() => {
     if (!alertsOn) return;
     // While alerts are on, this panel owns the title so Today's calls does not overwrite it.
-    document.documentElement.dataset.edayTitle = "1";
+    document.documentElement.dataset["edayTitle"] = "1";
     document.title = deskTitle(unhandled.length);
   }, [alertsOn, unhandled.length]);
-  useEffect(() => () => { delete document.documentElement.dataset.edayTitle; document.title = "Ride desk"; }, []);
+  useEffect(() => () => { delete document.documentElement.dataset["edayTitle"]; document.title = "Ride desk"; }, []);
 
   const turnOnAlerts = async () => {
     try {
-      const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext | undefined }).webkitAudioContext;
       if (AC && !audio.current) audio.current = new AC();
       await audio.current?.resume?.();
     } catch { /* sound is optional */ }
@@ -188,7 +188,7 @@ export function EdayPanel({ rides, loaded, settings, onSettings, svcDays, onOpen
     refreshAll();
   };
   const markTexted = (r: Ride) => act(`t${r.id}`, async () => {
-    const res = await supabase.from("ride_events").insert({ request_id: r.id, event_type: "ztrip_texted", note: signature(r), actor: user?.id });
+    const res = await supabase.from("ride_events").insert({ request_id: r.id, event_type: "ztrip_texted", note: signature(r), ...(user?.id ? { actor: user.id } : {}) });
     return res;
   });
   const markBooked = (r: Ride) => { handle(r.id); return act(`b${r.id}`, async () => {
@@ -202,7 +202,7 @@ export function EdayPanel({ rides, loaded, settings, onSettings, svcDays, onOpen
     return res;
   }); };
   const logStandby = (id: string, action: "standby_called" | "standby_removed") => act(`s${id}${action}`, async () =>
-    await supabase.from("ride_admin_log").insert({ action, target_id: id, actor: user?.id }));
+    await supabase.from("ride_admin_log").insert({ action, target_id: id, actor: user?.id as string }));
 
   const svc = svcDays.find((d) => d.service_date === day);
   const cap = capacity(rides, svc?.wave_times ?? [], day, settings.seats_per_slot, settings.requests_paused === true, now);

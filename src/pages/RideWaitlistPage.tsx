@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate } from "@/lib/router-compat";
 import { ridesAreLive } from "@/lib/ridesLive";
 import { PollRideTeaser } from "@/components/home/PollRideTeaser";
 import { RidesAppShell } from "@/components/rides/RidesAppShell";

@@ -37,7 +37,7 @@ export function TopBar() {
           <input
             type="text"
             placeholder="Search..."
-            className="bg-transparent text-[13px] text-foreground placeholder:text-muted-foreground outline-none flex-1"
+            className="bg-transparent text-[13px] text-foreground placeholder:text-muted-foreground outline-hidden flex-1"
           />
         </div>
 

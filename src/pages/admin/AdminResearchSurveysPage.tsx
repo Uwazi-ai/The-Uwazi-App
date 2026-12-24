@@ -18,9 +18,9 @@ const db = supabase as any;
 const BANNED = /[, –;()]/;
 
 interface Def {
-  id?: string; title: string; intro: string; questions: SurveyQuestion[];
-  target_dimension_filter: { personas?: string[]; dimensions?: Record<string, { min?: number; max?: number }> } | null;
-  delivery_channel: string; starts_at: string | null; ends_at: string | null; active?: boolean;
+  id?: string | undefined; title: string; intro: string; questions: SurveyQuestion[];
+  target_dimension_filter: { personas?: string[] | undefined; dimensions?: Record<string, { min?: number | undefined; max?: number | undefined }> | undefined } | null;
+  delivery_channel: string; starts_at: string | null; ends_at: string | null; active?: boolean | undefined;
 }
 const blank = (): Def => ({ title: "", intro: "", questions: [], target_dimension_filter: { personas: [], dimensions: {} }, delivery_channel: "in_app", starts_at: null, ends_at: null });
 const newQ = (): SurveyQuestion => ({ id: `q${Math.random().toString(36).slice(2, 7)}`, prompt: "", type: "single_choice", options: ["", ""] });
@@ -29,9 +29,9 @@ const fromLocal = (s: string) => (s ? new Date(s).toISOString() : null);
 
 function cleanFilter(f: Def["target_dimension_filter"]) {
   const personas = f?.personas?.filter(Boolean) ?? [];
-  const dims: Record<string, { min?: number; max?: number }> = {};
+  const dims: Record<string, { min?: number | undefined; max?: number | undefined }> = {};
   for (const [k, v] of Object.entries(f?.dimensions ?? {})) {
-    const o: { min?: number; max?: number } = {};
+    const o: { min?: number | undefined; max?: number | undefined } = {};
     if (v.min !== undefined && !Number.isNaN(v.min)) o.min = v.min;
     if (v.max !== undefined && !Number.isNaN(v.max)) o.max = v.max;
     if (Object.keys(o).length) dims[k] = o;
@@ -83,7 +83,7 @@ function Editor({ initial, onClose }: { initial: Def; onClose: () => void }) {
     const { data, error } = await db.rpc("preview_survey_targets", { _filter: cleanFilter(d.target_dimension_filter) });
     if (error) return toast.error("We could not count people. Try again.");
     setCount(data);
-  };
+   return undefined; };
   const sendNow = async () => {
     const id = await save(); if (!id) return;
     const { data, error } = await db.rpc("send_research_survey", { _survey_id: id });
@@ -91,7 +91,7 @@ function Editor({ initial, onClose }: { initial: Def; onClose: () => void }) {
     toast.success(`Sent to ${data} people.`);
     qc.invalidateQueries({ queryKey: ["research-surveys"] }); qc.invalidateQueries({ queryKey: ["research-survey-stats"] });
     onClose();
-  };
+   return undefined; };
   const scheduleSend = async () => {
     if (!schedule || new Date(schedule) <= new Date()) return toast.error("Pick a time in the future.");
     const id = await save(); if (!id) return;
@@ -100,7 +100,7 @@ function Editor({ initial, onClose }: { initial: Def; onClose: () => void }) {
     toast.success("Scheduled. It goes out within an hour of that time.");
     qc.invalidateQueries({ queryKey: ["research-surveys"] });
     onClose();
-  };
+   return undefined; };
 
   return (
     <Card className="p-5 space-y-5" data-testid="survey-editor">
@@ -238,7 +238,7 @@ export default function AdminResearchSurveysPage() {
     if (active) await db.rpc("send_research_survey", { _survey_id: id });
     toast.success(active ? "Survey is on and sent." : "Survey ended.");
     qc.invalidateQueries({ queryKey: ["research-surveys"] }); qc.invalidateQueries({ queryKey: ["research-survey-stats"] });
-  };
+   return undefined; };
 
   const status = (s: any) => {
     const now = Date.now();

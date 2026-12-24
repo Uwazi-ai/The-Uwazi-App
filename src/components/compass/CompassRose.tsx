@@ -1,14 +1,17 @@
 import { motion } from "framer-motion";
 import { DIM_ORDER } from "@/lib/compassDims";
 
+// Named states: framer-motion types pathLength on a polygon as a custom value, so inline targets fail to type.
+const ROSE_STATES = { hidden: { pathLength: 0, fillOpacity: 0 }, shown: { pathLength: 1, fillOpacity: 1 } } as unknown as import("framer-motion").Variants;
+
 interface Props {
   scores: Record<string, number>; // 0 to 1 per dimension slug
-  needle?: string | null;
-  size?: number;
-  showIcons?: boolean;
-  highlight?: string[];
+  needle?: string | null | undefined;
+  size?: number | undefined;
+  showIcons?: boolean | undefined;
+  highlight?: string[] | undefined;
   /** Draw the outline point to point, then drop in the nodes. Used on the pack card. */
-  draw?: boolean;
+  draw?: boolean | undefined;
 }
 
 const MIN = 0.12;
@@ -40,7 +43,7 @@ export function CompassRose({ scores, needle, size = 220, showIcons = true, high
         return <line key={d.slug} x1={c} y1={c} x2={x} y2={y} stroke="hsl(var(--border))" strokeWidth={1} />;
       })}
       {draw ? (
-        <motion.polygon points={shape} initial={{ pathLength: 0, fillOpacity: 0 }} animate={{ pathLength: 1, fillOpacity: 1 }}
+        <motion.polygon points={shape} variants={ROSE_STATES} initial="hidden" animate="shown"
           transition={{ pathLength: { duration: 1.4, ease: "easeInOut" }, fillOpacity: { delay: 1.2, duration: 0.4 } }}
           fill="hsl(var(--primary) / 0.22)" stroke="hsl(var(--primary))" strokeWidth={2} strokeLinejoin="round" data-testid="rose-draw" />
       ) : (
@@ -69,7 +72,7 @@ export function CompassRose({ scores, needle, size = 220, showIcons = true, high
       {needleIdx >= 0 && (
         <motion.g style={{ originX: `${c}px`, originY: `${c}px` }} initial={false} animate={{ rotate: needleDeg }}
           transition={{ type: "spring", stiffness: 90, damping: 12 }}>
-          <polygon points={`${c - 4},${c} ${c + 4},${c} ${c},${c - R * 0.92}`} fill={DIM_ORDER[needleIdx].color} />
+          <polygon points={`${c - 4},${c} ${c + 4},${c} ${c},${c - R * 0.92}`} fill={DIM_ORDER[needleIdx]!.color} />
         </motion.g>
       )}
       <circle cx={c} cy={c} r={5} fill="hsl(var(--foreground))" />
@@ -78,7 +81,7 @@ export function CompassRose({ scores, needle, size = 220, showIcons = true, high
         const s = size * 0.075;
         const on = !highlight || highlight.includes(d.slug);
         return (
-          <g key={d.slug} transform={`translate(${x - s / 2},${y - s / 2})`} opacity={on ? 1 : 0.35}>
+          <g key={d.slug} transform={`translate(${x! - s / 2},${y! - s / 2})`} opacity={on ? 1 : 0.35}>
             <d.Icon width={s} height={s} color={d.color} strokeWidth={2.2} />
           </g>
         );

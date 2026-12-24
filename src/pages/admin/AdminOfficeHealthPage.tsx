@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
@@ -23,7 +23,7 @@ type Source = {
   check_frequency_hours: number; last_checked_at: string | null; last_changed_at: string | null;
   last_success_at: string | null; last_error: string | null; last_result: any; active: boolean; created_at: string;
   source_health: Health; last_page_text: string | null; read_method: string | null;
-  kind: "office" | "candidates" | "budget"; data_type?: "office" | "budget"; target_table: string | null; race_id: string | null;
+  kind: "office" | "candidates" | "budget"; data_type?: "office" | "budget" | undefined; target_table: string | null; race_id: string | null;
   ballot_state: string | null; ballot_election_date: string | null; is_official: boolean;
 };
 
@@ -144,7 +144,7 @@ export default function AdminOfficeHealthPage() {
     toast.success(`Saved ${data.saved} districts. They stay off until you turn them on.`);
     setBoundary({ ...boundary, geojson_url: "" });
     refresh();
-  };
+   return undefined; };
 
   const setBatchActive = async (id: string, on: boolean) => {
     if (on && !confirm("Did you compare these district names with the official page? Turn them on only if they look right.")) return;
@@ -395,7 +395,7 @@ export default function AdminOfficeHealthPage() {
               <Badge variant="outline">{s.data_type === "budget" ? "Budget" : s.kind === "candidates" ? "Candidates" : "Offices"}</Badge>
               {!s.is_official && <Badge variant="secondary">Not official</Badge>}
               <Badge variant={s.active ? "default" : "outline"}>{s.active ? "On" : "Off"}</Badge>
-              {s.source_health ? <Badge variant={HEALTH[s.source_health].variant}>{HEALTH[s.source_health].label}</Badge> : <Badge variant="outline">Not checked</Badge>}
+              {s.source_health ? <Badge variant={HEALTH[s.source_health]!.variant}>{HEALTH[s.source_health]!.label}</Badge> : <Badge variant="outline">Not checked</Badge>}
               {isOverdue(s) && <Badge variant="secondary">Overdue</Badge>}
               {isStale(s) && <Badge variant="destructive">Stale</Badge>}
             </div>

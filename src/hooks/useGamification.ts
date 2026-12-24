@@ -22,7 +22,7 @@ interface Badge {
   description: string | null;
   icon_url: string | null;
   xp_reward: number;
-  earned_at?: string;
+  earned_at?: string | undefined;
 }
 
 export function useGamification() {
@@ -60,8 +60,8 @@ export function useGamification() {
           .select("id, slug, name, description, icon_url, xp_reward"),
       ]);
 
-      if (scoreRes.data) setCivicScore(scoreRes.data);
-      if (streakRes.data) setStreak(streakRes.data);
+      if (scoreRes.data) setCivicScore(scoreRes.data as CivicScore);
+      if (streakRes.data) setStreak(streakRes.data as Streak);
 
       if (earnedRes.data) {
         const mapped = earnedRes.data

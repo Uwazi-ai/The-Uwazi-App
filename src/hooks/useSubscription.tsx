@@ -68,7 +68,7 @@ async function load(userId: string | null, force = false) {
       if (state.userId !== userId) return;
       setState({
         subscription: (subRes.data as SubscriptionRow | null) ?? null,
-        isAdmin: Boolean((profileRes.data as { is_admin?: boolean } | null)?.is_admin),
+        isAdmin: Boolean((profileRes.data as { is_admin?: boolean | undefined } | null)?.is_admin),
         plan: (((profileRes.data as any)?.plan ?? "free") as Plan),
         access: accessRes?.data === true,
         loading: false,

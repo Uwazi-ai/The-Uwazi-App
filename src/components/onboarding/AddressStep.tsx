@@ -18,7 +18,7 @@ interface AddressStepProps {
   onSubmit: (data: AddressData) => Promise<void>;
   onSkip: () => void;
   loading: boolean;
-  initial?: Partial<AddressData>;
+  initial?: Partial<AddressData> | undefined;
 }
 
 export default function AddressStep({ onSubmit, onSkip, loading, initial }: AddressStepProps) {

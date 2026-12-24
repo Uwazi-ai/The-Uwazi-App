@@ -62,8 +62,8 @@ export function useElectionRules(state: VoterState, jurisdiction?: string | null
 export function useEarlyVotingCountdown(state: VoterState) {
   // Kansas has no statewide start; use the Johnson County row for now.
   const { byKey } = useElectionRules(state, state === "KS" ? "Johnson County" : null);
-  const start = byKey.early_voting_start?.startsAt;
-  const end = byKey.early_voting_end?.endsAt;
+  const start = byKey["early_voting_start"]?.startsAt;
+  const end = byKey["early_voting_end"]?.endsAt;
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
     let t: ReturnType<typeof setInterval> | null = null;
@@ -163,7 +163,7 @@ export function useVoteReadyChecklist(state: VoterState) {
     if (error) setDone(done); // roll back
   }, [done, user]);
 
-  const copy = checklistCopy(state, !!byKey.registration_deadline?.isPast);
+  const copy = checklistCopy(state, !!byKey["registration_deadline"]?.isPast);
   const items = CHECKLIST_KEYS.map((key) => ({ key, ...copy[key], done: done.has(key) }));
   const doneCount = items.filter((i) => i.done).length;
   return { items, doneCount, total: items.length, allDone: doneCount === items.length, toggle };
@@ -173,7 +173,7 @@ export function useJoinRideWaitlist() {
   const { user } = useAuth();
   const [status, setStatus] = useState<"idle" | "saving" | "done" | "error">("idle");
   // Server checks the KCEB ride area. The address is never stored.
-  const join = useCallback(async ({ phone, address, zip, requested_date, reason, name, time_window }: { phone?: string; state: VoterState; address: string; zip: string; requested_date?: string; reason?: "no_driver" | "full" | "standby"; name?: string; time_window?: string }): Promise<{ ok: boolean; error?: string }> => {
+  const join = useCallback(async ({ phone, address, zip, requested_date, reason, name, time_window }: { phone?: string | undefined; state: VoterState; address: string; zip: string; requested_date?: string | undefined; reason?: "no_driver" | "full" | "standby" | undefined; name?: string | undefined; time_window?: string | undefined }): Promise<{ ok: boolean; error?: string | undefined }> => {
     const digits = phone?.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "") ?? "";
     const standby = reason === "standby";
     if (!user && !/^\d{10}$/.test(digits)) { setStatus("error"); return { ok: false, error: "Enter a 10-digit mobile number." }; }
@@ -181,7 +181,7 @@ export function useJoinRideWaitlist() {
     const { error } = await supabase.functions.invoke("join-ride-waitlist", { body: standby ? { phone: `+1${digits}`, address, zip, requested_date, reason, name, time_window } : { phone: digits || undefined, address, zip, requested_date, reason } });
     if (error) {
       let msg = "Something went wrong. Try again.";
-      const ctx = (error as { context?: Response }).context;
+      const ctx = (error as { context?: Response | undefined }).context;
       if (ctx && typeof ctx.json === "function") { const j = await ctx.json().catch(() => null); if (j?.error) msg = j.error; }
       setStatus("error");
       return { ok: false, error: msg };

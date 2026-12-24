@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "@/lib/router-compat";
 import { ArrowLeft, Gift } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -20,7 +20,7 @@ export default function RedeemPage() {
     try {
       const { data, error } = await (supabase as any).rpc("redeem_code", { p_code: trimmed });
       if (error) throw error;
-      const result = data as { ok: boolean; message: string; access_until?: string };
+      const result = data as { ok: boolean; message: string; access_until?: string | undefined };
       if (!result.ok) {
         toast.error(result.message || "Could not redeem code");
       } else {
@@ -59,7 +59,7 @@ export default function RedeemPage() {
               autoCapitalize="characters"
               autoCorrect="off"
               spellCheck={false}
-              className="w-full px-4 py-3 rounded-xl bg-muted text-foreground text-center text-lg font-bold tracking-widest border border-border focus:outline-none focus:border-primary"
+              className="w-full px-4 py-3 rounded-xl bg-muted text-foreground text-center text-lg font-bold tracking-widest border border-border focus:outline-hidden focus:border-primary"
               disabled={busy}
             />
             <button

@@ -1,3 +1,4 @@
+import { seoStatus } from "@/lib/seoStatus.functions";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
@@ -12,14 +13,14 @@ type SEOStatus = {
   lovable_api_key_present: boolean;
   gsc_api_key_present: boolean;
   site_in_console: boolean;
-  permission_level?: string;
+  permission_level?: string | undefined;
   verified: boolean;
   verification: unknown;
   sites: unknown;
   errors: string[];
 };
 
-function StatusRow({ ok, label, detail }: { ok: boolean; label: string; detail?: string }) {
+function StatusRow({ ok, label, detail }: { ok: boolean; label: string; detail?: string | undefined }) {
   return (
     <div className="flex items-start gap-3 py-3 border-b border-border last:border-0">
       {ok ? (
@@ -40,9 +41,7 @@ export default function AdminSEOPage() {
   const { data, isLoading, refetch, isFetching } = useQuery({
     queryKey: ["seo-status"],
     queryFn: async () => {
-      const { data, error } = await supabase.functions.invoke<SEOStatus>("seo-status");
-      if (error) throw error;
-      return data!;
+      return (await seoStatus()) as SEOStatus;
     },
   });
 

@@ -30,6 +30,6 @@ describe('Rider sending isolation',()=>{
  it('duplicate claims do not send again',async()=>{const x=db('duplicate');expect((await sendRiderEmail(x.database as any,r.id,'reminder')).status).toBe('duplicate');expect(send).not.toHaveBeenCalled();});
  it('address cap refuses a fourth send',async()=>{const x=db('address_limit');expect((await sendRiderEmail(x.database as any,r.id,'rights')).status).toBe('address_limit');expect(send).not.toHaveBeenCalled();});
  it('rights cap refuses more than two',async()=>{const x=db('rights_limit');expect((await sendRiderEmail(x.database as any,r.id,'rights')).status).toBe('rights_limit');expect(send).not.toHaveBeenCalled();});
- it('one-off rights recipient is never saved',async()=>{send.mockResolvedValueOnce({sent:true,status:'queued'});const x=db('claimed',null);await sendRiderEmail(x.database as any,r.id,'rights',crypto.randomUUID(),'myke@uwazi.ai');expect(x.saved.email).toBeNull();expect(send.mock.calls[0][1]).toBe('myke@uwazi.ai');});
+ it('one-off rights recipient is never saved',async()=>{send.mockResolvedValueOnce({sent:true,status:'queued'});const x=db('claimed',null);await sendRiderEmail(x.database as any,r.id,'rights',crypto.randomUUID(),'myke@uwazi.ai');expect(x.saved.email).toBeNull();expect(send.mock.calls[0]![1]).toBe('myke@uwazi.ai');});
  it.each(['cancelled','no_show'])('reminders skip %s',async status=>{const x=db('claimed',r.email,status);expect((await sendRiderEmail(x.database as any,r.id,'reminder')).status).toBe('skipped');expect(send).not.toHaveBeenCalled();});
 });

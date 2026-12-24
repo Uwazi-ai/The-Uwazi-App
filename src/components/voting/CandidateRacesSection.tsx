@@ -1,7 +1,7 @@
 import { useFeatures } from "@/lib/features";
 import { ScopeTag, SourceNote } from "@/components/ballot/BallotScope";
 import { useMemo } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { CheckCircle2, ChevronRight, HelpCircle, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";

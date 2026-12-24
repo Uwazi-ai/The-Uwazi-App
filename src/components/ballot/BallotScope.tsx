@@ -53,7 +53,7 @@ export function ScopeTag({ contest }: { contest: ScopedContest }) {
 }
 
 /** Shown when a contest came from a news or secondary site, not an election authority. */
-export function SourceNote({ contest }: { contest: { source_name?: string | null; source_url?: string | null } }) {
+export function SourceNote({ contest }: { contest: { source_name?: string | null | undefined; source_url?: string | null | undefined } }) {
   if (isOfficialSource(contest.source_url)) return null;
   return (
     <span className="block mt-2 text-xs rounded-lg border border-border bg-muted/40 p-2 text-muted-foreground" data-testid="source-note">

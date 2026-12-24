@@ -17,9 +17,9 @@ import type { Json } from "@/integrations/supabase/types";
 interface Block {
   type: "text" | "quiz" | "stat" | "tip";
   content: string;
-  options?: string[];
-  correctAnswer?: number;
-  label?: string;
+  options?: string[] | undefined;
+  correctAnswer?: number | undefined;
+  label?: string | undefined;
 }
 
 const emptyLesson = {
@@ -35,7 +35,7 @@ const emptyLesson = {
 
 export default function AdminLessonsPage() {
   const [editorOpen, setEditorOpen] = useState(false);
-  const [editing, setEditing] = useState<typeof emptyLesson & { id?: string }>(emptyLesson);
+  const [editing, setEditing] = useState<typeof emptyLesson & { id?: string | undefined }>(emptyLesson);
   const queryClient = useQueryClient();
 
   const { data: lessons, isLoading } = useQuery({

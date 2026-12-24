@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -84,7 +84,7 @@ export default function CandidateDetailPage() {
     );
   }
 
-  const partyColor = PARTY_COLORS[candidate.party] || PARTY_COLORS.nonpartisan;
+  const partyColor = PARTY_COLORS[candidate.party] || PARTY_COLORS["nonpartisan"];
   const partyLabel = PARTY_LABEL[candidate.party] || candidate.party;
   const officeLabel = OFFICE_LABELS[race?.office] || race?.office || "";
   const districtLabel = race?.district ? `District ${race.district}` : "";

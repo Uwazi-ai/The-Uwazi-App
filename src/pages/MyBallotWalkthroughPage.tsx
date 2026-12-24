@@ -1,6 +1,6 @@
 import { COUNTY_LABEL, groupByScope, scopeGroup, isOtherCounty, ilAuthority } from "@/lib/ballotScope";
 import { useEffect, useMemo, useState } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "@/lib/router-compat";
 import { Helmet } from "react-helmet-async";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, HelpCircle } from "lucide-react";
@@ -89,12 +89,12 @@ export default function MyBallotWalkthroughPage() {
   }
 
   const contest = contests[step];
-  const selection = selections.find((s) => s.contest_id === contest.id);
-  const contestCandidates = candidates.filter((c) => c.contest_id === contest.id);
+  const selection = selections.find((s) => s.contest_id === contest!.id);
+  const contestCandidates = candidates.filter((c) => c.contest_id === contest!.id);
 
   const onCandidatePick = async (cand: BallotCandidate | null) => {
     await saveSelection.mutateAsync({
-      contest_id: contest.id,
+      contest_id: contest!.id,
       candidate_id: cand?.id ?? null,
       measure_vote: null,
       party_snapshot: party,
@@ -102,7 +102,7 @@ export default function MyBallotWalkthroughPage() {
   };
   const onMeasurePick = async (vote: "yes" | "no" | "undecided") => {
     await saveSelection.mutateAsync({
-      contest_id: contest.id,
+      contest_id: contest!.id,
       candidate_id: null,
       measure_vote: vote,
       party_snapshot: party,
@@ -110,7 +110,7 @@ export default function MyBallotWalkthroughPage() {
   };
   const onUndecidedCandidate = async () => {
     await saveSelection.mutateAsync({
-      contest_id: contest.id,
+      contest_id: contest!.id,
       candidate_id: null,
       measure_vote: "undecided",
       party_snapshot: party,
@@ -148,7 +148,7 @@ export default function MyBallotWalkthroughPage() {
 
       <AnimatePresence mode="wait">
         <motion.div
-          key={contest.id}
+          key={contest!.id}
           initial={{ opacity: 0, x: 12 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -12 }}
@@ -158,18 +158,18 @@ export default function MyBallotWalkthroughPage() {
         >
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-xs tracking-widest uppercase text-muted-foreground">
-              {({ statewide: "Statewide", county: myCountyLabel, districts: "Your districts" } as Record<string, string>)[scopeGroup(contest as any) ?? ""] ?? ""} · {contest.contest_type === "ballot_measure" ? "Ballot Measure" : "Candidate Race"}
+              {({ statewide: "Statewide", county: myCountyLabel, districts: "Your districts" } as Record<string, string>)[scopeGroup(contest as any) ?? ""] ?? ""} · {contest!.contest_type === "ballot_measure" ? "Ballot Measure" : "Candidate Race"}
             </p>
-            <ScopeTag contest={contest} />
+            <ScopeTag contest={contest!} />
           </div>
           <h1 className="font-heading text-2xl md:text-3xl text-foreground mt-1" style={{ letterSpacing: "-0.01em" }}>
-            {contest.measure_title}
+            {contest!.measure_title}
           </h1>
-          <SourceNote contest={contest} />
+          <SourceNote contest={contest!} />
 
-          {contest.contest_type === "candidate_race" ? (
+          {contest!.contest_type === "candidate_race" ? (
             <CandidateChooser
-              contest={contest}
+              contest={contest!}
               candidates={contestCandidates}
               selectedCandidateId={selection?.candidate_id || null}
               selectedUndecided={selection?.measure_vote === "undecided"}
@@ -178,7 +178,7 @@ export default function MyBallotWalkthroughPage() {
             />
           ) : (
             <MeasureChooser
-              contest={contest}
+              contest={contest!}
               selectedVote={(selection?.measure_vote as any) || null}
               onPick={onMeasurePick}
             />

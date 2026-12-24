@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { DesktopSidebar } from "@/components/layout/DesktopSidebar";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { MyCityUnlockModal } from "@/components/my-city/MyCityUnlockModal";

@@ -36,7 +36,7 @@ function notOfficialFor(c: any, official: string[]): { label: string; url: strin
   for (const p of c.proposed_sources ?? []) if (p.kind === "not_official") out.set(p.url, { label: p.label, url: p.url });
   for (const line of String(c.notes ?? "").split("\n")) {
     const m = line.match(/^(.+?): (https?:\/\/\S+) found but not official/);
-    if (m) out.set(m[2], { label: m[1], url: m[2] });
+    if (m) out.set(m[2]!, { label: m[1]!, url: m[2]! });
   }
   const accepted = new Set((c.proposed_sources ?? []).filter((p: any) => p.kind !== "not_official").map((p: any) => hostOf(p.url)));
   return [...out.values()].filter((x) => {
@@ -75,7 +75,7 @@ export default function CitiesSection({ canRun }: { canRun: boolean }) {
     if (error) return toast.error(error.message);
     toast.success(action === "reviewed" ? "Marked as reviewed." : action === "set_aside" ? "Set aside." : "Brought back for review.");
     refresh();
-  };
+   return undefined; };
   const markOfficial = async (cityId: string, url: string, label: string) => {
     const { data, error } = await supabase.functions.invoke("city-discovery", { body: { mark_official: { city_id: cityId, url, label } } });
     if (error) {
@@ -85,7 +85,7 @@ export default function CitiesSection({ canRun }: { canRun: boolean }) {
     toast.success(data?.message ?? "Marked as official.");
     refresh();
     qc.invalidateQueries({ queryKey: ["official-domains"] });
-  };
+   return undefined; };
   const refresh = () => ["city-onboarding", "cities-waiting", "active-boundary-places", "office-sources", "office-changes", "district-batches"].forEach((k) => qc.invalidateQueries({ queryKey: [k] }));
 
   const runNow = async () => {
@@ -96,13 +96,13 @@ export default function CitiesSection({ canRun }: { canRun: boolean }) {
     }
     toast.success(data?.message ?? "Search started.");
     refresh();
-  };
+   return undefined; };
   const again = async (id: string) => {
     const { error } = await db.rpc("city_search_again", { _id: id });
     if (error) return toast.error(error.message);
     toast.success("This city will be searched again. Click Run discovery now to start.");
     refresh();
-  };
+   return undefined; };
 
   const list = cities.data ?? [];
   return (

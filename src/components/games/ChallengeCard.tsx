@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Trophy, ChevronRight, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { countPhrase, COUNT_STEP, type MyChallenge } from "@/hooks/useChallenge";
@@ -57,7 +57,7 @@ export function ChallengeCard({ c }: { c: MyChallenge }) {
       {live && (
         <div className="flex flex-col sm:flex-row gap-2">
           <Button asChild>
-            <Link to={step.to}>{step.text} <ChevronRight className="h-4 w-4 ml-1" /></Link>
+            <Link to={step!.to}>{step!.text} <ChevronRight className="h-4 w-4 ml-1" /></Link>
           </Button>
           <Button asChild variant="outline">
             <Link to={`/app/ask?q=${encodeURIComponent(`How can I help my ZIP in the ${c.title} challenge?`)}`}>

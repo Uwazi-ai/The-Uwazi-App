@@ -3,7 +3,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import './driver-map.css';
 import type {MapCar,MapPin} from './types';
-export function DriverMap({cars,pins=[],now=Date.now(),label='Coordinator car location map',fit=false}:{cars:MapCar[];pins?:MapPin[];now?:number;label?:string;fit?:boolean}){
+export function DriverMap({cars,pins=[],now=Date.now(),label='Coordinator car location map',fit=false}:{cars:MapCar[];pins?:MapPin[] | undefined;now?:number | undefined;label?:string | undefined;fit?:boolean | undefined}){
  const root=useRef<HTMLDivElement>(null),map=useRef<L.Map|null>(null),layer=useRef<L.LayerGroup|null>(null);const [failed,setFailed]=useState(false);const fitted=useRef('');
  useEffect(()=>{if(!root.current)return;const m=L.map(root.current,{scrollWheelZoom:false}).setView([39.08,-94.58],12);map.current=m;layer.current=L.layerGroup().addTo(m);
  const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:19,referrerPolicy:'no-referrer'});tiles.on('tileerror',()=>setFailed(true));tiles.addTo(m);

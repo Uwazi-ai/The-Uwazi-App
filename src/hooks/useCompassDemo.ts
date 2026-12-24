@@ -90,10 +90,10 @@ export function useCompassDemo(slug: string) {
       try { labels = await demoRequest<DemoLabels>("rpc/evaluate_compass_demo", { p_event_slug: slug, p_scores: scores }); }
       catch (error) {
         if (!(error instanceof DemoNetworkError) || !offlineEvent(slug)) throw new Error("Offline event unavailable");
-        labels = offlinePersonaLabels(scores, catalog);
+        labels = offlinePersonaLabels(scores, catalog as unknown as NonNullable<Parameters<typeof offlinePersonaLabels>[1]>);
       }
       if (generation.current !== current) return;
-      const top = catalog.dimensions.filter(d => (scores[d.slug] ?? 0) >= 0.6).sort((a, b) => scores[b.slug] - scores[a.slug]).slice(0, 3).map(d => d.slug);
+      const top = catalog.dimensions.filter(d => (scores[d.slug] ?? 0) >= 0.6).sort((a, b) => scores[b.slug]! - scores[a.slug]!).slice(0, 3).map(d => d.slug);
       setRun(previous => ({ ...previous, stage: "result", result: { scores, labels, top, duration: Math.min(86400, Math.max(0, Math.round((Date.now() - previous.startedAt) / 1000))), id: crypto.randomUUID() } }));
     } catch { setError("We could not finish right now. Your answers are still here."); }
     finally { if (generation.current === current) setFinishing(false); }

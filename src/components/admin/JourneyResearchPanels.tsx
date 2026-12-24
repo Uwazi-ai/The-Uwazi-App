@@ -9,7 +9,7 @@ const STEP_NAMES: Record<string, string> = {
   office_action: "Reach out to an office", my_city: "Explore My City",
 };
 
-function Bar({ label, value, max, note }: { label: string; value: number; max: number; note?: string }) {
+function Bar({ label, value, max, note }: { label: string; value: number; max: number; note?: string | undefined }) {
   const pct = max > 0 ? (value / max) * 100 : 0;
   return (
     <div className="space-y-1">

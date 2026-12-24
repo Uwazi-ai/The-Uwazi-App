@@ -5,14 +5,14 @@ export interface Representative {
   level: 'federal' | 'state' | 'local';
   level_order: number;
   party_color: string;
-  phone?: string;
-  website_url?: string;
-  contact_form_url?: string;
-  twitter?: string;
-  office_address?: string;
-  bioguide_id?: string;
-  photo_url?: string | null;
-  district?: string;
+  phone?: string | undefined;
+  website_url?: string | undefined;
+  contact_form_url?: string | undefined;
+  twitter?: string | undefined;
+  office_address?: string | undefined;
+  bioguide_id?: string | undefined;
+  photo_url?: string | null | undefined;
+  district?: string | undefined;
   data_source: string;
 }
 

@@ -40,9 +40,9 @@ interface SurveyQuestion {
   type: string;
   text: string;
   required: boolean;
-  options?: string[];
-  min?: number;
-  max?: number;
+  options?: string[] | undefined;
+  min?: number | undefined;
+  max?: number | undefined;
 }
 
 interface Survey {
@@ -149,7 +149,7 @@ export default function AdminSurveysPage() {
     const target = idx + dir;
     if (target < 0 || target >= questions.length) return;
     const arr = [...questions];
-    [arr[idx], arr[target]] = [arr[target], arr[idx]];
+    [arr[idx], arr[target]] = [arr[target]!, arr[idx]!];
     setQuestions(arr);
   };
 

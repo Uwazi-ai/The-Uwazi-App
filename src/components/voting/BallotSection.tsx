@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 
 function partyColor(party: string) {
   const p = (party || "").toLowerCase();
@@ -25,7 +25,7 @@ function partyBadge(party: string) {
 interface BallotSectionProps {
   contests: any[];
   isDemo: boolean;
-  electionDate?: string;
+  electionDate?: string | undefined;
 }
 
 export default function BallotSection({ contests, isDemo, electionDate }: BallotSectionProps) {

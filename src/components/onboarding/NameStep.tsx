@@ -5,9 +5,9 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
 interface Props {
-  initial?: string;
+  initial?: string | undefined;
   onSubmit: (fullName: string) => void;
-  loading?: boolean;
+  loading?: boolean | undefined;
 }
 
 export default function NameStep({ initial, onSubmit, loading }: Props) {

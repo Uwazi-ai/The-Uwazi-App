@@ -25,7 +25,7 @@ interface Contact {
   user_id: string;
   display_name: string | null;
   avatar_url: string | null;
-  email?: string;
+  email?: string | undefined;
   phone_number: string | null;
   zip_code: string | null;
   email_opt_in: boolean | null;

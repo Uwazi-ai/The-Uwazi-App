@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { REGISTRATION_DEADLINES } from "@/utils/stateFromZip";
 
 interface RegistrationCheckProps {
-  stateCode?: string | null;
+  stateCode?: string | null | undefined;
 }
 
 export default function RegistrationCheck({ stateCode }: RegistrationCheckProps) {

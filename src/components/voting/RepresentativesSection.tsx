@@ -4,7 +4,7 @@ import { ExternalLink, Phone, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Representative, getRepresentativesForUser } from "@/data/representatives";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 
 function RepCard({ rep, index }: { rep: Representative; index: number }) {
   const [imgError, setImgError] = useState(false);
@@ -191,10 +191,10 @@ function RepsSkeleton() {
 }
 
 interface RepresentativesSectionProps {
-  stateCode?: string | null;
-  zipCode?: string | null;
-  city?: string | null;
-  loading?: boolean;
+  stateCode?: string | null | undefined;
+  zipCode?: string | null | undefined;
+  city?: string | null | undefined;
+  loading?: boolean | undefined;
 }
 
 export default function RepresentativesSection({ stateCode, zipCode, city, loading }: RepresentativesSectionProps) {

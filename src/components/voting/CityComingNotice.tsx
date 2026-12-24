@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { useQuery } from "@tanstack/react-query";
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -18,7 +18,7 @@ export function useMyCityStatus() {
   });
 }
 
-export default function CityComingNotice({ showAsk = true }: { showAsk?: boolean }) {
+export default function CityComingNotice({ showAsk = true }: { showAsk?: boolean | undefined }) {
   const { data } = useMyCityStatus();
   if (!data) return null;
   const city = data.place_name || "your city";

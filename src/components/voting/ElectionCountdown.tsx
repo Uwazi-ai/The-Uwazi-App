@@ -2,14 +2,14 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 
 interface ElectionCountdownProps {
-  electionName?: string;
-  electionDate?: string; // ISO date string
-  city?: string | null;
-  stateCode?: string | null;
-  zipCode?: string | null;
+  electionName?: string | undefined;
+  electionDate?: string | undefined; // ISO date string
+  city?: string | null | undefined;
+  stateCode?: string | null | undefined;
+  zipCode?: string | null | undefined;
 }
 
 export default function ElectionCountdown({

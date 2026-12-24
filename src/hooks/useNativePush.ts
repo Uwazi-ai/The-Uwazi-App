@@ -49,7 +49,7 @@ export function useNativePush() {
         });
 
         PushNotifications.addListener("pushNotificationActionPerformed", (a) => {
-          const url = (a.notification.data as { url?: string })?.url;
+          const url = (a.notification.data as { url?: string | undefined })?.url;
           if (url) window.location.href = url;
         });
       } catch (err) {

@@ -3,7 +3,7 @@ import { useSignedAvatar } from "@/hooks/useSignedAvatar";
 interface AdminAvatarProps {
   src: string | null | undefined;
   fallback: string;
-  className?: string;
+  className?: string | undefined;
 }
 
 /** Resolves stored avatar value (path or URL) to a signed URL. Falls back to initial. */

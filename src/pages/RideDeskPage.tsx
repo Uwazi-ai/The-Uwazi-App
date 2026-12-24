@@ -1,7 +1,7 @@
 import { ElectionDaySettings } from "@/components/rides/desk/ElectionDaySettings";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Navigate } from "react-router-dom";
+import { Navigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -18,7 +18,7 @@ import { AutocabConnection, AutocabBooking, AutocabDetails } from "@/components/
 import { useAutocabPoll } from "@/hooks/useAutocabPoll";
 import { EmailAlerts } from "@/components/rides/desk/EmailAlerts";
 import { DriverTrackingPanel } from "@/components/rides/desk/tracking/DriverTrackingPanel";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { EdayPanel } from "@/components/rides/desk/eday/EdayPanel";
 import { EDAY_FLAG, showPanel, todayCentral } from "@/components/rides/desk/eday/edayLib";
 import {
@@ -266,7 +266,7 @@ function Desk() {
       <Sheet open={!!current} onOpenChange={(o) => !o && setOpenId(null)}>
         <SheetContent side={sheetSide} className={sheetCls}>
           <SheetTitle className="sr-only">Ride details</SheetTitle>
-          {current && <DriverTrackingPanel rideId={current.id} autocab={current.autocab_booking_id && autocabStatuses[current.autocab_booking_id] ? { [current.autocab_booking_id]: autocabStatuses[current.autocab_booking_id] } : {}} />}
+          {current && <DriverTrackingPanel rideId={current.id} autocab={current.autocab_booking_id && autocabStatuses[current.autocab_booking_id] ? { [current.autocab_booking_id]: autocabStatuses[current.autocab_booking_id]! } : {}} />}
           {current && paused.has(current.id) && (
             <p className="mb-3 mt-6 rounded-xl bg-[hsl(var(--rides-amber)/0.15)] p-3 text-sm text-[hsl(var(--rides-amber))]">
               Texts paused. This rider replied STOP. Call them instead. They can reply START to get texts again.
@@ -326,10 +326,10 @@ function Report({ rides, settings, svcDays, unmet }: { rides: Ride[]; settings: 
     ["Turned away when full", sum("turned_away")],
     ["Riders per car", b.trips ? (b.completed / b.trips).toFixed(1) : "None yet"],
     ["Cost per completed ride", b.completed ? dollars(Math.round(b.scheduledCents / b.completed)) : "None yet"],
-    ["Week 1 Oct 20", w20],
-    ["Week 2 Oct 27", w27],
-    ["Week 1 Oct 22", w22],
-    ["Week 2 Oct 29", w29],
+    ["Week 1 Oct 20", w20!],
+    ["Week 2 Oct 27", w27!],
+    ["Week 1 Oct 22", w22!],
+    ["Week 2 Oct 29", w29!],
   ];
   const download = () => {
     const url = URL.createObjectURL(new Blob([reportCsv(rides, rows)], { type: "text/csv" }));
@@ -402,7 +402,7 @@ function BirdEmailTest() {
     setBusy(false);
     if (error || !data || data.error) {
       let msg: string | undefined = data?.error;
-      try { msg = msg ?? (await (error as { context?: Response })?.context?.json())?.error; } catch { /* ignore */ }
+      try { msg = msg ?? (await (error as { context?: Response | undefined })?.context?.json())?.error; } catch { /* ignore */ }
       return setOut(msg ?? "The test email did not send.");
     }
     setOut(`Sent. Id ${data.id}. Status ${data.status}.`);

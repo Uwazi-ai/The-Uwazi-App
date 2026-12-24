@@ -19,7 +19,7 @@ export function parsePrecinct(raw: string | null | undefined): [number, number] 
   if (!raw) return null;
   const nums = String(raw).match(/\d+/g);
   if (!nums || nums.length < 2) return null;
-  return [parseInt(nums[0], 10), parseInt(nums[1], 10)];
+  return [parseInt(nums[0]!, 10), parseInt(nums[1]!, 10)];
 }
 
 /** Look up a Kansas City (KCEB) ward/precinct in the Sept 15, 2026 poll log. */
@@ -79,13 +79,13 @@ export interface BallotContest {
   measure_full_text_url: string | null;
   source_name: string | null;
   source_url: string | null;
-  district_type?: string | null;
-  district_id?: string | null;
-  fiscal_note?: string | null;
-  scope_level?: string | null;
-  scope_counties?: string[] | null;
-  scope_district_type?: string | null;
-  scope_district_id?: string | null;
+  district_type?: string | null | undefined;
+  district_id?: string | null | undefined;
+  fiscal_note?: string | null | undefined;
+  scope_level?: string | null | undefined;
+  scope_counties?: string[] | null | undefined;
+  scope_district_type?: string | null | undefined;
+  scope_district_id?: string | null | undefined;
 }
 
 export interface BallotCandidate {
@@ -197,11 +197,11 @@ export function useVoterPlace(): { place: VoterPlace; countySource: CountySource
   const d: VoterPlace["districts"] = {};
   if (info) { d.state_house = String(info.rep); d.county_leg = String(info.leg); }
   else {
-    if (r.state_house) d.state_house = r.state_house;
-    if (county === "jackson" && r.commission) d.county_leg = r.commission;
+    if (r["state_house"]) d.state_house = r["state_house"];
+    if (county === "jackson" && r["commission"]) d.county_leg = r["commission"];
   }
-  if (r.congressional) d.us_house = r.congressional;
-  if (r.state_senate) d.state_senate = r.state_senate;
+  if (r["congressional"]) d.us_house = r["congressional"];
+  if (r["state_senate"]) d.state_senate = r["state_senate"];
   return { place: { state, county, districts: d }, countySource: source, isLoading: pLoading || (!!profile && dLoading) };
 }
 
@@ -248,7 +248,7 @@ export function useSaveBallotCounty() {
 export function undash(text: string | null | undefined): string {
   return (text ?? "").replace(/\s*\u2014\s*/g, ", ");
 }
-function undashContest<T extends { measure_title?: string | null; office_name?: string | null }>(c: T): T {
+function undashContest<T extends { measure_title?: string | null | undefined; office_name?: string | null | undefined }>(c: T): T {
   return { ...c, measure_title: c.measure_title ? undash(c.measure_title) : c.measure_title, office_name: c.office_name ? undash(c.office_name) : c.office_name };
 }
 
@@ -268,9 +268,9 @@ export function useMyDistricts() {
       const resolved: Record<string, string> = { ...((data?.resolved as any) || {}) };
       const info = lookupPrecinct(precinct);
       if (info) {
-        if (!resolved.state_house) resolved.state_house = String(info.rep);
-        if (!resolved.commission) resolved.commission = String(info.leg);
-        if (!resolved.county) resolved.county = "29095";
+        if (!resolved["state_house"]) resolved["state_house"] = String(info.rep);
+        if (!resolved["commission"]) resolved["commission"] = String(info.leg);
+        if (!resolved["county"]) resolved["county"] = "29095";
       }
       return { resolved, precision: (data?.precision as string) || null };
     },
@@ -281,7 +281,7 @@ export function useMyDistricts() {
 /** This voter's November ballot: verified contests that match their state, county and districts. */
 export function useMyFullBallot(state: string | null | undefined) {
   const r = useScopedContests(state, "my-full-ballot");
-  return { ...r, data: r.data as (BallotContest & { office_name?: string | null; vote_for?: number })[] | undefined };
+  return { ...r, data: r.data as (BallotContest & { office_name?: string | null | undefined; vote_for?: number | undefined })[] | undefined };
 }
 
 export function useBallotCandidates(contestIds: string[]) {
@@ -323,9 +323,9 @@ export function useSaveSelection() {
   return useMutation({
     mutationFn: async (args: {
       contest_id: string;
-      candidate_id?: string | null;
-      measure_vote?: "yes" | "no" | "undecided" | null;
-      party_snapshot?: string | null;
+      candidate_id?: string | null | undefined;
+      measure_vote?: "yes" | "no" | "undecided" | null | undefined;
+      party_snapshot?: string | null | undefined;
     }) => {
       if (!user) throw new Error("Must be signed in");
       const payload: any = {

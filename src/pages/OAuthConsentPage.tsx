@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 
 type AuthDetails = {
-  client?: { name?: string };
-  redirect_url?: string;
-  redirect_to?: string;
+  client?: { name?: string | undefined } | undefined;
+  redirect_url?: string | undefined;
+  redirect_to?: string | undefined;
 };
 
 type OAuthApi = {

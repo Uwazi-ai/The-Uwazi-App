@@ -12,7 +12,7 @@ const r = (o: Partial<Ride>) => ({ id: "a", ride_code: "UZ-1001", ride_day: "202
 describe("ride home ready", () => {
   it("groups same day and voting place, skips one way", () => {
     const b = homeBatches([r({}), r({ id: "b" }), r({ id: "c", round_trip: false })], []);
-    expect(b.length).toBe(1); expect(b[0].rides.length).toBe(2);
+    expect(b.length).toBe(1); expect(b[0]!.rides.length).toBe(2);
   });
   it("clears after ride_home_texted", () => {
     expect(homeBatches([r({})], [{ request_id: "a", event_type: "ride_home_texted", note: null, created_at: "2026-10-22T10:00:00Z" }]).length).toBe(0);

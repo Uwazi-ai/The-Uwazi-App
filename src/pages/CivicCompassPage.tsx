@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "@/lib/router-compat";
 import { Compass, Lock, ArrowLeft, Sparkles, MessageCircle, BookOpen } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -145,7 +145,7 @@ export default function CivicCompassPage() {
   useEffect(() => {
     if (stage !== "done" || !user) return;
     (async () => {
-      const topDim = top[0] ? dims.find((d) => d.slug === top[0].slug) ?? (await db.from("compass_dimensions").select("id, name, slug").eq("slug", top[0].slug).maybeSingle()).data : null;
+      const topDim = top[0] ? dims.find((d) => d.slug === top[0]!.slug) ?? (await db.from("compass_dimensions").select("id, name, slug").eq("slug", top[0].slug).maybeSingle()).data : null;
       const { data: done } = await db.from("user_lesson_progress").select("lesson_id").eq("user_id", user.id).eq("status", "completed");
       const doneIds = new Set((done ?? []).map((d: any) => d.lesson_id));
       if (topDim) {
@@ -160,13 +160,13 @@ export default function CivicCompassPage() {
 
   const answer = (v: number) => {
     const q = questions[idx];
-    const next = { ...answers, [q.id]: v };
+    const next = { ...answers, [q!.id]: v };
     setAnswers(next);
-    const dim = dims.find((d) => d.id === q.dimension_id);
+    const dim = dims.find((d) => d.id === q!.dimension_id);
     setNeedle(dim?.slug ?? null);
     const isLast = idx >= questions.length - 1;
     if (!isLast && (idx + 1) % 4 === 0) {
-      const pool = facts.filter((f) => f.dimension_id === q.dimension_id);
+      const pool = facts.filter((f) => f.dimension_id === q!.dimension_id);
       const pick = (place && pool.find((f) => f.geoid === place)) || pool.find((f) => !f.geoid) || null;
       if (pick) { setTimeout(() => setFact(pick), 250); }
     }
@@ -182,8 +182,8 @@ export default function CivicCompassPage() {
       const scores = scoreAnswers(questions, dims, all);
       const topDims: Top[] = dims
         .filter((d) => (scores[d.slug] ?? 0) >= THRESHOLD)
-        .map((d) => ({ slug: d.slug, name: d.name, score: scores[d.slug] }))
-        .sort((a, b) => b.score - a.score)
+        .map((d) => ({ slug: d.slug, name: d.name, score: scores[d.slug]! }))
+        .sort((a, b) => b.score! - a.score!)
         .slice(0, 3);
 
       const { data: session, error: sErr } = await db
@@ -310,7 +310,7 @@ export default function CivicCompassPage() {
                 {LIKERT.map((o) => (
                   <Button
                     key={o.v}
-                    variant={answers[questions[idx].id] === o.v ? "default" : "outline"}
+                    variant={answers[questions[idx]!.id] === o.v ? "default" : "outline"}
                     className="h-auto py-2 px-1 text-[11px] leading-tight whitespace-normal"
                     onClick={() => answer(o.v)}
                   >
@@ -392,7 +392,7 @@ export default function CivicCompassPage() {
             )}
             <div className="flex flex-wrap justify-center gap-2 pt-2">
               {top.map((t) => (
-                <span key={t.slug} className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary/15 text-foreground text-sm font-medium">{(() => { const M = dimMeta(t.slug); return <M.Icon className="h-3.5 w-3.5" style={{ color: M.color }} />; })()}{t.name}</span>
+                <span key={t.slug} className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary/15 text-foreground text-sm font-medium">{(() => { const M = dimMeta(t.slug); return <M.Icon className="h-3.5 w-3.5" style={{ color: M!.color }} />; })()}{t.name}</span>
               ))}
             </div>
           </div>
@@ -415,7 +415,7 @@ export default function CivicCompassPage() {
           )}
 
           <IdentityCard label={label} persona={persona.persona} streak={persona.streak} scores={finalScores} stage={journeyStage}
-            fallbackTitle={top.length ? `You lead with ${top[0].name}` : "You see many sides"} />
+            fallbackTitle={top.length ? `You lead with ${top[0]!.name}` : "You see many sides"} />
 
           <PeopleInCity />
 

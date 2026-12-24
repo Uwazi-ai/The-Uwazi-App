@@ -109,12 +109,12 @@ describe("groupByScope", () => {
   it("puts statewide races first, then county, then districts, keeping order", () => {
     const g = _gbs([mk("h", "district"), mk("auditor", "statewide"), mk("q1", "county", { scope_counties: ["jackson"] }), mk("a3", "statewide")] as any, "jackson");
     expect(g.map((x) => x.label)).toEqual(["Statewide", "Jackson County", "Your districts"]);
-    expect(g[0].items.map((x: any) => x.id)).toEqual(["auditor", "a3"]);
+    expect(g[0]!.items.map((x: any) => x.id)).toEqual(["auditor", "a3"]);
   });
   it("shows State Auditor under Statewide for another county voter", () => {
     const g = _gbs([mk("auditor", "statewide")] as any, "other");
     expect(g).toHaveLength(1);
-    expect(g[0].label).toBe("Statewide");
+    expect(g[0]!.label).toBe("Statewide");
   });
 });
 

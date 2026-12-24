@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { toast } from "sonner";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { RedemptionCodesSection } from "@/components/admin/RedemptionCodesSection";
 import { AskModelLogSection } from "@/components/admin/AskModelLogSection";
 
@@ -161,10 +161,10 @@ export default function AdminIntelligencePage() {
 
       // Research insights
       const weekAgo = new Date(Date.now() - 7 * 86400000).toISOString();
-      const thisWeekQs = questions.filter(q => q.created_at >= weekAgo);
+      const thisWeekQs = questions.filter(q => q.created_at! >= weekAgo);
       const lastWeekQs = questions.filter(q => {
         const twoWeeksAgo = new Date(Date.now() - 14 * 86400000).toISOString();
-        return q.created_at >= twoWeeksAgo && q.created_at < weekAgo;
+        return q.created_at! >= twoWeeksAgo && q.created_at! < weekAgo;
       });
 
       // Trending topic
@@ -184,7 +184,7 @@ export default function AdminIntelligencePage() {
       questions.forEach(q => {
         if (!q.state_code) return;
         if (!stateMap[q.state_code]) stateMap[q.state_code] = { count: 0, topTopic: "" };
-        stateMap[q.state_code].count++;
+        stateMap[q.state_code]!.count++;
       });
       const topState = Object.entries(stateMap).sort((a, b) => b[1].count - a[1].count)[0];
 

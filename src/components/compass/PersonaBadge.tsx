@@ -44,12 +44,12 @@ function useColors(slug: string, locked: boolean, tone?: string | null) {
 export type BadgeSize = "chip" | "card" | "medallion";
 const PX: Record<BadgeSize, number> = { chip: 40, card: 64, medallion: 88 };
 
-interface Props { slug: string; size?: BadgeSize; locked?: boolean; label?: string; className?: string; tone?: string | null }
+interface Props { slug: string; size?: BadgeSize | undefined; locked?: boolean | undefined; label?: string | undefined; className?: string | undefined; tone?: string | null | undefined }
 
 export function PersonaBadge({ slug, size = "chip", locked = false, label, className, tone }: Props) {
   const { color, bg } = useColors(slug, locked, tone);
   const px = PX[size];
-  const path = PERSONA_PATHS[slug] ?? PERSONA_PATHS.steward;
+  const path = PERSONA_PATHS[slug] ?? PERSONA_PATHS["steward"];
   const c = px / 2;
   const a11y = label ?? `${slug} badge${locked ? ", not earned yet" : ""}`;
 

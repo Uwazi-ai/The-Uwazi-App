@@ -273,7 +273,7 @@ function OverviewTab({
   );
 }
 
-function StatCard({ label, value, accent, ring }: { label: string; value: string | number; accent?: string; ring?: number }) {
+function StatCard({ label, value, accent, ring }: { label: string; value: string | number; accent?: string | undefined; ring?: number | undefined }) {
   return (
     <Card className={`${glass} p-5`}>
       <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">{label}</p>
@@ -354,7 +354,7 @@ function TasksTab({ tasks, onChange }: { tasks: SecurityTask[]; onChange: () => 
           <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground px-1">
             {PHASE_LABELS[phase as Phase] ?? phase}
           </h3>
-          {grouped[phase].map(t => (
+          {grouped[phase]!.map(t => (
             <TaskRow key={t.id} task={t} onChange={onChange} />
           ))}
         </div>
@@ -447,7 +447,7 @@ function AddTaskDialog({ onSaved }: { onSaved: () => void }) {
     setOpen(false);
     setForm({ title: "", description: "", phase: "P0", category: "AppSec", status: "not_started", owner: "", due_date: "", notes: "" });
     onSaved();
-  };
+   return undefined; };
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
@@ -486,7 +486,7 @@ function AddTaskDialog({ onSaved }: { onSaved: () => void }) {
 /* ---------------- Incidents ---------------- */
 async function notifyIncident(
   action: "logged" | "contained" | "resolved",
-  i: { title: string; severity: string; status: string; description?: string | null; detected_at?: string; resolved_at?: string | null },
+  i: { title: string; severity: string; status: string; description?: string | null | undefined; detected_at?: string | undefined; resolved_at?: string | null | undefined },
 ) {
   try {
     await supabase.functions.invoke("notify-security-incident", {
@@ -597,7 +597,7 @@ function LogIncidentDialog({ onSaved }: { onSaved: () => void }) {
     setOpen(false);
     setForm({ title: "", severity: "medium", description: "" });
     onSaved();
-  };
+   return undefined; };
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>

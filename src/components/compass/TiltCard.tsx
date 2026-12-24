@@ -1,6 +1,6 @@
 import { forwardRef, useRef, type ReactNode, type CSSProperties } from "react";
 
-interface Props { children: ReactNode; className?: string; style?: CSSProperties; enabled?: boolean; "data-testid"?: string }
+interface Props { children: ReactNode; className?: string | undefined; style?: CSSProperties | undefined; enabled?: boolean | undefined; "data-testid"?: string | undefined }
 
 /**
  * Tilts toward the pointer, up to 14 degrees on Y and 11 on X, with a holographic foil layer.

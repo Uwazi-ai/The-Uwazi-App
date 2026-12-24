@@ -12,7 +12,7 @@ export function dayLabel(day: string) {
 }
 export function timeLabel(time: string) {
   const [h, m] = time.split(':').map(Number);
-  return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
+  return `${h! % 12 || 12}:${String(m).padStart(2, '0')} ${h! >= 12 ? 'PM' : 'AM'}`;
 }
 export function rideAlertData(ride: AlertRide, place: string | null, seats: number, capacity: number, includeContact: boolean) {
   const needsPlace = ride.needs_destination || !place;

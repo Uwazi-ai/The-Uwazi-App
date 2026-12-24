@@ -7,7 +7,7 @@ import { toast } from "sonner";
 
 const db = supabase as any;
 
-export function CompassFactsAdmin({ onDirtyChange }: { onDirtyChange?: (dirty: boolean) => void } = {}) {
+export function CompassFactsAdmin({ onDirtyChange }: { onDirtyChange?: ((dirty: boolean) => void) | undefined } = {}) {
   const [dims, setDims] = useState<{ id: string; name: string }[]>([]);
   const [facts, setFacts] = useState<any[]>([]);
   const [dim, setDim] = useState("");
@@ -37,7 +37,7 @@ export function CompassFactsAdmin({ onDirtyChange }: { onDirtyChange?: (dirty: b
     toast.success("Fact saved.");
     setText(""); setUrl(""); setGeoid(""); setDim("");
     load();
-  };
+   return undefined; };
 
   const toggle = async (id: string, active: boolean) => {
     await db.from("compass_facts").update({ active: !active }).eq("id", id);

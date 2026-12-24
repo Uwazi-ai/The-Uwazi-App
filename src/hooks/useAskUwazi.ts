@@ -177,12 +177,12 @@ export function useAskUwaziSession() {
     if (sessionId) {
       await supabase
         .from("ask_uwazi_sessions")
-        .update({ messages: msgs as unknown as Json, updated_at: new Date().toISOString() })
+        .update({ messages: msgs as unknown as NonNullable<Json>, updated_at: new Date().toISOString() })
         .eq("id", sessionId);
     } else {
       const { data } = await supabase
         .from("ask_uwazi_sessions")
-        .insert({ user_id: user.id, messages: msgs as unknown as Json, zip_code: zipCode })
+        .insert({ user_id: user.id, messages: msgs as unknown as NonNullable<Json>, zip_code: zipCode })
         .select("id")
         .single();
       if (data) setSessionId(data.id);

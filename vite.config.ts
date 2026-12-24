@@ -1,57 +1,22 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react-swc";
-import path from "path";
-import { VitePWA } from "vite-plugin-pwa";
-import { componentTagger } from "lovable-tagger";
+// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
+// or the app will break with duplicate plugins:
+//   - TanStack devtools (dev-only, first), tanstackStart, viteReact, tailwindcss, tsConfigPaths,
+//     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
+//     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
+// Never set ssr.external or resolve.external: the Worker has no runtime module resolution, so
+// the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
+// hosting already compresses at the edge.
+// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
+import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/supabase/vite";
-// Workbox serializes these callbacks into the worker global context.
-declare const self: { location: { origin: string } };
 
-// https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  server: {
-    host: "::",
-    port: 8080,
-    hmr: {
-      overlay: false,
-    },
+export default defineConfig({
+  tanstackStart: {
+    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
+    // nitro/vite builds from this
+    server: { entry: "server" },
   },
-  plugins: [
-    react(),
-    {
-      name: "single-kiosk-worker-registrar",
-      transformIndexHtml: (html: string) => html.replace(/<script>\s*if \('serviceWorker' in navigator\)[\s\S]*?<\/script>/, ""),
-    },
-    mode === "development" && componentTagger(),
-    VitePWA({
-      strategies: "generateSW", filename: "sw.js", manifest: false,
-      injectRegister: null, registerType: "autoUpdate", devOptions: { enabled: false },
-      includeAssets: ["fonts/*"],
-      workbox: {
-        cacheId: "uwazi-compass-kiosk", cleanupOutdatedCaches: true,
-        skipWaiting: true, clientsClaim: true,
-        globPatterns: ["**/*.{js,css,png,svg,woff,woff2,ttf,otf}", "index.html"],
-        maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
-        navigateFallback: undefined,
-        runtimeCaching: [{
-          urlPattern: ({ request, url }) => request.mode === "navigate" && url.origin === self.location.origin && /^\/compass\/(demo|persona)\//.test(url.pathname),
-          handler: "NetworkFirst",
-          options: { cacheName: "uwazi-compass-kiosk-pages", networkTimeoutSeconds: 3, expiration: { maxEntries: 30, maxAgeSeconds: 7 * 86400 }, precacheFallback: { fallbackURL: "index.html" } },
-        }, {
-          urlPattern: ({ url }) => url.origin === self.location.origin && /^\/assets\/.*-[\w-]+\.(js|css|png|svg|woff2?)$/.test(url.pathname),
-          handler: "CacheFirst", options: { cacheName: "uwazi-compass-kiosk-assets", expiration: { maxEntries: 150, maxAgeSeconds: 7 * 86400 } },
-        }],
-      },
-    }),
-    mcpPlugin(),
-  ].filter(Boolean),
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
-    dedupe: ["react", "react-dom", "react/jsx-runtime", "react/jsx-dev-runtime", "@tanstack/react-query", "@tanstack/query-core"],
+  vite: {
+    plugins: [mcpPlugin()],
   },
-  build: {
-    target: "es2015",
-  },
-}));
+});

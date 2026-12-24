@@ -63,7 +63,7 @@ export function tripGroups(rides: Ride[]): Group[] {
   const groups = [...map.values()];
   groups.forEach((g) => {
     const known = g.stops.filter((x) => x.id);
-    g.destId = known.length === g.stops.length && known.length === 1 ? known[0].id : null;
+    g.destId = known.length === g.stops.length && known.length === 1 ? known[0]!.id : null;
     g.destName = g.stops.map((x) => x.name).join(", ");
   });
   return groups.sort((a, b) => `${a.day}${a.time}`.localeCompare(`${b.day}${b.time}`));

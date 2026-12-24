@@ -1,7 +1,8 @@
 import React from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter, useLocation } from "react-router-dom";
+import { cleanup, fireEvent, screen, waitFor } from "@testing-library/react";
+import { useLocation } from "@/lib/router-compat";
+import { renderAt } from "@/test/memory-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 const refetch = vi.fn().mockResolvedValue({});
@@ -24,7 +25,7 @@ import AdminOverviewPage, { resolveOverviewSelection } from "../AdminOverviewPag
 
 function Location() { const location = useLocation(); return <output data-testid="url">{location.search}</output>; }
 function setup(url = "/app/admin") {
-  return render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={[url]}><AdminOverviewPage /><Location /></MemoryRouter></QueryClientProvider>);
+  return renderAt(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><AdminOverviewPage /><Location /></QueryClientProvider>, url);
 }
 afterEach(() => { cleanup(); vi.restoreAllMocks(); refetch.mockClear(); });
 
@@ -33,8 +34,8 @@ describe("Admin overview", () => {
     expect(resolveOverviewSelection(new URLSearchParams("tab=unknown&tool=anything"))).toEqual({ tab: "people", tool: "signups" });
     expect(resolveOverviewSelection(new URLSearchParams("tab=content&tool=scores"))).toEqual({ tab: "content", tool: "personas" });
   });
-  it("puts analytics before tools and mounts only the default panel", () => {
-    setup();
+  it("puts analytics before tools and mounts only the default panel", async () => {
+    await setup();
     expect(screen.getByRole("region", { name: "Overview analytics" }).compareDocumentPosition(screen.getByRole("region", { name: "Admin tools" })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByText("Signups panel")).toBeInTheDocument();
     expect(screen.queryByText("Journey panel")).not.toBeInTheDocument();
@@ -42,7 +43,7 @@ describe("Admin overview", () => {
     expect(screen.getByRole("link", { name: "Open full analytics" })).toHaveAttribute("href", "/app/admin/analytics");
   });
   it("opens deep-linked tools and updates the URL when another tool is selected", async () => {
-    setup("/app/admin?tab=platform&tool=actions");
+    await setup("/app/admin?tab=platform&tool=actions");
     expect(screen.getByText("Actions panel")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Platform health" }));
     await waitFor(() => expect(screen.getByText("Health panel")).toBeInTheDocument());
@@ -50,7 +51,7 @@ describe("Admin overview", () => {
     expect(screen.queryByText("Actions panel")).not.toBeInTheDocument();
   });
   it("retains dirty drafts when leaving is declined and switches when accepted", async () => {
-    setup("/app/admin?tab=content&tool=personas");
+    await setup("/app/admin?tab=content&tool=personas");
     fireEvent.change(screen.getByRole("textbox", { name: "Draft" }), { target: { value: "Unsaved" } });
     const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
     fireEvent.click(screen.getByRole("button", { name: "Compass facts" }));
@@ -61,7 +62,7 @@ describe("Admin overview", () => {
     await waitFor(() => expect(screen.getByText("Facts panel")).toBeInTheDocument());
   });
   it("refreshes analytics instead of advancing a timer", async () => {
-    setup();
+    await setup();
     fireEvent.click(screen.getByRole("button", { name: "Refresh" }));
     await waitFor(() => expect(refetch).toHaveBeenCalledTimes(2));
     expect(screen.getByText(/Analytics updated/)).toHaveTextContent(new Date(1000).toLocaleTimeString());

@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { riderEmailSchema } from '@/lib/riderEmail';
-export function RightsEmailAction({hasEmail,onEmail}:{hasEmail?:boolean;onEmail?:(attempt:string,email?:string)=>Promise<string>}) {
+export function RightsEmailAction({hasEmail,onEmail}:{hasEmail?:boolean | undefined;onEmail?:((attempt:string,email?:string)=>Promise<string>) | undefined}) {
  const [open,setOpen]=useState(false),[email,setEmail]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
  const attempt=useRef<string|null>(null);
  if(!onEmail)return null;

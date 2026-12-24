@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Card } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 
 /** Research panel: answers per survey and the share of people who answered. */
-export function ResearchSurveysPanel({ showLink = false }: { showLink?: boolean }) {
+export function ResearchSurveysPanel({ showLink = false }: { showLink?: boolean | undefined }) {
   const { data = [], isLoading, isError } = useQuery({
     queryKey: ["research-survey-stats"],
     queryFn: async () => { const { data, error } = await (supabase as any).rpc("research_survey_stats"); if (error) throw error; return data ?? []; },

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useEpisodeVideoUrl } from "@/hooks/useEpisodeVideoUrl";
 
-export type LibraryVideo = { id: string; title: string; description: string; tag: string; length_seconds: number; url: string; poster_url: string; dimension_slug: string | null; placement: "home_row" | "welcome" | "both"; sort_order: number; active: boolean; created_at: string; episode_id?: string | null; is_free?: boolean };
+export type LibraryVideo = { id: string; title: string; description: string; tag: string; length_seconds: number; url: string; poster_url: string; dimension_slug: string | null; placement: "home_row" | "welcome" | "both"; sort_order: number; active: boolean; created_at: string; episode_id?: string | null | undefined; is_free?: boolean | undefined };
 export const VIDEO_BUCKET = "home-video-media";
 
 export type EpisodeRow = { id: string; title: string; description: string | null; topic: string; video_url: string | null; is_free: boolean; sort_order: number | null; created_at: string };
@@ -32,7 +32,7 @@ export async function mediaUrl(value: string): Promise<string> {
   const marker = `/storage/v1/object/public/${VIDEO_BUCKET}/`;
   const index = value.indexOf(marker);
   if (index < 0) return value;
-  const path = decodeURIComponent(value.slice(index + marker.length).split("?")[0]);
+  const path = decodeURIComponent(value.slice(index + marker.length).split("?")[0]!);
   const { data, error } = await supabase.storage.from(VIDEO_BUCKET).createSignedUrl(path, 3600);
   if (error || !data?.signedUrl) throw new Error("This video is not available right now.");
   return data.signedUrl;

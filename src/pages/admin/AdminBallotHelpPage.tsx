@@ -11,7 +11,7 @@ import { stateName } from "@/lib/usStates";
 
 const db = supabase as any;
 type Req = { id: string; state_code: string; city_or_zip: string; has_address: boolean; status: string; answered_note: string | null; answered_at: string | null; created_at: string };
-type Link = { state_code: string; state_name: string; website_url: string | null; check_url: string | null; sample_ballot_url: string | null; phone: string | null; phone_verified?: boolean; notes: string | null; verified_at: string | null };
+type Link = { state_code: string; state_name: string; website_url: string | null; check_url: string | null; sample_ballot_url: string | null; phone: string | null; phone_verified?: boolean | undefined; notes: string | null; verified_at: string | null };
 
 function RequestRow({ r, onDone }: { r: Req; onDone: () => void }) {
   const [shown, setShown] = useState<{ street_address: string | null; reply_email: string } | null>(null);
@@ -20,12 +20,12 @@ function RequestRow({ r, onDone }: { r: Req; onDone: () => void }) {
     const { data, error } = await db.rpc("admin_reveal_ballot_help", { _id: r.id });
     if (error) return toast.error("Could not reveal.");
     setShown(data?.[0] ?? null);
-  };
+   return undefined; };
   const answer = async () => {
     const { error } = await db.rpc("admin_answer_ballot_help", { _id: r.id, _note: note.trim() });
     if (error) return toast.error("Could not save.");
     toast.success("Marked answered."); onDone();
-  };
+   return undefined; };
   return (
     <Card className="p-4 space-y-2">
       <div className="flex flex-wrap items-center gap-2">
@@ -62,7 +62,7 @@ function LinkRow({ l, onSaved }: { l: Link; onSaved: () => void }) {
     }).eq("state_code", l.state_code);
     if (error) return toast.error("Could not save.");
     toast.success("Saved."); setEdit(false); onSaved();
-  };
+   return undefined; };
   const a = (u: string | null, label: string) => u ? <a href={u} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary underline">{label}<ExternalLink className="h-3 w-3" /></a> : <span className="text-muted-foreground">No {label.toLowerCase()}</span>;
   return (
     <Card className="p-3 text-sm space-y-2">

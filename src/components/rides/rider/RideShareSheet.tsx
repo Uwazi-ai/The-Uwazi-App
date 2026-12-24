@@ -5,7 +5,7 @@ import { RIDE_LINE, RIDE_PUBLIC_URL } from '@/lib/rideExperience';
 import { RideStageSheet } from './RideStageSheet';
 import { RideCompletionCard } from './RideCompletionCard';
 import { shareRideCard } from './rideSharing';
-export function RideShareSheet({ open, onClose, completed, demo = false }: { open: boolean; onClose: () => void; completed: boolean; demo?: boolean }) {
+export function RideShareSheet({ open, onClose, completed, demo = false }: { open: boolean; onClose: () => void; completed: boolean; demo?: boolean | undefined }) {
  const [message, setMessage] = useState('');
  const text = completed ? `I rode to the polls with UWAZI. Ride line: ${RIDE_LINE}` : `Free rides for voters who live in Kansas City, in Jackson County. Call ${RIDE_LINE}.`;
  const download = async () => { await shareRideCard(); };

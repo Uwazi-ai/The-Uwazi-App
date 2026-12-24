@@ -134,14 +134,14 @@ export default function AdminChallengesPage() {
     toast.success("Challenge saved.");
     setForm({ ...form, title: "", description: "", ends_at: "", badge_id: "" });
     load();
-  };
+   return undefined; };
 
   const save = async (c: Challenge, patch: Partial<Challenge>) => {
     const { error } = await db.from("challenges").update(patch).eq("id", c.id);
     if (error) return toast.error("We could not save that change. Try again.");
     toast.success("Saved.");
     load();
-  };
+   return undefined; };
 
   const end = async (c: Challenge) => {
     const zip = window.prompt("Which ZIP won? Type the ZIP code from the board.");
@@ -150,7 +150,7 @@ export default function AdminChallengesPage() {
     if (error) return toast.error("We could not end that challenge. Try again.");
     toast.success(`Challenge ended. ${data?.winners ?? 0} people earned the winner badge.`);
     load();
-  };
+   return undefined; };
 
   return (
     <div className="max-w-4xl mx-auto px-4 md:px-8 py-6 pb-24 md:pb-8 space-y-6 overflow-x-hidden">

@@ -2,7 +2,7 @@ import { Car } from "lucide-react";
 import { ridesAreLive } from "@/lib/ridesLive";
 import { useState } from "react";
 import { useFeatures, type FeatureKey } from "@/lib/features";
-import { NavLink } from "react-router-dom";
+import { NavLink } from "@/lib/router-compat";
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Building2, ChevronRight, Compass, HelpCircle, LogIn, Menu } from "lucide-react";
@@ -23,7 +23,7 @@ const navItems = [
   { to: "/app/ask", icon: AskUwaziIcon, label: "Ask" },
 ];
 
-type DrawerItem = { to: string; icon: any; label: string; premium?: boolean; flag?: FeatureKey; rides?: boolean };
+type DrawerItem = { to: string; icon: any; label: string; premium?: boolean | undefined; flag?: FeatureKey | undefined; rides?: boolean | undefined };
 const drawerItems: DrawerItem[] = [
   { to: "/app/compass", icon: Compass, label: "Civic Compass" },
   { to: "/app/progress", icon: ProgressIcon, label: "Progress" },

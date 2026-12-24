@@ -1,5 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
-export type AutocabStatus = { status?: string; estimatedPickup?: string | null; driver?: string | null; vehicle?: string | null; position?: { lat: number; lon: number } | null; trackingLink?: string | null; error?: string | null; updatedAt?: string };
+export type AutocabStatus = { status?: string | undefined; estimatedPickup?: string | null | undefined; driver?: string | null | undefined; vehicle?: string | null | undefined; position?: { lat: number; lon: number } | null | undefined; trackingLink?: string | null | undefined; error?: string | null | undefined; updatedAt?: string | undefined };
 export async function autocabCall(body: Record<string, unknown>) {
   const { data, error } = await supabase.functions.invoke('autocab-book', { body });
   if (error) {

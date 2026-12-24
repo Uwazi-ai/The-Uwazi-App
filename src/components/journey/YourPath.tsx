@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { BookOpen, ChevronRight, Clock } from "lucide-react";
 import { pathLessons, type MyPath, type LessonBrief } from "@/hooks/useJourney";
 import { WhyAmISeeing } from "@/components/journey/WhyAmISeeing";
@@ -15,7 +15,7 @@ const SLOT_RULE: Record<string, (l: LessonBrief) => string> = {
   stage: () => "This is the next lesson for your stage. Everyone at your stage sees it.",
 };
 
-export function YourPath({ path, onOpen, compact, onChanged }: { path: MyPath | null; onOpen?: (id: string) => void; compact?: boolean; onChanged?: () => void }) {
+export function YourPath({ path, onOpen, compact, onChanged }: { path: MyPath | null; onOpen?: ((id: string) => void) | undefined; compact?: boolean | undefined; onChanged?: (() => void) | undefined }) {
   const items = pathLessons(path);
   if (!items.length) return null;
   const shown = compact ? items.slice(0, 1) : items;
@@ -34,7 +34,7 @@ export function YourPath({ path, onOpen, compact, onChanged }: { path: MyPath | 
         {shown.map(({ slot, lesson }) => {
           const inner = (
             <div className="h-full text-left bg-card rounded-xl border border-border hover:border-primary/40 transition-colors p-4 flex flex-col gap-2">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">{SLOT_TITLE[slot](lesson)}</p>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">{SLOT_TITLE[slot]!(lesson)}</p>
               <p className="font-semibold text-foreground leading-snug flex-1">{lesson.title}</p>
               <div className="flex items-center justify-between text-xs text-muted-foreground">
                 <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> About {lesson.minutes || 3} minutes</span>
@@ -49,7 +49,7 @@ export function YourPath({ path, onOpen, compact, onChanged }: { path: MyPath | 
               ) : (
                 <Link to={`/app/learn?lesson=${lesson.id}`} className="block flex-1" data-slot={slot}>{inner}</Link>
               )}
-              {path?.personalization && <WhyAmISeeing rule={SLOT_RULE[slot](lesson)} onChanged={onChanged} className="px-1" />}
+              {path?.personalization && <WhyAmISeeing rule={SLOT_RULE[slot]!(lesson)} onChanged={onChanged} className="px-1" />}
             </div>
           );
         })}

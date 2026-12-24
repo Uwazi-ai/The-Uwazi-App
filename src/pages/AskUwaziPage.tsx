@@ -18,7 +18,7 @@ import remarkGfm from "remark-gfm";
 import { useAskUwaziContext, getSuggestedPrompts, useAskUwaziSession, type ChatSession } from "@/hooks/useAskUwazi";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "@/lib/router-compat";
 import { useMyJourney } from "@/hooks/useJourney";
 import { WhyAmISeeing } from "@/components/journey/WhyAmISeeing";
 import { useProfile } from "@/contexts/ProfileContext";
@@ -40,10 +40,10 @@ interface Message {
   id: string;
   role: "user" | "assistant";
   content: string;
-  saved?: boolean;
-  sources?: Source[];
-  didSearch?: boolean;
-  nudge?: { lesson_id: string; title: string } | null;
+  saved?: boolean | undefined;
+  sources?: Source[] | undefined;
+  didSearch?: boolean | undefined;
+  nudge?: { lesson_id: string; title: string } | null | undefined;
 }
 
 
@@ -77,17 +77,17 @@ function groupChatsByDate(chats: ChatSession[]): { label: string; chats: ChatSes
     else if (differenceInDays(new Date(), d) <= 7) label = "This Week";
     else label = "Older";
     if (!groups[label]) { groups[label] = []; order.push(label); }
-    groups[label].push(chat);
+    groups[label]!.push(chat);
   }
-  return order.map((label) => ({ label, chats: groups[label] }));
+  return order.map((label) => ({ label, chats: groups[label]! }));
 }
 
 async function streamChat({ messages, onDelta, onDone, onError, promptId, sessionId }: {
-  promptId?: string | null;
-  sessionId?: string;
+  promptId?: string | null | undefined;
+  sessionId?: string | undefined;
   messages: { role: string; content: string }[];
   onDelta: (text: string) => void;
-  onDone: (meta: { sources: Source[]; didSearch: boolean; nudge?: { lesson_id: string; title: string } | null }) => void;
+  onDone: (meta: { sources: Source[]; didSearch: boolean; nudge?: { lesson_id: string; title: string } | null | undefined }) => void;
   onError: (msg: string) => void;
 }) {
   const history = messages.slice(0, -1).map((m) => ({ role: m.role, content: m.content }));
@@ -108,10 +108,10 @@ async function streamChat({ messages, onDelta, onDone, onError, promptId, sessio
     }
 
     const data = response.data as {
-      reply?: string;
-      citations?: { title?: string; url?: string }[];
-      tools_used?: string[];
-      lesson_nudge?: { lesson_id: string; title: string } | null;
+      reply?: string | undefined;
+      citations?: { title?: string | undefined; url?: string | undefined }[] | undefined;
+      tools_used?: string[] | undefined;
+      lesson_nudge?: { lesson_id: string; title: string } | null | undefined;
     } | null;
 
     const reply = data?.reply;
@@ -139,7 +139,7 @@ const FOLLOWUPS_REGEX = /<followups>([\s\S]*?)<\/followups>\s*$/i;
 function extractFollowups(content: string): { clean: string; pills: string[] } {
   const match = content.match(FOLLOWUPS_REGEX);
   if (!match) return { clean: content, pills: [] };
-  const pills = match[1]
+  const pills = match[1]!
     .split("|")
     .map((s) => s.trim())
     .filter((s) => s.length > 0 && s.length < 80)
@@ -184,7 +184,7 @@ const STATE_NAMES: Record<string, string> = {
   VT: "Vermont", WA: "Washington", WI: "Wisconsin", WV: "West Virginia", WY: "Wyoming",
 };
 
-const SearchingIndicator = ({ query }: { query?: string }) => (
+const SearchingIndicator = ({ query }: { query?: string | undefined }) => (
   <motion.div
     initial={{ opacity: 0, y: 8 }}
     animate={{ opacity: 1, y: 0 }}
@@ -820,7 +820,7 @@ export default function AskUwaziPage() {
                 transition={{ delay: 0.3, duration: 0.5 }} className="mt-5 w-full max-w-lg px-4">
                 <div className="grid grid-cols-2 gap-2 sm:gap-3">
                   {(askPersona?.suggested_prompts?.length ? [
-                    ...askPersona.suggested_prompts.slice(0, 3).map((q, i) => ({ icon: [Landmark, FileText, CalendarDays][i], title: q, sub: `For ${shortName(askPersona)}s like you`, prompt: q })),
+                    ...askPersona.suggested_prompts.slice(0, 3).map((q, i) => ({ icon: [Landmark, FileText, CalendarDays][i]!, title: q, sub: `For ${shortName(askPersona)}s like you`, prompt: q })),
                     ctx.ballotCovered
                       ? { icon: Vote, title: "What's on my ballot?", sub: "See your local races", prompt: suggestedPrompts[0] || "What's on my ballot?" }
                       : { icon: Landmark, title: "Who represents me?", sub: "Find your officials", prompt: "Who represents me?" },
@@ -1088,13 +1088,12 @@ export default function AskUwaziPage() {
                   <textarea ref={inputRef} rows={1} value={input}
                     onChange={(e) => setInput(e.target.value)} onKeyDown={handleKeyDown}
                     placeholder={isStreaming ? "Uwazi is typing…" : "Ask about elections, legislation, your rights..."}
-                    className="flex-1 bg-transparent text-foreground placeholder:text-muted-foreground/50 outline-none min-w-0 resize-none leading-relaxed disabled:cursor-not-allowed"
+                    className="flex-1 bg-transparent text-foreground placeholder:text-muted-foreground/50 outline-hidden min-w-0 resize-none leading-relaxed disabled:cursor-not-allowed"
                     style={{ maxHeight: "120px", fontSize: "16px" }}
                     disabled={isStreaming}
                     aria-busy={isStreaming} />
                   <motion.button type="submit" disabled={!input.trim() || isStreaming}
-                    whileHover={isStreaming ? undefined : { scale: 1.08 }}
-                    whileTap={isStreaming ? undefined : { scale: 0.92 }}
+                    {...(isStreaming ? {} : { whileHover: { scale: 1.08 }, whileTap: { scale: 0.92 } })}
                     aria-label={isStreaming ? "Uwazi is typing" : "Send message"}
                     title={isStreaming ? "Wait for Uwazi to finish…" : "Send"}
                     className={`h-9 w-9 sm:h-10 sm:w-10 rounded-full shrink-0 flex items-center justify-center transition-all disabled:opacity-60 disabled:cursor-not-allowed ${

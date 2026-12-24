@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 
 interface ScrollRevealOptions {
-  threshold?: number;
-  rootMargin?: string;
-  once?: boolean;
+  threshold?: number | undefined;
+  rootMargin?: string | undefined;
+  once?: boolean | undefined;
 }
 
 /**
@@ -23,7 +23,7 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry!.isIntersecting) {
           setIsVisible(true);
           if (once) observer.unobserve(el);
         }
@@ -43,7 +43,7 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(
  * Usage: <div ref={ref} className={revealClass} />
  */
 export function useRevealClass<T extends HTMLElement = HTMLDivElement>(
-  options: ScrollRevealOptions & { delay?: number } = {}
+  options: ScrollRevealOptions & { delay?: number | undefined } = {}
 ) {
   const { delay = 0, ...rest } = options;
   const { ref, isVisible } = useScrollReveal<T>(rest);

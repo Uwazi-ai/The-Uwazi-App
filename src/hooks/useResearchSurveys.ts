@@ -3,7 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 
 export type QType = "single_choice" | "multi_choice" | "scale" | "short_text";
-export interface SurveyQuestion { id: string; prompt: string; type: QType; options?: string[] }
+export interface SurveyQuestion { id: string; prompt: string; type: QType; options?: string[] | undefined }
 export interface ResearchSurvey { id: string; title: string; intro: string | null; questions: SurveyQuestion[]; ends_at: string | null }
 
 export const Q_TYPE_LABEL: Record<QType, string> = {

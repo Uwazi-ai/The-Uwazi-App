@@ -36,7 +36,7 @@ export default function VoterActionSummary() {
   if (upcoming.length === 0) return null;
   const election = upcoming[0];
 
-  const deadlines = election.registrationDeadlines;
+  const deadlines = election!.registrationDeadlines;
   const hasDeadlines = deadlines && (deadlines.online || deadlines.byMail || deadlines.inPerson);
 
   const formatDate = (d?: string | null) => {
@@ -62,10 +62,10 @@ export default function VoterActionSummary() {
     >
       <div>
         <p className="eyebrow text-muted-foreground mb-1">YOUR NEXT ELECTION</p>
-        <h3 className="font-heading text-lg text-foreground">{election.name}</h3>
+        <h3 className="font-heading text-lg text-foreground">{election!.name}</h3>
         <p className="text-sm text-muted-foreground flex items-center gap-1.5">
           <Calendar className="h-3.5 w-3.5" />
-          {formatDate(election.date)}
+          {formatDate(election!.date)}
         </p>
       </div>
 
@@ -91,31 +91,31 @@ export default function VoterActionSummary() {
 
       {/* Quick Actions */}
       <div className="flex flex-col sm:flex-row gap-2">
-        {election.checkRegistrationUrl && (
+        {election!.checkRegistrationUrl && (
           <Button
             size="sm"
             className="gap-1.5 bg-primary text-primary-foreground"
-            onClick={() => window.open(election.checkRegistrationUrl, "_blank")}
+            onClick={() => window.open(election!.checkRegistrationUrl, "_blank")}
           >
             ✅ Check Registration <ExternalLink className="h-3 w-3" />
           </Button>
         )}
-        {election.registrationUrl && (
+        {election!.registrationUrl && (
           <Button
             size="sm"
             variant="outline"
             className="gap-1.5 border-primary/30 text-primary"
-            onClick={() => window.open(election.registrationUrl, "_blank")}
+            onClick={() => window.open(election!.registrationUrl, "_blank")}
           >
             Register to Vote → <ExternalLink className="h-3 w-3" />
           </Button>
         )}
-        {election.pollingLocationUrl && (
+        {election!.pollingLocationUrl && (
           <Button
             size="sm"
             variant="outline"
             className="gap-1.5 border-border text-foreground"
-            onClick={() => window.open(election.pollingLocationUrl, "_blank")}
+            onClick={() => window.open(election!.pollingLocationUrl, "_blank")}
           >
             📍 Find Polling Place <ExternalLink className="h-3 w-3" />
           </Button>

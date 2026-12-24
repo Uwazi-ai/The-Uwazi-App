@@ -29,7 +29,7 @@ function Row({ p, onSaved, onDirty }: { p: Persona; onSaved: () => void; onDirty
     toast.success(`${f.name} saved.`);
     void loadPersonas(true);
     onSaved();
-  };
+   return undefined; };
 
   return (
     <div className="space-y-2 border-t border-border pt-4 first:border-0 first:pt-0" data-testid={`persona-edit-${p.slug}`}>
@@ -64,7 +64,7 @@ function Row({ p, onSaved, onDirty }: { p: Persona; onSaved: () => void; onDirty
   );
 }
 
-export function PersonaCopyAdmin({ onDirtyChange }: { onDirtyChange?: (dirty: boolean) => void } = {}) {
+export function PersonaCopyAdmin({ onDirtyChange }: { onDirtyChange?: ((dirty: boolean) => void) | undefined } = {}) {
   const [list, setList] = useState<Persona[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);

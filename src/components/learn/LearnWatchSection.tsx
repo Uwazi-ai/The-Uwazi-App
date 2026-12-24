@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { WatchAndLearn, type HomeVideo } from "@/components/home/HomeVideos";
@@ -24,7 +24,7 @@ export function LearnWatchSection() {
       ]);
       if (cancelled) return;
       const freeSet = new Set<string>(((freeRes.data ?? []) as any[]).map((r) => (typeof r === "string" ? r : r?.id ?? r?.free_episode_ids)));
-      setVideos(((shows.data ?? []) as (EpisodeRow & { playable?: boolean })[])
+      setVideos(((shows.data ?? []) as (EpisodeRow & { playable?: boolean | undefined })[])
         .filter((e) => e.video_url && (e.playable || plusRes.data === true || e.is_free || freeSet.has(e.id)))
         .map(episodeToVideo));
       setAllowCellular(prefs.data?.autoplay_on_cellular ?? false);

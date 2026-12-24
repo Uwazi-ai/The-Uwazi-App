@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams } from "@/lib/router-compat";
 import { CompassKiosk, kioskCopy } from "@/components/compass/CompassKiosk";
 import { PersonaBadge } from "@/components/compass/PersonaBadge";
 import { demoRequest, type DemoPersona } from "@/lib/compassDemo";

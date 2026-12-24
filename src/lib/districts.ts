@@ -30,7 +30,7 @@ const norm = (v: unknown) => String(v ?? "").replace(/^0+/, "");
 
 /** Decide whether a contest is on this person's ballot from their resolved district codes. */
 export function matchContest(
-  contest: { district_type?: string | null; district_id?: string | null },
+  contest: { district_type?: string | null | undefined; district_id?: string | null | undefined },
   resolved: Record<string, string> | null | undefined,
 ): DistrictMatch {
   const type = contest.district_type;
@@ -46,14 +46,14 @@ export function matchContest(
 
 /** Older helper kept for callers that only need yes or no. Unknown districts show. */
 export function contestMatchesDistricts(
-  contest: { district_type?: string | null; district_id?: string | null },
+  contest: { district_type?: string | null | undefined; district_id?: string | null | undefined },
   resolved: Record<string, string> | null | undefined,
 ): boolean {
   return matchContest(contest, resolved) !== "no";
 }
 
 /** Which section of the ballot a contest belongs in. */
-export function ballotLevel(contest: { contest_type: string; district_type?: string | null; office_name?: string | null; measure_title?: string }): "federal" | "state" | "county" | "local" | "measure" {
+export function ballotLevel(contest: { contest_type: string; district_type?: string | null | undefined; office_name?: string | null | undefined; measure_title?: string | undefined }): "federal" | "state" | "county" | "local" | "measure" {
   if (contest.contest_type === "ballot_measure") return "measure";
   const t = contest.district_type || "";
   const name = `${contest.office_name || ""} ${contest.measure_title || ""}`.toLowerCase();

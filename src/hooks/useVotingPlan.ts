@@ -5,11 +5,11 @@ import { useAuth } from "@/contexts/AuthContext";
 const db = supabase as any;
 
 export type PlanSteps = {
-  registered?: boolean;
-  polling?: boolean;
-  ballot?: boolean;
-  when?: boolean;
-  opened?: string[];
+  registered?: boolean | undefined;
+  polling?: boolean | undefined;
+  ballot?: boolean | undefined;
+  when?: boolean | undefined;
+  opened?: string[] | undefined;
 };
 
 export const PLAN_KEYS: Array<keyof PlanSteps> = ["registered", "polling", "ballot", "when"];

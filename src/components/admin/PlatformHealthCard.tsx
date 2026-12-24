@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 const db = supabase as any;
 type Health = {
   last_backup: string | null; last_heartbeat: string | null; last_heartbeat_status: string | null; last_office_check: string | null;
-  geocode_census?: number; geocode_fallback?: number; geocode_none?: number;
+  geocode_census?: number | undefined; geocode_fallback?: number | undefined; geocode_none?: number | undefined;
 };
 
 const hoursSince = (iso: string | null) => (iso ? (Date.now() - new Date(iso).getTime()) / 3_600_000 : Infinity);

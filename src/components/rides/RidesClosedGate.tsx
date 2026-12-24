@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ridesAreLive } from "@/lib/ridesLive";
 import { useFeatures } from "@/lib/features";
 import { RidesAppShell } from "@/components/rides/RidesAppShell";

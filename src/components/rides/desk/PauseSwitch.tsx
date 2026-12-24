@@ -8,7 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Settings } from "./deskLib";
 
 // OPEN or PAUSED badge and the pause switch. Shared by the admin panel and the Election Day desk.
-export function PauseSwitch({ settings, onSettings, idSuffix = "" }: { settings: Settings; onSettings: (s: Settings) => void; idSuffix?: string }) {
+export function PauseSwitch({ settings, onSettings, idSuffix = "" }: { settings: Settings; onSettings: (s: Settings) => void; idSuffix?: string | undefined }) {
   const [busy, setBusy] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [err, setErr] = useState("");

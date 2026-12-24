@@ -1,12 +1,12 @@
 export type RiderCard = {
-  sms_live?: boolean;
-  same_day?: boolean;
-  has_email?: boolean;
+  sms_live?: boolean | undefined;
+  same_day?: boolean | undefined;
+  has_email?: boolean | undefined;
   ride_code: string; ride_day: string; pickup_time: string; round_trip: boolean;
-  status: string; trip_stage: number; needs_destination: boolean; referred?: boolean;
-  destination: { name: string; address: string; state?: string } | null;
-  ride_line_phone: string | null; provider?: string; quiz_finished?: boolean;
-  quiz_score?: number | null; ride_rating?: number | null;
+  status: string; trip_stage: number; needs_destination: boolean; referred?: boolean | undefined;
+  destination: { name: string; address: string; state?: string | undefined } | null;
+  ride_line_phone: string | null; provider?: string | undefined; quiz_finished?: boolean | undefined;
+  quiz_score?: number | null | undefined; ride_rating?: number | null | undefined;
 };
 export type RightsQuestion = { id: string; sort: number; question: string; options: string[]; correct_index: number; title: string; explanation: string; takeaway: string };
 export type RiderAction = 'in_car' | 'ready_home' | 'complete_one_way';
@@ -21,7 +21,7 @@ export function countdown(card: RiderCard, now = new Date()) {
  const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hourCycle: 'h23', hour: '2-digit', minute: '2-digit' }).format(now);
  const days = Math.round((Date.parse(card.ride_day + 'T12:00:00Z') - Date.parse(today + 'T12:00:00Z')) / 86400000);
  const [h, m] = card.pickup_time.split(':').map(Number);
- const time = `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'AM' : 'PM'}`;
+ const time = `${h! % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h! < 12 ? 'AM' : 'PM'}`;
  if (days === 1) return `Tomorrow at ${time}`;
  if (days > 1) return `In ${days} days`;
  if (days === 0 && parts < card.pickup_time) return `Today at ${time}`;

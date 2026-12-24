@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import './rider/rider.css';
 
-export function RidesShell({ logo, children, context, action }: { logo: string; children: ReactNode; context?: ReactNode; action?: ReactNode }) {
+export function RidesShell({ logo, children, context, action }: { logo: string; children: ReactNode; context?: ReactNode | undefined; action?: ReactNode | undefined }) {
   return (
     <main className="rider-experience min-h-[100dvh] overflow-x-hidden">
       <header className="rider-header gap-3"><div className="flex min-w-0 items-center gap-3"><img src={logo} alt="UWAZI.APP" />{action}</div><div className="shrink-0 whitespace-nowrap">{context ?? <span className="rider-eyebrow rider-pill rider-selected">FREE</span>}</div></header>
@@ -12,7 +12,7 @@ export function RidesShell({ logo, children, context, action }: { logo: string; 
   );
 }
 
-export function GreenButton({ children, onClick, disabled }: { children: ReactNode; onClick?: () => void; disabled?: boolean }) {
+export function GreenButton({ children, onClick, disabled }: { children: ReactNode; onClick?: (() => void) | undefined; disabled?: boolean | undefined }) {
   return (
     <button
       type="button"
@@ -29,7 +29,7 @@ export function InfoPanel({ children }: { children: ReactNode }) {
   return <div className="rounded-2xl bg-[hsl(var(--rides-blue))] p-4 text-sm leading-relaxed">{children}</div>;
 }
 
-export function Chip({ children, active, disabled, onClick, small }: { children: ReactNode; active?: boolean; disabled?: boolean; onClick?: () => void; small?: boolean }) {
+export function Chip({ children, active, disabled, onClick, small }: { children: ReactNode; active?: boolean | undefined; disabled?: boolean | undefined; onClick?: (() => void) | undefined; small?: boolean | undefined }) {
   return (
     <button
       type="button"

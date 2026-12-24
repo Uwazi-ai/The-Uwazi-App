@@ -4,7 +4,7 @@
 - Rider emails use fixed feature templates with service-only durable event claims and keyed hashes in existing abuse-control records; no queues or recipient loops. Why: optional private delivery cannot grant broad sending or disrupt ride intake.
 - Coordinator ride emails use a service-only atomic claim in existing ride audit records and the managed template sender, with no queue or recipient loop. Why: private operational alerts cannot block rides or dispatch duplicate emails.
 - Detailed backend rules live in supabase/AGENTS.md, frontend rules in src/AGENTS.md. Why: keeps this file small.
-- Compass offline support uses generated Workbox caching for demo/persona navigations and public built assets only, with one production-only registration wrapper and no API caching. Why: expo Wi-Fi failures must not cache private app data or intercept editor previews.
+- The web app runs on TanStack Start with file routes under src/routes; pages render in the browser only (defaultSsr off) and legacy navigation calls go through src/lib/router-compat. No service worker is built: public/sw.js only retires the old offline worker. Why: sign-in and saved choices live in browser storage, and a stale worker would serve the old app.
 - Anything that grants trust (office, candidate, boundary, city changes, points, consent, Plus plan, question counts) is written only by reviewed server functions. Why: the client is never trusted.
 - Addresses, student IDs, and research answers are never stored raw or shown by name. Why: privacy.
 - Admin overview keeps summary analytics above URL-selected tool tabs and mounts only the selected tool, with editors reporting unsaved changes to the overview. Why: keeps navigation short, defers secondary requests, and protects drafts.

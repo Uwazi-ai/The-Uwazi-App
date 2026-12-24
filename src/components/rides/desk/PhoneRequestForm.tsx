@@ -9,7 +9,7 @@ type Day = { day: string; kind: "early" | "election_day" };
 type Hour = { hour: string; seats_left: number };
 type Site = { id: string; name: string; address: string; open: string; close: string; distance_mi: number | null };
 
-export function PhoneRequestForm({ onDone, smsLive = false }: { smsLive?: boolean; onDone: (code: string) => void }) {
+export function PhoneRequestForm({ onDone, smsLive = false }: { smsLive?: boolean | undefined; onDone: (code: string) => void }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -31,7 +31,7 @@ export function PhoneRequestForm({ onDone, smsLive = false }: { smsLive?: boolea
 
   const avail = (body: Record<string, unknown>) => supabase.functions.invoke("get-ride-availability", { body });
   // Same KCEB area check the server runs on save.
-  const [area, setArea] = useState<{ status: "checking" | "eligible" | "out_of_area" | "lookup_failed"; msg: string; place?: boolean } | null>(null);
+  const [area, setArea] = useState<{ status: "checking" | "eligible" | "out_of_area" | "lookup_failed"; msg: string; place?: boolean | undefined } | null>(null);
   useEffect(() => {
     setArea(null);
     if (address.trim().length < 5 || !/^\d{5}$/.test(zip)) return;
@@ -69,7 +69,7 @@ export function PhoneRequestForm({ onDone, smsLive = false }: { smsLive?: boolea
       if (!live) return;
       const list: Site[] = data?.sites ?? [];
       setSites(data?.sites ? list : null);
-      if (list.length && (!siteId || !list.some((s) => s.id === siteId))) return setSiteId(list[0].id);
+      if (list.length && (!siteId || !list.some((s) => s.id === siteId))) return setSiteId(list[0]!.id);
       setHours(data?.hours ?? []);
     });
     return () => { live = false; };
@@ -89,8 +89,8 @@ export function PhoneRequestForm({ onDone, smsLive = false }: { smsLive?: boolea
       ...(parsedEmail.data ? {email:parsedEmail.data} : {}),
       ride_day: day, pickup_time: hour, round_trip: roundTrip, needs, texts_ok: smsLive && textsOk,
     };
-    if (!isElection && siteId) body.destination_site_id = siteId;
-    if (isElection && ward && precinct) { body.ward = ward; body.precinct = precinct; }
+    if (!isElection && siteId) body["destination_site_id"] = siteId;
+    if (isElection && ward && precinct) { body["ward"] = ward; body["precinct"] = precinct; }
     const { data, error } = await supabase.functions.invoke("create-phone-ride", { body });
     setBusy(false);
     if (error) {

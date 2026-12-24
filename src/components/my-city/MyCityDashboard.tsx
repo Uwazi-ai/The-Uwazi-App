@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { ExternalLink, Flag, Lock, MessageCircle, TrendingDown, TrendingUp } from "lucide-react";
@@ -47,7 +47,7 @@ function SourceLine({ url, verified }: { url: string | null; verified: string | 
     <span>Checked {day(verified)}</span>
   </p>;
 }
-function AskButton({ q, label, variant = "default", pulse = false }: { q: string; label: string; variant?: "default" | "outline"; pulse?: boolean }) {
+function AskButton({ q, label, variant = "default", pulse = false }: { q: string; label: string; variant?: "default" | "outline" | undefined; pulse?: boolean | undefined }) {
   return <Button asChild variant={variant} size="sm" className={`h-auto min-h-11 whitespace-normal text-left ${pulse ? "city-pulse" : ""}`}>
     <Link to={askLink(q)}><MessageCircle className="mr-1 h-4 w-4 shrink-0" />{label}</Link>
   </Button>;
@@ -76,7 +76,7 @@ function TotalNumber({ amount }: { amount: number }) {
     <span className="text-[68px] leading-none lg:text-[128px]">${(shown / divisor).toFixed(divisor === 1 ? 0 : 1)}</span><span className="text-3xl lg:text-5xl">{suffix}</span>
   </span>;
 }
-export function MyCityDashboard({ preview = false }: { preview?: boolean }) {
+export function MyCityDashboard({ preview = false }: { preview?: boolean | undefined }) {
   const { user } = useAuth();
   const [fy, setFy] = useState<string | null>(null);
   const [target, setTarget] = useState<Line | null>(null);
@@ -137,7 +137,7 @@ export function MyCityDashboard({ preview = false }: { preview?: boolean }) {
   const countyHasBudget = (all?.county.lines.length ?? 0) > 0;
   const unit = isCounty ? "the county" : "the city";
   const years = useMemo(() => [...new Set((data?.lines ?? []).map((l) => l.fiscal_year))].sort().reverse(), [data?.lines]);
-  useEffect(() => { if ((!fy || !years.includes(fy)) && years.length) setFy(years[0]); }, [years, fy]);
+  useEffect(() => { if ((!fy || !years.includes(fy)) && years.length) setFy(years[0]!); }, [years, fy]);
   useEffect(() => setSelectedId(null), [fy, scope]);
   if (isLoading) return <LoadingScreen fullScreen={false} />;
 
@@ -160,7 +160,7 @@ export function MyCityDashboard({ preview = false }: { preview?: boolean }) {
     setSending(false);
     if (error) return toast.error(`We could not send that. ${error.message}`);
     toast.success("Thanks. Our team will check it."); setTarget(null); setValue(""); setNote("");
-  };
+   return undefined; };
   const reportLink = (l: Line) => <Button type="button" variant="link" size="sm" onClick={() => setTarget(l)} className="h-auto p-0 text-xs text-muted-foreground hover:text-foreground"><Flag className="mr-1 h-3 w-3" />Report inaccurate info</Button>;
   const change = (l: Line) => { const ch = yoy.get(l.id); return ch && <p className="inline-flex items-center gap-1 text-xs text-muted-foreground">{ch.change_amount >= 0 ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}{ch.change_amount >= 0 ? "Up" : "Down"} {money(Math.abs(ch.change_amount))}{ch.change_percent != null ? `, or ${Math.abs(ch.change_percent)}%,` : ""} from {ch.prior_fiscal_year}.</p>; };
   return <div className="city-bento mx-auto max-w-6xl space-y-5 px-4 py-8 pb-28 md:px-8 md:pb-10">
@@ -177,15 +177,15 @@ export function MyCityDashboard({ preview = false }: { preview?: boolean }) {
       {data?.place && !hasBudget && <section className={`${tile} col-span-2 lg:col-span-4`}><h2 className="font-heading text-xl">We are adding your {isCounty ? "county" : "city"}'s budget now. Here is what we have today.</h2><p className="my-3 text-sm text-muted-foreground">You can still see who votes on the budget below. You can also ask UWAZI how the budget works.</p><AskButton q={`How does ${city} make its budget?`} label="Ask UWAZI" /></section>}
       {spend.length > 0 && preview && (() => { const top = [...spend].sort((a, b) => Number(b.amount) - Number(a.amount))[0]; return <>
         <section className={`${tile} col-span-2 flex flex-col justify-between`} data-testid="city-total">
-          <div><p className="text-sm text-muted-foreground">{isCounty ? "The county" : "The city"} plans to spend</p><TotalNumber amount={Number(spend[0].total_amount)} /><p className="mt-3 text-sm text-muted-foreground">this year.</p></div>
-          <div className="mt-6"><SourceLine url={spend[0].source_url} verified={spend[0].last_verified_at} /></div>
+          <div><p className="text-sm text-muted-foreground">{isCounty ? "The county" : "The city"} plans to spend</p><TotalNumber amount={Number(spend[0]!.total_amount)} /><p className="mt-3 text-sm text-muted-foreground">this year.</p></div>
+          <div className="mt-6"><SourceLine url={spend[0]!.source_url} verified={spend[0]!.last_verified_at} /></div>
         </section>
         <section className={`${tile} city-spend-tile ${tone(0)} col-span-2 relative`} data-testid="city-top-area">
           <div className="city-tone-tint pointer-events-none absolute inset-0 rounded-[20px]" />
           <p className="relative text-xs text-muted-foreground">The biggest spending area</p>
-          <p className="relative city-tone-text mt-4 font-heading text-5xl leading-none">${Math.round(Number(top.percent_of_total ?? 0))}</p>
-          <p className="relative mt-3 font-heading text-base text-foreground">{plainName(top)}</p>
-          <p className="relative mt-2 text-sm text-foreground">${Math.round(Number(top.percent_of_total ?? 0))} of every $100 {unit} spends goes here.</p>
+          <p className="relative city-tone-text mt-4 font-heading text-5xl leading-none">${Math.round(Number(top!.percent_of_total ?? 0))}</p>
+          <p className="relative mt-3 font-heading text-base text-foreground">{plainName(top!)}</p>
+          <p className="relative mt-2 text-sm text-foreground">${Math.round(Number(top!.percent_of_total ?? 0))} of every $100 {unit} spends goes here.</p>
         </section>
         <section className={`${tile} relative col-span-2 min-h-[320px] overflow-hidden lg:col-span-4`} data-testid="city-locked">
           <div className="pointer-events-none grid grid-cols-2 gap-3 opacity-50 blur-md lg:grid-cols-4" aria-hidden>
@@ -200,8 +200,8 @@ export function MyCityDashboard({ preview = false }: { preview?: boolean }) {
       </>; })()}
       {spend.length > 0 && !preview && <>
         <section style={{ "--tile-order": 0 } as React.CSSProperties} className={`${tile} col-span-2 flex flex-col justify-between lg:row-span-2`}>
-          <div><p className="text-sm text-muted-foreground">{isCounty ? "The county" : "The city"} plans to spend</p><TotalNumber amount={Number(spend[0].total_amount)} /><p className="mt-3 text-sm text-muted-foreground">this year. Tap any card to learn more.</p></div>
-          <div className="mt-8"><SourceLine url={spend[0].source_url} verified={spend[0].last_verified_at} />{reportLink(spend[0])}</div>
+          <div><p className="text-sm text-muted-foreground">{isCounty ? "The county" : "The city"} plans to spend</p><TotalNumber amount={Number(spend[0]!.total_amount)} /><p className="mt-3 text-sm text-muted-foreground">this year. Tap any card to learn more.</p></div>
+          <div className="mt-8"><SourceLine url={spend[0]!.source_url} verified={spend[0]!.last_verified_at} />{reportLink(spend[0]!)}</div>
         </section>
         <section style={{ "--tile-order": 1 } as React.CSSProperties} className={`${tile} col-span-2`}><h2 className="font-heading text-lg">Of every $100 {unit} spends</h2><div className="mt-7 flex h-9 overflow-hidden rounded-md bg-muted" role="group" aria-label="Spending by area">{spend.map((l, i) => <Button key={l.id} type="button" variant="ghost" onClick={() => setSelectedId(l.id)} aria-label={`Select ${plainName(l)}, ${Math.round(Number(l.percent_of_total ?? 0))} percent`} title={plainName(l)} className={`${tone(i)} city-bar-segment city-tone-bg h-full min-w-0 rounded-none p-0 hover:opacity-80`} style={{ width: `${Math.max(0, Number(l.percent_of_total ?? 0))}%` }} />)}</div><div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">{spend.slice(0, 5).map((l, i) => <span key={l.id} className="flex items-center gap-1"><i className={`${tone(i)} city-tone-bg size-2 rounded-full`} />{plainName(l)}</span>)}</div></section>
         <section style={{ "--tile-order": 2 } as React.CSSProperties} className={`${tile} col-span-2 border-primary bg-primary/10`}><p className="eyebrow">Compass</p><h2 className="font-heading mt-2 text-lg">Your $100 vs the city's</h2>{split ? <div className="mt-4 grid grid-cols-2 gap-3 text-sm"><div><p className="font-semibold text-primary">Your split</p>{Object.entries(split).map(([key, amount]) => <p key={key} className="flex justify-between gap-2 text-foreground"><span>{key.replace(/_/g, " ")}</span><span className="font-heading">${amount}</span></p>)}</div><div><p className="font-semibold text-primary">City spending</p>{spend.slice(0, 6).map((l) => <p key={l.id} className="flex justify-between gap-2 text-foreground"><span>{plainName(l)}</span><span className="font-heading">${Math.round(Number(l.percent_of_total ?? 0))}</span></p>)}</div></div> : <><p className="my-3 text-sm text-muted-foreground">Split $100 in the Civic Compass and see it next to how the city really spends.</p><Button asChild size="sm" className="city-pulse h-auto min-h-11 whitespace-normal"><Link to="/app/compass">Take the Compass to compare</Link></Button></>}</section>
@@ -218,9 +218,9 @@ export function MyCityDashboard({ preview = false }: { preview?: boolean }) {
         <section style={{ "--tile-order": spend.length + 3 } as React.CSSProperties} className={`${tile} col-span-2`}>
           {selected ? <div className={tone(selectedIndex)}><div className="flex items-center gap-2"><i className="city-tone-bg size-3 rounded-full" /><h2 className="font-heading text-lg">{plainName(selected)}</h2></div><p className="mt-2 text-sm text-muted-foreground">This budget area is for {plainName(selected).toLowerCase()}. {isCounty ? "The county" : "The city"} calls it {selected.department_or_fund}. Ask UWAZI what the budget says it covers.</p><p className="my-2 text-sm text-foreground">Of every $100 {unit} spends, ${Math.round(Number(selected.percent_of_total ?? 0))} goes here.</p><div className="flex flex-wrap gap-2"><AskButton q={`What does ${selected.department_or_fund} in the ${city} budget pay for? Use the official budget source.`} label="Ask UWAZI what this pays for" /><Button size="sm" variant="outline" onClick={() => document.getElementById("city-budget-officials")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}>Who decides</Button></div></div> : <p className="text-sm text-muted-foreground">Pick a spending area to see what it covers, in plain words, and who decides it.</p>}
         </section>
-        {spend.some((l) => l.category) && <p className="col-span-2 text-xs text-muted-foreground lg:col-span-4">{isCounty ? "The county" : "The city"} groups its spending by {spend[0].category?.toLowerCase() ?? "area"}. Each one covers several departments.</p>}
+        {spend.some((l) => l.category) && <p className="col-span-2 text-xs text-muted-foreground lg:col-span-4">{isCounty ? "The county" : "The city"} groups its spending by {spend[0]!.category?.toLowerCase() ?? "area"}. Each one covers several departments.</p>}
       </>}
-       {!preview && revenue.length > 0 && <><h2 className="col-span-2 mt-4 font-heading text-xl lg:col-span-4">Where the money comes from</h2>{revenue.slice(0, 3).map((l, i) => <section key={l.id} style={{ "--tile-order": spend.length + i + 5 } as React.CSSProperties} className={`${tile} ${tone(i)} ${i === 0 ? "col-span-2" : "col-span-1"}`}><h3 className="font-heading text-sm">{l.department_or_fund}</h3><p className="city-tone-text mt-3 font-heading text-[30px] leading-none">{money(l.amount)}</p><div className="mt-4 h-1.5 rounded-full bg-muted"><div className="city-bar-segment city-tone-bg h-full rounded-full" style={{ width: `${Math.min(100, l.amount / revenue[0].amount * 100)}%` }} /></div><p className="mt-3 text-xs text-muted-foreground">{l.category ? `Listed as ${l.category} in the budget.` : `This is money ${unit} lists in its budget.`}</p><div className="mt-3 space-y-1">{change(l)}<SourceLine url={l.source_url} verified={l.last_verified_at} />{reportLink(l)}</div></section>)}</>}
+       {!preview && revenue.length > 0 && <><h2 className="col-span-2 mt-4 font-heading text-xl lg:col-span-4">Where the money comes from</h2>{revenue.slice(0, 3).map((l, i) => <section key={l.id} style={{ "--tile-order": spend.length + i + 5 } as React.CSSProperties} className={`${tile} ${tone(i)} ${i === 0 ? "col-span-2" : "col-span-1"}`}><h3 className="font-heading text-sm">{l.department_or_fund}</h3><p className="city-tone-text mt-3 font-heading text-[30px] leading-none">{money(l.amount)}</p><div className="mt-4 h-1.5 rounded-full bg-muted"><div className="city-bar-segment city-tone-bg h-full rounded-full" style={{ width: `${Math.min(100, l.amount / revenue[0]!.amount * 100)}%` }} /></div><p className="mt-3 text-xs text-muted-foreground">{l.category ? `Listed as ${l.category} in the budget.` : `This is money ${unit} lists in its budget.`}</p><div className="mt-3 space-y-1">{change(l)}<SourceLine url={l.source_url} verified={l.last_verified_at} />{reportLink(l)}</div></section>)}</>}
       {!preview && calendar.length > 0 && <section className={`${tile} col-span-2 lg:col-span-2`}><h2 className="font-heading text-lg">Budget calendar</h2><p className="mt-1 text-sm text-muted-foreground">These are the dates you can show up to.</p>{!nextUpcoming && <p className="mt-2 text-sm text-muted-foreground">This year's dates have passed. Next year's light up when {unit} posts them.</p>}<ul className="mt-4 grid grid-cols-3 gap-2">{calendar.map((m) => { const d = new Date(`${m.milestone_date}T12:00:00`); const next = nextUpcoming?.id === m.id; return <li key={m.id} className={`min-w-0 rounded-lg border p-2 ${next ? "border-primary bg-primary/10 text-primary" : "border-border"} ${m.milestone_date < today ? "text-muted-foreground" : ""}`}><span className="block text-[10px] font-bold uppercase">{d.toLocaleDateString("en-US", { month: "short" })}</span><span className="font-heading text-xl">{d.getDate()}</span><p className="break-words text-xs">{MILESTONE[m.milestone] ?? m.milestone}{m.label ? `. ${m.label}` : ""}</p><SourceLine url={m.source_url} verified={m.last_verified_at} /></li>; })}</ul></section>}
       {!preview && (data?.offices.length ?? 0) > 0 && <section id="city-budget-officials" className={`${tile} col-span-2 lg:col-span-2`}><h2 className="font-heading text-lg">Who votes on the budget</h2><p className="mt-1 text-sm text-muted-foreground">{isCounty ? "The county legislature votes to adopt the budget each year. The county executive can sign or veto it." : "The mayor and city council vote to adopt the budget each year."}</p><ul className="mt-4 flex flex-wrap gap-2">{data?.offices.map((o) => <li key={o.id} className="max-w-full rounded-lg border border-border bg-secondary p-2 text-xs"><p className="font-medium text-foreground">{o.current_holder ?? "Seat not listed"}</p><p className="text-muted-foreground">{o.office_title}</p><SourceLine url={o.source_url} verified={o.last_verified_at} /></li>)}</ul></section>}
       <section className={`${tile} col-span-2 lg:col-span-4`}><p className="eyebrow">Your next step</p><p className="my-3 text-sm text-foreground">{nextUpcoming ? `The next budget date is ${day(nextUpcoming.milestone_date)}. You can go and share what matters to you.` : isCounty ? "You can tell your county legislator what matters to you in the next budget." : "You can tell your council member what matters to you in the next budget."}</p><AskButton q={`How can I speak up about the ${city} budget?`} label="Ask UWAZI how to speak up" /></section>

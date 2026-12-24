@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowLeft, Download, Trash2, MessageCircle, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -51,7 +51,7 @@ export default function YourDataPage() {
     a.download = `uwazi-my-data-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
-  };
+   return undefined; };
 
   const deleteCompass = async () => {
     setBusy(true);
@@ -60,7 +60,7 @@ export default function YourDataPage() {
     if (error) return toast.error("We could not delete it. Try again.");
     toast.success("Your Compass data is gone. Your points, badges, and lessons are still here.");
     load();
-  };
+   return undefined; };
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6 md:py-8 pb-24 md:pb-8 space-y-6 overflow-x-hidden">

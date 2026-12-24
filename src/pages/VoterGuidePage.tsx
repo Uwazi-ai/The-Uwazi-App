@@ -1,5 +1,5 @@
 import YourBallotCard from "@/components/ballot/YourBallotCard";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "@/lib/router-compat";
 import { Helmet } from "react-helmet-async";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, CalendarDays, ExternalLink, MapPin, Phone, Vote } from "lucide-react";
@@ -33,7 +33,7 @@ export default function VoterGuidePage() {
   const pinfo = lookupPrecinct(profile?.precinct_id);
   const precinctKey = pinfo ? `${pinfo.ward}-${pinfo.precinct}` : null;
   // A KCEB precinct means Jackson County, even before districts resolve.
-  const county = districts?.resolved?.county || (precinctKey ? "29095" : null);
+  const county = districts?.resolved?.["county"] || (precinctKey ? "29095" : null);
 
   const { data: guide, isLoading: gLoading } = useQuery({
     queryKey: ["voter-guide", state, county, precinctKey],
@@ -157,7 +157,7 @@ export default function VoterGuidePage() {
       <section className={card}>
         <h2 className="font-heading text-lg text-foreground flex items-center gap-2"><Vote className="h-5 w-5 text-primary" /> How to vote</h2>
         <ul className="mt-3 space-y-2 list-disc pl-5 text-sm text-foreground/90">
-          {(HOW[state] || HOW.MO).map((h) => <li key={h}>{h}</li>)}
+          {(HOW[state] || HOW["MO"])!.map((h) => <li key={h}>{h}</li>)}
         </ul>
       </section>
 

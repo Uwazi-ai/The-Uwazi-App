@@ -8,7 +8,7 @@ interface Badge {
   description: string | null;
   icon_url: string | null;
   xp_reward: number;
-  earned_at?: string;
+  earned_at?: string | undefined;
 }
 
 interface Props {

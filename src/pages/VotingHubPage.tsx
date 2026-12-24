@@ -1,7 +1,7 @@
 import YourBallotCard from "@/components/ballot/YourBallotCard";
 import PrecinctFromAddress, { PRECINCT_SOURCE_LINE } from "@/components/voting/PrecinctFromAddress";
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bell, BellRing, Check, ExternalLink, MapPin, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
@@ -61,7 +61,7 @@ function useCountUp(value: number) {
   return shown;
 }
 
-function AskButton({ q, label, variant = "default", pulse = false }: { q: string; label: string; variant?: "default" | "outline"; pulse?: boolean }) {
+function AskButton({ q, label, variant = "default", pulse = false }: { q: string; label: string; variant?: "default" | "outline" | undefined; pulse?: boolean | undefined }) {
   return (
     <Button asChild size="sm" variant={variant} className={`h-auto min-h-11 whitespace-normal text-left ${pulse ? "city-pulse" : ""}`}>
       <Link to={askLink(q)}><MessageCircle className="mr-1 h-4 w-4 shrink-0" />{label}</Link>
@@ -108,7 +108,7 @@ export default function VotingHubPage() {
   const [officialsOpen, setOfficialsOpen] = useState(false);
 
   const precinct = (profile as any)?.precinct_id ?? null;
-  const pollingInfo = lookupPrecinct(precinct) ?? lookupPrecinct(districts?.resolved?.voting_district ?? null);
+  const pollingInfo = lookupPrecinct(precinct) ?? lookupPrecinct(districts?.resolved?.["voting_district"] ?? null);
   const registered = !!(profile as any)?.registration_verified_at;
 
   const { data: reminderOn } = useQuery({
@@ -154,7 +154,7 @@ export default function VotingHubPage() {
     if (error) return toast.error("We could not save that. Try again.");
     qc.setQueryData(["election-reminder", user.id], next);
     toast.success(next ? "Reminders are on. We will tell you before each date." : "Reminders are off.");
-  };
+   return undefined; };
 
   if (isLoading) return <LoadingScreen fullScreen={false} />;
 

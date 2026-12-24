@@ -1,7 +1,7 @@
 import { useFeatures } from "@/lib/features";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "@/lib/router-compat";
 import { motion, useReducedMotion } from "framer-motion";
 import { Award } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -13,7 +13,7 @@ export const BADGE_CHECK_EVENT = "uwazi:badges-check";
 /** Ask the watcher to look for new badges now, for example right after a lesson. */
 export const checkBadgesNow = () => window.dispatchEvent(new Event(BADGE_CHECK_EVENT));
 
-interface B { id: string; name: string; description: string | null; art_key: string | null; art_tone?: string | null; emoji: string | null }
+interface B { id: string; name: string; description: string | null; art_key: string | null; art_tone?: string | null | undefined; emoji: string | null }
 
 /** Badge drop overlay: socket pulse, drop with a bounce, shockwave, and "Badge earned". Tap to close. */
 export function BadgeEarned({ badge, onClose }: { badge: B; onClose: () => void }) {
@@ -88,5 +88,5 @@ export function BadgeWatcher() {
   }, [check]);
 
   if (!queue.length || !badges_levels_enabled) return null;
-  return <BadgeEarned key={queue[0].id} badge={queue[0]} onClose={() => setQueue((q) => q.slice(1))} />;
+  return <BadgeEarned key={queue[0]!.id} badge={queue[0]!} onClose={() => setQueue((q) => q.slice(1))} />;
 }

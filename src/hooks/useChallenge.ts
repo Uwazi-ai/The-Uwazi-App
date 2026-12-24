@@ -29,7 +29,7 @@ export interface EarnedBadge {
   name: string;
   description: string | null;
   art_key: string | null;
-  art_tone?: string | null;
+  art_tone?: string | null | undefined;
   emoji: string | null;
   earned_at: string | null;
 }

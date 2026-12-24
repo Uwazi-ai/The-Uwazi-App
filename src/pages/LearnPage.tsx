@@ -2,7 +2,7 @@ import { usePlan } from "@/hooks/usePlan";
 import { openPaywall } from "@/components/plus/Paywall";
 import { PlusLogo } from "@/components/plus/PlusLogo";
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "@/lib/router-compat";
 import { useMyPath } from "@/hooks/useJourney";
 import { YourPath } from "@/components/journey/YourPath";
 import { motion, AnimatePresence } from "framer-motion";
@@ -143,8 +143,8 @@ export default function LearnPage() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
                       <h2 className="font-bold text-foreground text-sm sm:text-base break-words min-w-0">{track.name}</h2>
-                      <span className={`text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full border uppercase shrink-0 ${diff.class}`}>
-                        {diff.label}
+                      <span className={`text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full border uppercase shrink-0 ${diff!.class}`}>
+                        {diff!.label}
                       </span>
                     </div>
                     <p className="text-xs text-muted-foreground line-clamp-2 sm:line-clamp-1 mb-2.5">{track.description}</p>
@@ -276,7 +276,7 @@ export default function LearnPage() {
   );
 }
 
-function StatCard({ icon, value, label, accent }: { icon: React.ReactNode; value: string; label: string; accent?: boolean }) {
+function StatCard({ icon, value, label, accent }: { icon: React.ReactNode; value: string; label: string; accent?: boolean | undefined }) {
   return (
     <div className="bg-card rounded-xl border border-border p-2.5 sm:p-3 text-center min-w-0">
       <div className={`flex items-center justify-center gap-1 sm:gap-1.5 mb-1 ${accent ? "text-primary" : "text-foreground"}`}>

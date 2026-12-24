@@ -1,7 +1,7 @@
 // Know Your Voting Rights home section. UI only; data comes from src/hooks/useVotingRights.ts.
 import { ridesAreLive } from "@/lib/ridesLive";
 import { useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ExternalLink, Phone, Share2 } from "lucide-react";
 import { toast } from "sonner";
@@ -24,7 +24,7 @@ const daysToElection = () => {
   return Math.max(0, Math.round((Date.parse(`${ELECTION_DATE}T00:00:00`) - today) / 86400000));
 };
 
-const TONES: Record<string, { fg: string; bg: string; border: string; solid?: boolean }> = {
+const TONES: Record<string, { fg: string; bg: string; border: string; solid?: boolean | undefined }> = {
   coral: { fg: "#140805", bg: "#ff8a65", border: "#ff8a65", solid: true },
   sky: { fg: "#5cc8ff", bg: "#0f2230", border: "rgba(92,200,255,0.40)" },
   amber: { fg: "#f5b544", bg: "#2a2010", border: "rgba(245,181,68,0.40)" },
@@ -80,11 +80,11 @@ function CountdownCard({ state }: { state: VoterState }) {
 function DateRows({ state }: { state: VoterState }) {
   const { byKey } = useElectionRules(state, state === "KS" ? "Johnson County" : null);
   const rows: { label: string; date: string; past: boolean; verified: boolean }[] = [];
-  const reg = byKey.registration_deadline;
+  const reg = byKey["registration_deadline"];
   if (reg?.endsAt || reg?.startsAt) rows.push({ label: "Registration deadline", date: reg.isPast ? `Closed ${fmtDay((reg.endsAt ?? reg.startsAt)!)}` : fmtDay((reg.endsAt ?? reg.startsAt)!), past: reg.isPast, verified: reg.verified });
-  const evs = byKey.early_voting_start; const eve = byKey.early_voting_end;
+  const evs = byKey["early_voting_start"]; const eve = byKey["early_voting_end"];
   if (evs?.startsAt) rows.push({ label: "Early voting in person", date: `${fmtDay(evs.startsAt)} to ${eve?.endsAt ? fmtDay(eve.endsAt) : "Nov 2"}`, past: eve?.isPast ?? false, verified: evs.verified && (eve?.verified ?? true) });
-  const mail = byKey.mail_request_deadline;
+  const mail = byKey["mail_request_deadline"];
   if (mail?.endsAt || mail?.startsAt) rows.push({ label: "Mail ballot request", date: mail.isPast ? `Closed ${fmtDay((mail.endsAt ?? mail.startsAt)!)}` : fmtDay((mail.endsAt ?? mail.startsAt)!), past: mail.isPast, verified: mail.verified });
   rows.push({ label: "Election Day, Nov 3", date: state === "MO" ? "6 AM to 7 PM" : "7 AM to 7 PM", past: false, verified: true });
   if (!rows.length) return null;
@@ -117,7 +117,7 @@ function RightsGrid({ state }: { state: VoterState }) {
   return (
     <div className="grid grid-cols-2 gap-[10px] [grid-auto-flow:dense]" data-testid="rights-grid">
       {cards.map((card) => {
-        const tone = TONES[card.color_token] ?? TONES.lime;
+        const tone = TONES[card.color_token] ?? TONES["lime"];
         const open = selectedKey === card.card_key;
         const wide = card.span === 2;
         return (
@@ -126,18 +126,18 @@ function RightsGrid({ state }: { state: VoterState }) {
               type="button"
               aria-expanded={open}
               onClick={() => toggle(card.card_key)}
-              className={`flex min-h-11 flex-col gap-2 rounded-[14px] p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${wide ? "col-span-2" : "min-h-[168px]"}`}
+              className={`flex min-h-11 flex-col gap-2 rounded-[14px] p-4 text-left focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring ${wide ? "col-span-2" : "min-h-[168px]"}`}
               style={{
-                backgroundColor: tone.bg,
-                border: open ? `2px solid hsl(var(--foreground))` : `1px solid ${tone.border}`,
-                boxShadow: open ? `0 0 0 3px ${tone.border}` : undefined,
+                backgroundColor: tone!.bg,
+                border: open ? `2px solid hsl(var(--foreground))` : `1px solid ${tone!.border}`,
+                boxShadow: open ? `0 0 0 3px ${tone!.border}` : undefined,
               }}
             >
-              <span className="text-[10px] font-semibold uppercase tracking-[0.12em]" style={{ color: tone.solid ? "#3a160a" : tone.fg }}>{card.tag}</span>
-              <span className={`font-heading leading-tight ${wide ? "text-[22px]" : "text-[17px]"}`} style={{ color: tone.solid ? "#140805" : "hsl(var(--foreground))" }}>{card.title}</span>
-              <span className="text-[13px] leading-snug" style={{ color: tone.solid ? "#3a160a" : "#c9c9cf" }}>{card.blurb}</span>
+              <span className="text-[10px] font-semibold uppercase tracking-[0.12em]" style={{ color: tone!.solid ? "#3a160a" : tone!.fg }}>{card.tag}</span>
+              <span className={`font-heading leading-tight ${wide ? "text-[22px]" : "text-[17px]"}`} style={{ color: tone!.solid ? "#140805" : "hsl(var(--foreground))" }}>{card.title}</span>
+              <span className="text-[13px] leading-snug" style={{ color: tone!.solid ? "#3a160a" : "#c9c9cf" }}>{card.blurb}</span>
               {card.card_key === "dates" && <DateRows state={state} />}
-              <span className="mt-auto pt-1 text-xs font-bold" style={{ color: tone.solid ? "#140805" : tone.fg }}>{open ? "Showing details" : "Learn more"}</span>
+              <span className="mt-auto pt-1 text-xs font-bold" style={{ color: tone!.solid ? "#140805" : tone!.fg }}>{open ? "Showing details" : "Learn more"}</span>
             </button>
             <AnimatePresence initial={false}>
               {open && (
@@ -149,7 +149,7 @@ function RightsGrid({ state }: { state: VoterState }) {
                   transition={{ duration: 0.2 }}
                   className="col-span-2 overflow-hidden"
                 >
-                  <div className="rounded-[14px] bg-[#121212] p-[18px]" style={{ border: `1.5px solid ${tone.fg}` }}>
+                  <div className="rounded-[14px] bg-[#121212] p-[18px]" style={{ border: `1.5px solid ${tone!.fg}` }}>
                     <p className="text-sm leading-[1.6] text-foreground">{card.detail}</p>
                     <p className="mt-3 text-xs text-muted-foreground">Source: {card.source}</p>
                     <div className="mt-4 flex flex-wrap gap-2">
@@ -167,7 +167,7 @@ function RightsGrid({ state }: { state: VoterState }) {
   );
 }
 
-const CHECK_ACTIONS: Record<ChecklistKey, (state: VoterState) => { label: string; href: string; external?: boolean; tel?: boolean } | null> = {
+const CHECK_ACTIONS: Record<ChecklistKey, (state: VoterState) => { label: string; href: string; external?: boolean | undefined; tel?: boolean | undefined } | null> = {
   reg: (s) => ({ label: "Check", href: s === "MO" ? "https://www.sos.mo.gov/elections/voterlookup" : "https://myvoteinfo.voteks.org/VoterView", external: true }),
   place: () => ({ label: "Find", href: "/app/vote" }),
   idc: () => null,
@@ -217,7 +217,7 @@ function Checklist({ state }: { state: VoterState }) {
               </label>
               {action && (
                 action.external || action.tel ? (
-                  <a href={action.href} {...(action.external ? { target: "_blank", rel: "noreferrer" } : {})} className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-md px-2 text-sm font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  <a href={action.href} {...(action.external ? { target: "_blank", rel: "noreferrer" } : {})} className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-md px-2 text-sm font-semibold text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
                     {action.tel ? <Phone className="h-3.5 w-3.5" /> : action.external ? <ExternalLink className="h-3.5 w-3.5" /> : null}{action.label}
                   </a>
                 ) : (
@@ -260,7 +260,7 @@ export function KnowYourVotingRights() {
               type="button"
               aria-pressed={state === s}
               onClick={() => setState(s)}
-              className={`min-h-11 rounded-full px-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${state === s ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
+              className={`min-h-11 rounded-full px-4 text-sm font-semibold focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring ${state === s ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
             >
               {STATE_NAMES[s]}
             </button>

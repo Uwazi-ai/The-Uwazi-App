@@ -30,5 +30,5 @@ export default defineMcp({
     getMyBallotSelections,
     findElectionAuthority,
     searchLessons,
-  ],
+  ] as unknown as NonNullable<Parameters<typeof defineMcp>[0]["tools"]>,
 });

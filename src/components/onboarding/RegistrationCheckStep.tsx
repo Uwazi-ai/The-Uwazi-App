@@ -6,7 +6,7 @@ import { useInAppBrowser } from "@/contexts/InAppBrowserContext";
 
 interface Props {
   onContinue: () => void;
-  loading?: boolean;
+  loading?: boolean | undefined;
 }
 
 export default function RegistrationCheckStep({ onContinue, loading }: Props) {

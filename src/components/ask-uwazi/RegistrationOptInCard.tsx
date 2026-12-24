@@ -4,7 +4,7 @@ import { Bell, Check, X } from "lucide-react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "@/lib/router-compat";
 
 const STORAGE_KEY = "uwazi_reg_optin_status"; // "submitted" | "dismissed"
 const ANON_KEY = "uwazi_anonymous_id";
@@ -46,7 +46,7 @@ export function RegistrationOptInCard({ stateCode, onClose }: Props) {
     setError(null);
     const parsed = emailSchema.safeParse(email);
     if (!parsed.success) {
-      setError(parsed.error.issues[0].message);
+      setError(parsed.error.issues[0]!.message);
       return;
     }
     setSubmitting(true);
@@ -159,7 +159,7 @@ export function RegistrationOptInCard({ stateCode, onClose }: Props) {
                 required
                 maxLength={255}
                 disabled={submitting}
-                className="flex-1 px-3.5 py-2.5 rounded-lg text-sm bg-background/40 border border-border focus:outline-none focus:ring-1 focus:ring-primary text-foreground placeholder:text-muted-foreground/60"
+                className="flex-1 px-3.5 py-2.5 rounded-lg text-sm bg-background/40 border border-border focus:outline-hidden focus:ring-1 focus:ring-primary text-foreground placeholder:text-muted-foreground/60"
               />
               <button
                 type="submit"

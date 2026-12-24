@@ -48,11 +48,11 @@ export function ilAuthority(county: string | null | undefined) {
 }
 
 export interface ScopedContest {
-  state?: string | null;
-  scope_level?: string | null;
-  scope_counties?: string[] | null;
-  scope_district_type?: string | null;
-  scope_district_id?: string | null;
+  state?: string | null | undefined;
+  scope_level?: string | null | undefined;
+  scope_counties?: string[] | null | undefined;
+  scope_district_type?: string | null | undefined;
+  scope_district_id?: string | null | undefined;
 }
 
 export interface VoterPlace {
@@ -111,14 +111,14 @@ export function scopeLabel(c: ScopedContest): string | null {
   if (c.scope_level === "statewide") return "Statewide";
   if (c.scope_level === "county") {
     const cs = c.scope_counties ?? [];
-    if (cs.length === 1) return COUNTY_LABEL[cs[0]] ?? null;
+    if (cs.length === 1) return COUNTY_LABEL[cs[0]!] ?? null;
     if (cs.length > 1) return `${cs.map((k) => COUNTY_LABEL[k]?.replace(" County", "")).join(", ")} counties`;
     return null;
   }
   if (c.scope_level === "district" && c.scope_district_type) {
     const base = DISTRICT_LABEL[c.scope_district_type as ScopeDistrictType];
     if (!base) return null;
-    const county = c.scope_district_type === "county_leg" && c.scope_counties?.length === 1 ? `${COUNTY_LABEL[c.scope_counties[0]].replace(" County", "")} ` : "";
+    const county = c.scope_district_type === "county_leg" && c.scope_counties?.length === 1 ? `${COUNTY_LABEL[c.scope_counties[0]!]!.replace(" County", "")} ` : "";
     return `${county}${base} ${c.scope_district_id ?? ""}`.trim();
   }
   return null;
@@ -166,7 +166,7 @@ export function scopeGroup(c: ScopedContest): ScopeGroupKey | null {
 }
 /** Group contests as Statewide, then the voter's county, then Your districts. Keeps input order inside each group. */
 export function groupByScope<T extends ScopedContest>(contests: T[], county: VoterCounty | null): { key: ScopeGroupKey; label: string; items: T[] }[] {
-  const countyLabel = county && !isOtherCounty(county) ? COUNTY_LABEL[county] : "Your county";
+  const countyLabel = county && !isOtherCounty(county) ? (COUNTY_LABEL[county] ?? "Your county") : "Your county";
   const groups: { key: ScopeGroupKey; label: string; items: T[] }[] = [
     { key: "statewide", label: "Statewide", items: [] },
     { key: "county", label: countyLabel, items: [] },

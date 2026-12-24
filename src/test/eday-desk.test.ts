@@ -31,7 +31,7 @@ describe("Election Day desk rules", () => {
     const c = capacity([ride({}), ride({ id: "r2" }), ride({ id: "r3" }), ride({ id: "r4", pickup_time: "11:00:00" })], ["11:00", "14:00", "15:30"], "2026-11-03", 3, false, NOW);
     expect(c.label).toBe("4 of 9 seats booked");
     expect(c.tiles.map((t) => t.state)).toEqual(["Past", "Full", "Open"]);
-    expect(capacity([], ["15:30"], "2026-11-03", 3, true, NOW).tiles[0].state).toBe("Paused");
+    expect(capacity([], ["15:30"], "2026-11-03", 3, true, NOW).tiles[0]!.state).toBe("Paused");
   });
   it("seat opens on cancel or a new no-show", () => {
     const prev = new Map([["r1", "booked"], ["r2", "booked"]]);

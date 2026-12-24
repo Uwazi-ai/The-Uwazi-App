@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Progress } from "@/components/ui/progress";
 import { ChevronLeft, ExternalLink, Trophy, Clock, Users } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { useProfile } from "@/contexts/ProfileContext";
 import { differenceInDays, format } from "date-fns";
 import { cn } from "@/lib/utils";
@@ -94,7 +94,7 @@ function sortRaces(races: RaceWithCandidates[]): RaceWithCandidates[] {
 
 /* ─── Candidate Card ─── */
 function CandidateCard({ candidate, phase, isPartisan }: { candidate: Candidate; phase: string; isPartisan: boolean }) {
-  const partyColor = PARTY_COLORS[candidate.party] || PARTY_COLORS.nonpartisan;
+  const partyColor = PARTY_COLORS[candidate.party] || PARTY_COLORS["nonpartisan"];
   const partyLabel = PARTY_LABEL[candidate.party] || candidate.party;
   const isWinner = candidate.status === "won_general";
 
@@ -265,7 +265,7 @@ function RaceSection({ race }: { race: RaceWithCandidates }) {
             .map(([party, candidates]) => (
               <div key={party} className="space-y-2">
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full" style={{ background: PARTY_COLORS[party] || PARTY_COLORS.nonpartisan }} />
+                  <div className="w-2 h-2 rounded-full" style={{ background: PARTY_COLORS[party] || PARTY_COLORS["nonpartisan"] }} />
                   <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
                     {PARTY_LABEL[party] || party}s
                   </span>

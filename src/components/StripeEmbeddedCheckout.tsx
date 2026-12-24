@@ -4,9 +4,9 @@ import { supabase } from "@/integrations/supabase/client";
 
 interface Props {
   priceId: string;
-  customerEmail?: string;
-  userId?: string;
-  returnUrl?: string;
+  customerEmail?: string | undefined;
+  userId?: string | undefined;
+  returnUrl?: string | undefined;
 }
 
 export function StripeEmbeddedCheckout({ priceId, customerEmail, userId, returnUrl }: Props) {

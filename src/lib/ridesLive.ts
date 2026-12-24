@@ -6,7 +6,7 @@ export const RIDES_OPEN_AT = Date.parse("2026-10-20T00:00:00-05:00");
 export const RIDES_CLOSE_AT = Date.parse("2026-11-04T00:00:00-06:00");
 const KEY = "uwazi-rides-live-test";
 
-export function ridesAreLive({ allowTestFlag = true, now = Date.now() }: { allowTestFlag?: boolean; now?: number } = {}) {
+export function ridesAreLive({ allowTestFlag = true, now = Date.now() }: { allowTestFlag?: boolean | undefined; now?: number | undefined } = {}) {
   if (import.meta.env.VITE_POLL_RIDES_LIVE === "true") return true;
   if (getFeature("rides_enabled")) return true;
   if (now >= RIDES_OPEN_AT && now < RIDES_CLOSE_AT) return true;

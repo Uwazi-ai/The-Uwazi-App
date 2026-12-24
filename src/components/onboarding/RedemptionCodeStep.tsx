@@ -4,9 +4,9 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 
 interface Props {
-  initial?: string;
+  initial?: string | undefined;
   onDone: () => void;
-  loading?: boolean;
+  loading?: boolean | undefined;
 }
 
 export default function RedemptionCodeStep({ initial = "", onDone, loading }: Props) {
@@ -68,7 +68,7 @@ export default function RedemptionCodeStep({ initial = "", onDone, loading }: Pr
           autoCorrect="off"
           spellCheck={false}
           disabled={disabled}
-          className="w-full px-4 py-3 rounded-xl text-center text-lg font-bold tracking-widest focus:outline-none"
+          className="w-full px-4 py-3 rounded-xl text-center text-lg font-bold tracking-widest focus:outline-hidden"
           style={{
             background: "#0a0a0a",
             border: `1px solid ${error ? "#ef4444" : "rgba(255,255,255,0.1)"}`,

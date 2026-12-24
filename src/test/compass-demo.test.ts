@@ -6,7 +6,7 @@ describe("Compass demo privacy and existing scoring", () => {
   beforeEach(() => { sessionStorage.clear(); localStorage.clear(); });
   it("keeps existing weighted, reverse-scored three-decimal math", () => {
     const scores = scoreAnswers([{ id: "a", dimension_id: "d", prompt_text: "", weight: 2, reverse_scored: false }, { id: "b", dimension_id: "d", prompt_text: "", weight: 1, reverse_scored: true }], [{ id: "d", slug: "schools", name: "Schools" }], { a: 5, b: 5 });
-    expect(scores.schools).toBe(0.667);
+    expect(scores["schools"]).toBe(0.667);
   });
   it("stores state only in sessionStorage without a normal-route unlock flag", () => {
     storeDemoRun("expo-oct-19", newDemoRun());

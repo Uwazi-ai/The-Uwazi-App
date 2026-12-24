@@ -14,7 +14,7 @@ export const DIM_ORDER: DimMeta[] = [
   { slug: "economic-opportunity", short: "Jobs", color: "hsl(var(--dim-economy))", Icon: Briefcase },
 ];
 
-export const dimMeta = (slug: string) => DIM_ORDER.find((d) => d.slug === slug) ?? DIM_ORDER[0];
+export const dimMeta = (slug: string) => DIM_ORDER.find((d) => d.slug === slug) ?? DIM_ORDER[0]!;
 
 export function stageColor(stage?: string | null) {
   switch ((stage ?? "").toLowerCase()) {

@@ -45,7 +45,7 @@ interface Episode {
   date: string | null;
   video_url: string | null;
   is_free: boolean;
-  plus_only?: boolean;
+  plus_only?: boolean | undefined;
   is_published: boolean;
   sort_order: number;
   created_at: string;
@@ -405,7 +405,7 @@ function SortableEpisodeRow({ ep, selected, onToggleSelect, onTogglePublished, o
             const { error } = await (supabase as any).from("episodes").update(next).eq("id", ep.id);
             if (error) return toast.error("Could not save that.");
             window.dispatchEvent(new CustomEvent("uwazi:episodes-changed"));
-          }}
+           return undefined; }}
           className={`text-xs font-semibold px-2 py-0.5 rounded-full ${ep.is_free ? "bg-primary/20 text-primary" : ep.plus_only ? "bg-secondary text-foreground" : "bg-muted text-muted-foreground"}`}
         >
           {ep.is_free ? "ALWAYS FREE" : ep.plus_only ? "PLUS ONLY" : "NEWEST 5 FREE"}

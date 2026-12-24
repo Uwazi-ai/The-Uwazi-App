@@ -48,7 +48,7 @@ export function AutocabConnection({ settings, onSettings }: { settings: Settings
     <div className="flex flex-wrap gap-3">
       <Button disabled={busy} variant="outline" onClick={()=>save()} className="min-h-12">Save connection</Button>
       <Button disabled={busy} variant="outline" className="min-h-12" onClick={async()=>{setBusy(true);setError(null);try{setLists(await autocabCall({action:'test'}));setNow(Date.now());setMessage('Read-only connection test passed.');}catch(e){setError(e instanceof Error?e.message:'Connection failed.');}finally{setBusy(false);}}}><Plug/>Test connection</Button>
-      <label className="flex min-h-12 items-center gap-3"><Switch disabled={busy || (!settings.autocab_live && blockReason !== null)} checked={settings.autocab_live} onCheckedChange={live=>{ if (!live) return save(false); if (blockReason) { setError(blockReason); return; } setConfirmLive(true); }} aria-label="Live dispatch"/>Live dispatch</label>
+      <label className="flex min-h-12 items-center gap-3"><Switch disabled={busy || (!settings.autocab_live && blockReason !== null)} checked={settings.autocab_live} onCheckedChange={live=>{ if (!live) return save(false); if (blockReason) { setError(blockReason); return; } setConfirmLive(true);  return undefined; }} aria-label="Live dispatch"/>Live dispatch</label>
     </div>
     {!settings.autocab_live && blockReason && <p className="text-sm text-muted-foreground" data-testid="live-block">LIVE is locked. {blockReason}</p>}
     {lists && <div className="grid gap-3 md:grid-cols-2">{([['Companies', lists.companies.map(companyLabel)], ['Customer accounts', lists.customerAccounts.map(accountLabel)], ['Capabilities', lists.capabilities.map(capabilityLabel)], ['Drivers', lists.drivers.map(driverLabel)]] as const).map(([title, items])=><div key={title}><h3 className="text-sm font-semibold">{title}</h3><ul className="max-h-48 overflow-auto text-sm">{items.length?items.map(t=><li key={t}>{t}</li>):<li>No entries returned.</li>}</ul></div>)}</div>}
@@ -60,7 +60,7 @@ export function AutocabBooking({ rides, live, onChanged }: { rides: Ride[]; live
   const [quote,setQuote]=useState<{quote_id:string;price:unknown;mode:string;expires_at:string}|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState<string|null>(null),[confirm,setConfirm]=useState<'book'|'cancel'|null>(null);
   const booked=rides.find(r=>r.autocab_booking_id);
   const blocked=rides.some(r=>r.autocab_operation_id&&!r.autocab_booking_id);
-  const valid=rides.length>0&&rides.length<=3&&rides.every(r=>r.provider==='ztrip'&&!r.needs_destination&&r.destination_site_id===rides[0].destination_site_id&&['requested','booked'].includes(r.status));
+  const valid=rides.length>0&&rides.length<=3&&rides.every(r=>r.provider==='ztrip'&&!r.needs_destination&&r.destination_site_id===rides[0]!.destination_site_id&&['requested','booked'].includes(r.status));
   const signature=JSON.stringify(rides.map(r=>[r.id,r.status,r.pickup_time,r.destination_site_id,r.needs,r.pickup_address,r.phone]));
   useEffect(()=>setQuote(null),[signature,live]);
   const run=async(action:'quote'|'book'|'cancel')=>{setBusy(true);setError(null);try{const result=await autocabCall(action==='cancel'?{action,booking_id:booked?.autocab_booking_id,confirm:true}:{action,ride_ids:rides.map(r=>r.id),...(action==='book'?{quote_id:quote?.quote_id,confirm:true}:{})});if(action==='quote')setQuote(result);else{setQuote(null);onChanged();}}catch(e){setError(e instanceof Error?e.message:'Autocab failed.');}finally{setBusy(false);}};
@@ -87,7 +87,7 @@ export function formatPickupTime(value?: string | null) {
   if (Number.isNaN(d.getTime())) return value;
   return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago' });
 }
-export function AutocabDetails({ride,status,compact=false}:{ride:Ride;status?:AutocabStatus;compact?:boolean}) {
+export function AutocabDetails({ride,status,compact=false}:{ride:Ride;status?:AutocabStatus | undefined;compact?:boolean | undefined}) {
   if(!ride.autocab_booking_id)return null;
   const eta = formatPickupTime(status?.estimatedPickup);
   const mins = status?.estimatedPickup ? Math.round((Date.parse(status.estimatedPickup) - Date.now()) / 60000) : NaN;

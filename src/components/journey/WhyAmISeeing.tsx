@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Info, Compass, MessageCircle, Check } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
@@ -9,7 +9,7 @@ import { dimMeta, topSlugs } from "@/lib/compassDims";
 const db = supabase as any;
 
 /** Small "Why am I seeing this?" link that explains a personalized item. */
-export function WhyAmISeeing({ rule, onChanged, className = "" }: { rule: string; onChanged?: () => void; className?: string }) {
+export function WhyAmISeeing({ rule, onChanged, className = "" }: { rule: string; onChanged?: (() => void) | undefined; className?: string | undefined }) {
   const [open, setOpen] = useState(false);
   const [info, setInfo] = useState<{ personalization: boolean; label: string | null; scores: Record<string, number> | null } | null>(null);
   const [turnedOff, setTurnedOff] = useState(false);
@@ -64,7 +64,7 @@ export function WhyAmISeeing({ rule, onChanged, className = "" }: { rule: string
                     <ul className="space-y-1">
                       {top.map((s) => { const m = dimMeta(s); return (
                         <li key={s} className="flex items-center gap-2 text-foreground">
-                          <m.Icon className="h-4 w-4" style={{ color: m.color }} /> {m.short}
+                          <m.Icon className="h-4 w-4" style={{ color: m!.color }} /> {m!.short}
                           <span className="text-muted-foreground">{Math.round((info?.scores?.[s] ?? 0) * 100)} out of 100</span>
                         </li>); })}
                     </ul>
